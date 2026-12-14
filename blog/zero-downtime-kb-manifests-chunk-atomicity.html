@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests — Humza Tareen</title>
+  <meta name="description" content="Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="RAG, Knowledge Base, Reliability, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests">
+  <meta property="og:description" content="Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="Knowledge Base">
+  <meta property="article:tag" content="Reliability">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests">
+  <meta name="twitter:description" content="Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests",
+    "description": "Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html" },
+    "keywords": ["RAG", "Knowledge Base", "Reliability", "TypeScript"],
+    "articleSection": "ML/AI"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Zero-Downtime Knowledge Bases"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-03" itemprop="datePublished">December 3, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">RAG</span>
+        <span class="blog-tag">Knowledge Base</span>
+        <span class="blog-tag">Reliability</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Most RAG tutorials focus on retrieval quality: embeddings, chunk size, cosine similarity, rerankers. On a live customer-support pipeline whose policy templates and troubleshooting docs change every week, the harder failures had nothing to do with vector similarity. Over about a week of hardening, from November 27th to December 3rd, I ran into three production failure modes inside the knowledge base itself: split sections arriving with missing middle paragraphs, re-indexing wiping live chunks mid-flight, and a Google Docs export silently breaking seven code-to-KB bindings at once.</p>
+
+      <blockquote>
+        A knowledge base that binds policy code to document headings isn't just text for semantic search. It's production configuration, and uploading a new document version is a schema migration.
+      </blockquote>
+
+      <h2>93% of split template sections were missing sibling chunks</h2>
+
+      <p>Approved support templates longer than a single embedding chunk get split at index time. In a citation audit across the KB, <code>57</code> template sections were split across multiple chunks, and in <strong>93%</strong> of cited split sections, the writer never received the sibling chunks. One three-chunk cancellation template told the story clearly: in <code>9 of 9</code> live runs that cited it, the writer never received the middle chunk, and explicitly refused to improvise ("contains only its opening paragraph… must not be improvised"), forcing every one of those tickets to a human with an incomplete draft.</p>
+
+      <p>The fix (PR #49) expands retrieval atomically by section: whenever top-k search selects a chunk from an approved template section, the reader pulls <em>every</em> sibling chunk belonging to that section in order before handing context to the writer. Per-section and per-run caps keep that expansion from flooding the context, and if a sibling chunk can't be found the run holds rather than sending a template with a hole in it.</p>
+
+      <h2>Staging embeddings so live chunks never vanish on write</h2>
+
+      <p>Every KB write path (manual route edits, automated proposals, diagnostics, seed scripts and style rules) originally overwrote or cleared chunks before the new embedding batch completed. While a replacement was re-embedding, or if an embedding call failed partway through, live runs either read empty documents or dropped into fail-closed holds.</p>
+
+      <p>PR #90 changed every KB write path to stage new chunks separately and swap them live only after 100% of the new set has embedded cleanly:</p>
+
+      <ul>
+        <li><strong>Successful replacement:</strong> Last good chunks remain readable throughout embedding, then swap atomically.</li>
+        <li><strong>Failed replacement:</strong> The staged write is discarded and the last good chunks stay live with zero outage.</li>
+        <li><strong>Failed first publication:</strong> No partial chunks go live. Each case has its own tests, and the full suite (387 test files, 10,122 tests) passed with the change.</li>
+      </ul>
+
+      <h2>When a Google Docs export silently broke seven production bindings</h2>
+
+      <p>Even with atomic chunk swaps, a December 1 KB V3 import (replacing 13 controlled policy and troubleshooting documents, and retiring one document that code still cited even though it had never been published) immediately triggered seven broken-binding alerts in <code>diagnostics/kb-required-authority-check.ts</code>, holding return verification, identity verification, complaint trees, and callback ceilings.</p>
+
+      <p>The culprit was purely structural (PR #97): the exported bundle carried no H1 root, and in two critical policy documents, the <code>Section N — ...</code> headings arrived as plain paragraphs prefixed by a private-use Unicode glyph. The chunker saw no heading markers, wrote <code>NULL</code> into <code>section_path</code>, and left every code binding that looked up a section by heading path holding fail-closed. The immediate fix was narrow: re-pin the code to the new section paths and re-import only the two affected documents, rather than rolling back the whole bundle.</p>
+
+      <p>Two patterns make these documents safe to depend on. The first predates the import; the second came straight out of it:</p>
+
+      <ul>
+        <li><strong>Shared versioned contract docs (PR #41, November 27):</strong> For public-policy auto-sends shared with a sibling voice pipeline, both services read a single published KB document carrying a fenced JSON manifest (policy IDs, source section hashes, match rules, and exact email/spoken renderings) and fail closed if the doc is absent, mid-edit, or hash-mismatched, and they recheck fingerprints between evaluation and delayed send.</li>
+        <li><strong>Anchored manifests and import-time binding validation (PRs #121 and #137):</strong> Rather than waiting for production diagnostics after an upload, KB uploads now use Google-Docs heading normalization, stable section anchors, and a deterministic binding check that validates a staged KB version against every code binding before the import goes live. In the December 2 bundle (16 replacements and 1 archive), the importer and all code re-pins landed in the same PR and showed zero broken bindings on staging before touching production. The production importer is guarded too: it runs as a dry run first and only writes when given the bundle's hash and an explicit confirmation phrase.</li>
+      </ul>
+
+      <h2>Also closing a partial-body bypass</h2>
+
+      <p>While troubleshooting docs were unpublished ahead of the V3 migration, PR #36 uncovered a related rule-enforcement gap: the withhold detector checked only for full registered troubleshooting bodies, so when a writer emitted a shortened lead-in plus two condensed steps, the check missed it. Adding detection for section markers and <code>device lead-in + &gt;= 2 numbered/bulleted steps</code>, while intentionally ignoring the writer's internal <code>answer_plan</code> summary so past-turn references wouldn't false-positive on valid callbacks, closed the bypass without disturbing valid runs.</p>
+
+      <h2>The pattern: treat KB updates like database migrations</h2>
+
+      <p>When a knowledge base is purely advisory context for open-ended Q&amp;A, an extra paragraph or a slightly different heading only nudges cosine scores. The moment code relies on specific sections for compliance gates, policy quotes, or deterministic bindings, a KB edit is indistinguishable from a schema migration. Staging writes until embeddings complete, retrieving split sections atomically, and running deterministic anchor checks before swap turn KB releases from silent production outages into boring, repeatable deploys.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="rag-embedding-migration-zero-downtime.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Zero-Downtime Embedding Migration</a><br><span style="color:#8892b0;font-size:13px;">Zero-downtime vector index migration patterns on pgvector</span></li>
+        <li style="margin-bottom:12px;"><a href="extensible-taxonomy-system-yaml-seeding.html" style="color:#64ffda;text-decoration:none;font-size:15px;">From Fixed Levels to L(n): Extensible Taxonomy System</a><br><span style="color:#8892b0;font-size:13px;">Validating structured knowledge definitions against code invariants at startup</span></li>
+        <li style="margin-bottom:12px;"><a href="drive-backed-asset-catalogs-runtime.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Drive-Backed Asset Catalogs</a><br><span style="color:#8892b0;font-size:13px;">Decoupling runtime content updates from code deploys safely</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>

@@ -9,7 +9,7 @@
     <link>https://humzakt.github.io/engineering.html#articles</link>
     <atom:link href="https://humzakt.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Mon, 19 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
     <managingEditor>humzakhawartareen@gmail.com (Humza Tareen)</managingEditor>
     <webMaster>humzakhawartareen@gmail.com (Humza Tareen)</webMaster>
     <copyright>Copyright 2026 Humza Tareen</copyright>
@@ -160,6 +160,84 @@
       <category>UX</category>
       <category>TypeScript</category>
       <category>Video Production</category>
+    </item>
+
+    <item>
+      <title>Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice</title>
+      <link>https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.</description>
+      <category>Enterprise Platform</category>
+      <category>LLM Agents</category>
+      <category>Data Migration</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed</title>
+      <link>https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.</description>
+      <category>Enterprise Platform</category>
+      <category>LLM Agents</category>
+      <category>Configuration</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>The Analytics Rewrite I Closed, and the Smaller Change That Shipped</title>
+      <link>https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.</description>
+      <category>Enterprise Platform</category>
+      <category>Analytics</category>
+      <category>Performance</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests</title>
+      <link>https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.</description>
+      <category>RAG</category>
+      <category>Knowledge Base</category>
+      <category>Reliability</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</title>
+      <link>https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.</description>
+      <category>AI Agents</category>
+      <category>Idempotency</category>
+      <category>Reliability</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</title>
+      <link>https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html</link>
+      <guid isPermaLink="true">https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.</description>
+      <category>LLM Infrastructure</category>
+      <category>AI Evaluation</category>
+      <category>Safety Gates</category>
+      <category>TypeScript</category>
     </item>
 
     <item>

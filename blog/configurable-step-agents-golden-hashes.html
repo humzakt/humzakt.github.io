@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed — Humza Tareen</title>
+  <meta name="description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Enterprise Platform, LLM Agents, Configuration, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed">
+  <meta property="og:description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-08T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Enterprise Platform">
+  <meta property="article:tag" content="LLM Agents">
+  <meta property="article:tag" content="Configuration">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed">
+  <meta name="twitter:description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed",
+    "description": "Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html" },
+    "keywords": ["Enterprise Platform", "LLM Agents", "Configuration", "TypeScript"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Configurable Step Agents"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-08" itemprop="datePublished">December 8, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Enterprise Platform</span>
+        <span class="blog-tag">LLM Agents</span>
+        <span class="blog-tag">Configuration</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>The enterprise workflow platform generates RL-environment tasks with a pipeline of LLM step agents: one designs the task, one gathers source data, one writes the prompt, one writes verifiers, and a quality judge checks the result. Until this month every one of those agents ran on prompts, tools, turn budgets and timeouts that lived in code. The main prompt file alone was 1,118 lines. Changing a sentence in a prompt meant a pull request and a deploy, and a project that wanted different behaviour had no way to ask for it.</p>
+
+      <p>AGT-2552 makes all of that configurable per platform and per project. The interesting constraint was the first rollout requirement: with nothing stored, every run had to be exactly the run that would have happened before. Not similar. Identical, down to the byte.</p>
+
+      <blockquote>
+        If you're replacing hardcoded prompts with a configuration system, the first thing to prove is that the new system, left empty, produces the old prompts exactly. Everything else is built on that proof.
+      </blockquote>
+
+      <h2>Pin the old output before touching it</h2>
+
+      <p>Before moving a single prompt, I added a golden test. It renders the system and user prompts for every step agent across every combination that changes them: four intake modes, fresh run versus repair, the config variants, with and without a scenario. Each rendered prompt is hashed with SHA-256 and compared with a fixture captured from the code as it stood. That started at 96 cases and grew to 136 as more agents came in, with 331 more for the quality judge. The backend service's copy of the defaults is pinned the same way.</p>
+
+      <p>With that net in place, the 1,118-line prompt file was split into a registry of named blocks, and the file dropped to 346 lines. Any refactor that changed one character of any prompt failed the test with the case name attached. That is a much faster feedback loop than reading a prompt diff and deciding whether it "means the same thing."</p>
+
+      <h2>Templates, proven identical by string equality</h2>
+
+      <p>Blocks turned out to be the wrong unit for editing. People think about a stage's prompt as one document, not fifty fragments, so the defaults were rewritten as Liquid templates: four stages, each with a system template and a kickoff template. A second test renders every default template for every step, intake mode and run mode, and compares the output byte for byte with what the original prompt builder returns: 32 system cases and 64 kickoff renders. This one deliberately skips hashing. Plain string equality gives a readable diff when it fails.</p>
+
+      <p>The template engine runs strict. An unknown variable or filter is an error, not an empty string, and include, render and layout tags are disabled, so a template can't pull in content from somewhere a reviewer isn't looking. Once the templates matched, 62 blocks they had inlined were removed.</p>
+
+      <h2>Store only overrides, and apply only what was overridden</h2>
+
+      <p>Configuration lives under a single key, stored at the platform level and optionally at the project level. The document holds only overrides, validated by a strict schema: per agent, an optional prompt, tools, limits and helper agents. Two details mattered more than the schema itself.</p>
+
+      <p><strong>Writes replace, they don't merge.</strong> The existing config store deep-merged on write. For this key that would have been a bug: remove an agent's override in the editor, save, and the old override stays stored because a merge never deletes. Writes to this key replace the whole document, record an audit entry with the actor and the new value in the same transaction, and reject a stale save with a 409 if someone else saved first.</p>
+
+      <p><strong>The pipeline applies only the fields that were overridden.</strong> The backend exposes an effective-config endpoint that returns the merged configuration plus a list of exactly which fields were overridden and where they came from. The pipeline applies only those fields. That keeps environment-level settings intact, like a timeout raised to two hours through the deployment config, and it means drift in the backend's copy of the defaults can't change a run. A later change removed that drift risk entirely by moving the defaults into one shared package, because two copies tied together only by a hash fixture can still show an editor different text from what actually runs.</p>
+
+      <h2>Projects can narrow, never widen</h2>
+
+      <p>Prompts and tool lists are effectively permissions. A project override can therefore only narrow what the platform allows: fewer tools, a shorter bash allowlist, fewer skills, a helper agent switched off. It can't add a tool or command the platform doesn't grant, or switch on a helper the platform disabled. The one exception is a skill from the project's own library. Widening is rejected with a 400 that names each offending field. On top of that sit hard guardrails nobody can override: web search, web fetch and asking the user are denied tools; bash commands like <code>curl</code>, <code>git</code>, <code>sudo</code>, <code>rm</code> and <code>docker</code> are never allowed; turns are capped at 500, timeouts at four hours, repair rounds at five, and blocks and templates have size caps. The key itself is restricted, since it contains prompts: reading it needs platform or project admin rights.</p>
+
+      <h2>Three modes, and the decision to fail closed</h2>
+
+      <p>The pipeline reads its settings through a mode switch. <code>off</code> never calls the backend, so it doubles as a kill switch. <code>shadow</code> fetches the effective config and logs which fields and blocks would change, along with a hash, but still runs the built-in defaults. <code>on</code> runs the effective config. The default flipped to <code>on</code> on day one, and the reasoning was the golden tests: with nothing stored, the effective config is provably the old behaviour.</p>
+
+      <p>The first version also failed open. If the backend was down or returned something invalid, the run fell back to the built-in defaults and carried on. That sounds safe and isn't. A project that has edited its prompts would quietly get a different run than it configured, with nothing on screen to say so. Halfway through the week I changed it to fail closed: in <code>on</code> mode, an unreachable backend, an error status, an invalid body or a failed project lookup stops the run with a specific error code, and a stored template that fails to render does the same. The cost is stated plainly in the PR: a backend outage now stops new generation, QC and regeneration runs. For a system whose output is training data, a visible stop is better than output nobody configured.</p>
+
+      <h2>Where it stands</h2>
+
+      <p>This took three attempts. A first version built only in the Next.js app was closed the same day once it was clear the configuration belonged in the backend service. A second, a 26-PR stack, was closed after the editor design changed. The third consolidates the work into three open PRs: the API, shared package and data migration; the pipeline consumer with per-version settings snapshots; and the admin editor. None of it is merged yet. What doesn't change between attempts is the order of operations: pin the old output, prove the empty configuration reproduces it, then let people change it.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</a><br><span style="color:#8892b0;font-size:13px;">The same platform's analytics work from the same week</span></li>
+        <li style="margin-bottom:12px;"><a href="config-driven-gate-thresholds-analytics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline</a><br><span style="color:#8892b0;font-size:13px;">An earlier move from hardcoded constants to configuration on this platform</span></li>
+        <li style="margin-bottom:12px;"><a href="reference-matching-engine-inert-rollout.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days</a><br><span style="color:#8892b0;font-size:13px;">The same idea of proving a new system changes nothing before turning it on</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>

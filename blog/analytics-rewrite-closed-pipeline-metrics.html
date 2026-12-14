@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>The Analytics Rewrite I Closed, and the Smaller Change That Shipped — Humza Tareen</title>
+  <meta name="description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Enterprise Platform, Analytics, Performance, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="The Analytics Rewrite I Closed, and the Smaller Change That Shipped">
+  <meta property="og:description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-04T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Enterprise Platform">
+  <meta property="article:tag" content="Analytics">
+  <meta property="article:tag" content="Performance">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Analytics Rewrite I Closed, and the Smaller Change That Shipped">
+  <meta name="twitter:description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Analytics Rewrite I Closed, and the Smaller Change That Shipped",
+    "description": "A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html" },
+    "keywords": ["Enterprise Platform", "Analytics", "Performance", "TypeScript"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"The Analytics Rewrite I Closed"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-04" itemprop="datePublished">December 4, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Enterprise Platform</span>
+        <span class="blog-tag">Analytics</span>
+        <span class="blog-tag">Performance</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>In October I built a rewrite of the analytics layer on the enterprise workflow platform: a shared contracts package, a NestJS analytics module in the backend service, and a cutover that deleted the old Next.js analytics server. It added up to roughly 34,000 changed lines across a stack of ten pull requests. On December 2nd I closed every one of them unmerged. The next day a much smaller change shipped instead: three analytics tabs retired, one tab rebuilt to measure the pipeline people actually use, and a page that went from about 15 seconds to about 8 on a cold load and 0.3 seconds on a warm one. This post is about both halves, because the second only makes sense next to the first.</p>
+
+      <blockquote>
+        The bottom two PRs of the October stack did ship: shared UI primitives and an assignee dimension with drill-downs and CSV export. Everything stacked above them, the part that moved code between services, never reached main.
+      </blockquote>
+
+      <h2>The October stack</h2>
+
+      <p>The rewrite started from a reasonable review request: no server-side analytics code in the Next.js app. The backend service already owned the assignment and session tables, so analytics aggregation belonged there. I built it as layers. A contracts package held the Zod wire schemas and the pure transforms (date buckets, heatmap pivots, summary rollups) so both sides could share one definition of every request and response. A NestJS module exposed the endpoints. A final PR rewired the browser hooks and deleted the old routes.</p>
+
+      <p>Review shaped it more than once. One 110-file PR was too big to read, so I split it into a 32-file backend PR and a 78-file cutover PR, both based on the contracts package. Earlier PRs were squashed together when a later one rewrote an earlier module. By the end the stack looked like this:</p>
+
+      <table>
+        <thead><tr><th>Layer</th><th>Size</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>Shared UI primitives (#1231)</td><td>+1,055 / −11, 18 files</td><td>Merged Oct 22</td></tr>
+          <tr><td>Assignee dimension, talent drill-down, time metrics, CSV export (#1215)</td><td>+6,376 / −2,591, 91 files</td><td>Merged Oct 28</td></tr>
+          <tr><td>Contracts package (#1248)</td><td>+5,922 / −10, 64 files</td><td>Closed</td></tr>
+          <tr><td>NestJS analytics module (#1254)</td><td>+3,114 / −2, 32 files</td><td>Merged into its feature base only</td></tr>
+          <tr><td>Browser cutover and old-server deletion (#1255)</td><td>+3,613 / −2,207, 78 files</td><td>Closed</td></tr>
+        </tbody>
+      </table>
+
+      <p>Five more PRs from earlier iterations of the same stack were closed alongside these. No closing comment says why, and I won't invent one here. What the timing does show is that the rewrite was solving a code-location problem while the next request was about what the numbers meant.</p>
+
+      <h2>What shipped instead: measure the pipeline, not the legacy workflow</h2>
+
+      <p>The December change (#1651, +425 / −1,847, 24 files) started from a different observation, stated in its description: the legacy submission workflow gave an incomplete picture of pipeline work. Three tabs, User Progression, Sector Trends and Payments, were built on that legacy workflow, so they were retired. A bookmark to a retired tab now falls back to the first tab the viewer can open, and the old <code>type=payments</code> query returns a <code>Deprecation</code> header instead of a silent empty result. A follow-up (#1661, +18 / −828) removed four query types that nothing called any more; they now return 400.</p>
+
+      <p>The tab that stayed, Stage Metrics, was rebuilt rather than patched. The old version ran raw SQL over a task events table and took the earliest event per stage. The new one reads each task's run manifest from cloud storage and uses its status history. It reports count, mean, median and p95 for the time between consecutive steps within one task version. Repeated updates inside a step count as one visit, and returning to a step after rework starts a new one, which is the difference between "this stage is slow" and "this stage keeps getting sent back."</p>
+
+      <h2>From 15 seconds to 8, then 0.3</h2>
+
+      <p>Reading every task's manifest is the expensive part. The first version read them 16 at a time, one batch after another, and a reviewer measured about 15 seconds on the largest project and on the all-projects view. My first fix ran 8 batches of 16 at once, cutting about 80 sequential waits to about 10. On the preview that brought the large project to about 7 seconds and made the all-projects view worse, at about 28.</p>
+
+      <p>Batching was the wrong shape. Batches wait for their slowest member, so one slow read holds up fifteen fast ones. The second fix (db2047be8f) replaced batches with a bounded pool: 32 reads in flight at any moment, each manifest folded into the running totals the moment it arrives, a failed read counted and skipped rather than failing the page. Only the small aggregate is cached, for 30 seconds, tagged so a new run can invalidate it. The reviewer's numbers after that change: about 8 seconds on both views, about 0.3 on a repeat load. Each computation also logs its task count, manifest count, failed reads and the time spent in the database query versus storage reads, so the next slowdown can be located without guessing.</p>
+
+      <p>I did not filter tasks by date to make it faster, and the reason is worth a sentence: the task's creation timestamp on that table records when it was assigned to a project, not when its steps happened, so a date filter there would have quietly dropped real work.</p>
+
+      <h2>Two numbers that were wrong for boring reasons</h2>
+
+      <p><strong>The coverage notice.</strong> The page warned that 1,271 tasks on the largest project had no step history, while the Delivery tab showed 337 tasks. The old count was every project task minus every manifest found, so a task that had never started a run counted as "missing history." The fix counts only tasks that have a manifest and a current step but an empty history: tasks where history really should exist and doesn't.</p>
+
+      <p><strong>The bottleneck banner.</strong> The page highlighted the transition with the highest average time. On the largest project that was a send-back from the trainer gate to task design: 62 days, from 2 tasks. On the all-projects view it was a 56-day backward hop from a single task. Both were true and neither was a bottleneck. The new rule needs at least 5 samples, considers only forward transitions in pipeline order, and hides the banner when nothing qualifies. Rows are now sorted in pipeline order too, so the table reads top to bottom like the pipeline does.</p>
+
+      <h2>A gap that wasn't a wait</h2>
+
+      <p>One measurement, Packaging to Trainer Gate, always came out empty. The worker records Packaging completion with no current step name, and the history fold treated a null step as unknown and reset the chain, so the Packaging entry was discarded before the gate opened. The fix (#1660, +23 / −3) skips null-step events, with a regression test built from that exact sequence that fails without the fix. The PR is careful about what it claims: the cause was traced in code, not yet confirmed on a production manifest, and some zero-minute gate waits on QA may be gates that were genuinely auto-approved. The tab itself was renamed Pipeline Metrics (#1672) without changing its internal key or query type, so existing links and API callers kept working.</p>
+
+      <h2>The pattern</h2>
+
+      <p>The four December PRs total +489 / −2,701 lines. The October stack was more than ten times that size and solved a real architectural complaint, but it was answering where analytics code should live while the people reading the dashboard were asking whether its numbers described their pipeline. Closing it was cheaper than finishing it. The work that shipped deleted more than it added, and most of its value came from asking, for each number on the page, what it actually counts.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="assignee-dimension-fleet-guards-lineage-fix.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Assignee Dimension, Fleet Guards, and a Lineage Fix for an Unclaimable Task</a><br><span style="color:#8892b0;font-size:13px;">The first PR of the October analytics work, unifying Overview and All Tasks onto one catalog</span></li>
+        <li style="margin-bottom:12px;"><a href="config-driven-gate-thresholds-analytics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline</a><br><span style="color:#8892b0;font-size:13px;">The earlier analytics groundwork on the same enterprise workflow platform</span></li>
+        <li style="margin-bottom:12px;"><a href="caching-correctly-cost-experiments.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Caching Correctly: Keys, Experiments, and a Decision Overturned</a><br><span style="color:#8892b0;font-size:13px;">Another case of measuring first and letting the numbers overturn a plan</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>

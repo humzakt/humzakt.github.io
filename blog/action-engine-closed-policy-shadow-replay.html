@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts — Humza Tareen</title>
+  <meta name="description" content="How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="AI Agents, Idempotency, Reliability, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts">
+  <meta property="og:description" content="How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-02T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Idempotency">
+  <meta property="article:tag" content="Reliability">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts">
+  <meta name="twitter:description" content="How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts",
+    "description": "How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html" },
+    "keywords": ["AI Agents", "Idempotency", "Reliability", "TypeScript"],
+    "articleSection": "Production"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Shipping Side Effects Safely"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-02" itemprop="datePublished">December 2, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">AI Agents</span>
+        <span class="blog-tag">Idempotency</span>
+        <span class="blog-tag">Reliability</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Up until this week, an automated customer-support pipeline I work on was strictly read-only against commerce backends: it could read orders from Shopify and CheckoutChamp, inspect tracking, verify a customer's identity, and auto-send an approved reply (for instance, a hash-pinned affordability reply on a verified unshipped cancellation request), or hand off to a person. Giving an AI pipeline real write authority, cancelling an order in billing and fulfillment systems, raises the blast radius from "an awkward email" to "irreversibly modifying a live customer order." I built that Action Engine as four stages over two days, December 1st and 2nd. The first two stages couldn't write to a provider even if a bug bypassed every flag, and the whole thing shipped to production switched off.</p>
+
+      <blockquote>
+        When an autonomous pipeline gains write authority, the safest feature flag isn't an if-statement in front of a write client. It's merging the policy, the ledger, and the shadow evaluator before any write client exists in the codebase.
+      </blockquote>
+
+      <h2>Stage 1: Closed policy, durable ledger, zero write capability</h2>
+
+      <p>Stage 1 (PR #112, +842/−2 across 14 files) contains no pipeline wiring and no provider write clients whatsoever. Instead, it establishes the boundary the rest of the system has to obey:</p>
+
+      <ul>
+        <li><strong>Closed action policy:</strong> Rather than open-ended "tool calling," the engine defines a closed enum of allowed intents. For launch, there is exactly one permitted mutation: cancelling <em>one</em> verified, wholly unshipped, non-subscription order with no refund, store credit, retention offer, or return label involved.</li>
+        <li><strong>Additive durable ledger:</strong> A database migration records every action intent, scope, and outcome state before any side effect can be wired in.</li>
+        <li><strong>Two-tier fail-closed controls:</strong> Every individual action mode defaults to <code>OFF</code>, sitting behind a separate global Action Engine kill switch that also defaults to <code>OFF</code>. An unreadable, missing, or malformed setting resolves to disabled.</li>
+      </ul>
+
+      <p>Separating the schema and policy review from execution sounds ceremonial until you've seen how hard it is to audit state-machine invariants inside a 2,000-line PR that also contains HTTP adapters and prompt changes. Reviewing Stage 1 alone made sure the ledger transitions and fail-closed defaults were airtight before any external mutation code was written.</p>
+
+      <h2>Stage 2: Shadow evaluator and read-only replay evidence</h2>
+
+      <p>Stage 2 (PR #115, +541/−0 across 6 files, stacked on Stage 1) wires in a read-only eligibility check and shadow ledger, still with zero write capability against Shopify or CheckoutChamp. When enabled in shadow mode, the pipeline evaluates live tickets, checks whether the cancellation policy holds, and writes what the engine <em>would</em> do (intent, resolved order scope, and expected receipt) into the shadow ledger, paired with a bounded shadow reconciliation sweep.</p>
+
+      <p>Shadow evaluation is built to catch the class of bugs that unit tests never see: multi-order ambiguities, partial-fulfillment edge cases where a line item looks unshipped in one system and queued in another, or subscription orders disguised as one-time purchases. Because no write adapter exists in Stage 2 either, an accidental misconfiguration in production can at worst write a shadow row. It cannot touch a customer's order.</p>
+
+      <h2>Stage 3: Isolated adapters, execute-once claim, and read-back receipts</h2>
+
+      <p>Only in Stage 3 (PR #116, +1,406/−886 across 25 files) do the actual mutation clients enter the codebase, and they still ship behind both default-off switches. Four invariants govern every execution:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Invariant</th>
+            <th>Mechanism</th>
+            <th>Failure Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fresh pre-write verification</td>
+            <td>Every safety gate passes plus a fresh read-back from CheckoutChamp and Shopify confirms the order is still unshipped</td>
+            <td>Holds for human review if state drifted since evaluation</td>
+          </tr>
+          <tr>
+            <td>Client isolation</td>
+            <td>Dedicated action-only provider clients separate from read-only context fetchers</td>
+            <td>Read paths cannot accidentally invoke write endpoints</td>
+          </tr>
+          <tr>
+            <td>Execute-once serial claim</td>
+            <td>Ledger claims an execution slot serially with an idempotency key before firing the external call</td>
+            <td>Duplicate workers or retries cannot fire a second cancellation</td>
+          </tr>
+          <tr>
+            <td>Independent read-back receipt</td>
+            <td>After the write returns, an independent read-back verifies the order is actually cancelled in the provider</td>
+            <td>Any unknown or ambiguous result routes to a human and is <strong>never retried</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>That last rule, <em>unknown results are never retried</em>, is the most important asymmetry in side-effect engineering. When a read call times out, retrying is cheap and usually harmless. When a cancellation write times out after hitting the provider, retrying or pretending it failed risks double-mutating state or telling a customer the wrong outcome. Treating "unknown" as a terminal handoff to a human operator with read-only reconciliation keeps the pipeline safe under network flakiness.</p>
+
+      <h2>Stage 4: Autonomy levels and an approval queue</h2>
+
+      <p>Stages 2 and 3 didn't merge as separate PRs. They shipped to production together inside the fourth stage (PR #126), deployed on December 2nd, which added the part that decides <em>who</em> pulls the trigger. Every action type gets an autonomy level from L0 to L4, ranging from "never" through "a person approves each one" to fully automatic. Cancellation is capped in code at L2, the approval-queue level: the engine can prepare a cancellation, verify it and queue it, but a person approves it before the write client runs. The cap lives in code rather than in settings, so raising it takes a reviewed change, not a toggle. The same stage added parity guards so the email pipeline's cancellation rules can't drift from the cancellation workflow the sibling voice service already runs, which this design deliberately mirrors.</p>
+
+      <p>Two days later (PR #208) the shadow evaluator was extended from cancellation to every action type, with a page that shows what the engine would have done for each ticket. That page, not any setting, is the evidence that has to look right before an action type moves up a level.</p>
+
+      <h2>The pattern: separate proving eligibility from pulling the trigger</h2>
+
+      <p>Most teams bundle policy checks, provider calls, and UI toggles into one feature branch and rely on a boolean flag to keep it off until launch day. Breaking write authority into layers (closed policy and durable ledger, read-only shadow replay, execute-once adapters with independent read-back receipts, then autonomy levels) means each layer was reviewed on its own, and the riskiest code arrived last, behind the most controls. Everything shipped switched off. Turning an action on is a separate decision, made by reading what the shadow ledger says the engine would have done on real tickets, and even then a person approves every cancellation.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="idempotency-guards-state-locks-generative-ux.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Idempotency Transaction Guards &amp; State Locks</a><br><span style="color:#8892b0;font-size:13px;">Earlier execute-once and double-click deduplication patterns on generative billing paths</span></li>
+        <li style="margin-bottom:12px;"><a href="audit-safe-admin-bulk-operations.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Audit-Safe Admin Tools with Event Sourcing</a><br><span style="color:#8892b0;font-size:13px;">Durable ledgers and audit trails for high-blast-radius operations</span></li>
+        <li style="margin-bottom:12px;"><a href="pre-spend-guards-content-aware-routing.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pre-Spend Guards and Content-Aware Routing</a><br><span style="color:#8892b0;font-size:13px;">Validating hard preconditions before paying an external side-effect cost</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>

@@ -1,5 +1,119 @@
 [
   {
+    "id": "frozen-settings-check-rules-harbor-trials",
+    "title": "Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice",
+    "summary": "Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.",
+    "date": "2026-12-14",
+    "themes": [
+      "infrastructure",
+      "ml-ai"
+    ],
+    "components": [
+      "Enterprise Platform",
+      "LLM Agents",
+      "Data Migration",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html"
+    }
+  },
+  {
+    "id": "configurable-step-agents-golden-hashes",
+    "title": "Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed",
+    "summary": "Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.",
+    "date": "2026-12-08",
+    "themes": [
+      "infrastructure",
+      "ml-ai"
+    ],
+    "components": [
+      "Enterprise Platform",
+      "LLM Agents",
+      "Configuration",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html"
+    }
+  },
+  {
+    "id": "analytics-rewrite-closed-pipeline-metrics",
+    "title": "The Analytics Rewrite I Closed, and the Smaller Change That Shipped",
+    "summary": "A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.",
+    "date": "2026-12-04",
+    "themes": [
+      "infrastructure",
+      "performance"
+    ],
+    "components": [
+      "Enterprise Platform",
+      "Analytics",
+      "Performance",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html"
+    }
+  },
+  {
+    "id": "zero-downtime-kb-manifests-chunk-atomicity",
+    "title": "Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests",
+    "summary": "Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.",
+    "date": "2026-12-03",
+    "themes": [
+      "ml-ai",
+      "production"
+    ],
+    "components": [
+      "RAG",
+      "Knowledge Base",
+      "Reliability",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html"
+    }
+  },
+  {
+    "id": "action-engine-closed-policy-shadow-replay",
+    "title": "Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts",
+    "summary": "How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.",
+    "date": "2026-12-02",
+    "themes": [
+      "ml-ai",
+      "production"
+    ],
+    "components": [
+      "AI Agents",
+      "Idempotency",
+      "Reliability",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html"
+    }
+  },
+  {
+    "id": "thinking-models-safety-judge-schemas",
+    "title": "When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence",
+    "summary": "What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.",
+    "date": "2026-12-02",
+    "themes": [
+      "ml-ai",
+      "production"
+    ],
+    "components": [
+      "LLM Infrastructure",
+      "AI Evaluation",
+      "Safety Gates",
+      "TypeScript"
+    ],
+    "platforms": {
+      "medium": "https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html"
+    }
+  },
+  {
     "id": "log-levels-that-lie-week-overview-access",
     "title": "Log Levels That Lie: One Sweep, Two Repos, the Same Bug",
     "summary": "A Railway log sweep finds the same false-alarm pattern in two unrelated tools \u2014 routine lines filed as errors because log level gets assigned by output stream, not content \u2014 plus opening a manager-only weekly dashboard to every editor without leaking other editors' numbers.",

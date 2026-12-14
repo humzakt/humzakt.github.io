@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence — Humza Tareen</title>
+  <meta name="description" content="What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="LLM Infrastructure, AI Evaluation, Safety Gates, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence">
+  <meta property="og:description" content="What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-02T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="LLM Infrastructure">
+  <meta property="article:tag" content="AI Evaluation">
+  <meta property="article:tag" content="Safety Gates">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence">
+  <meta name="twitter:description" content="What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence",
+    "description": "What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html" },
+    "keywords": ["LLM Infrastructure", "AI Evaluation", "Safety Gates", "TypeScript"],
+    "articleSection": "ML/AI"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Thinking Models and Safety Judges"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-02" itemprop="datePublished">December 2, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">LLM Infrastructure</span>
+        <span class="blog-tag">AI Evaluation</span>
+        <span class="blog-tag">Safety Gates</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Swapping an Anthropic safety-judge model in an automated customer-support pipeline looks like changing one environment variable. Moving the judge to a newer, thinking-by-default Claude model in late November instead exposed two assumptions baked into every call: how complex a structured-output grammar the provider will compile, and how big <code>max_tokens</code> needs to be when reasoning tokens share the budget with the answer. The schema problem had to be solved before the switch; the token problem only appeared a day after it. Alongside both, I closed three smaller gaps in how judge evidence is grounded and how writer JSON gets recovered.</p>
+
+      <blockquote>
+        A token cap on a non-thinking model only bounds the verdict. On a thinking model, the same cap bounds the chain of thought plus the verdict, and truncation can fail the call before a verdict exists.
+      </blockquote>
+
+      <h2>Why switch at all</h2>
+
+      <p>The case for the newer model came from a measured comparison (issue #34): at equal cost, it produced 59% more replies that passed every gate and could be auto-sent. That's a large enough gain to justify the work below, and it set the bar for the change: the safety contract had to come out identical, not loosened, on the new model.</p>
+
+      <h2>Moving nested evidence out of the wire grammar</h2>
+
+      <p>The first incompatibility showed up before the newer model could run reliably at all: about 23% of its judge calls were failing on the structured-output schema. The judge's schema carried deeply nested arrays and optional branches for its <code>request_coverage</code> and <code>required_policy_statements</code> evidence, and the provider caps how many <code>anyOf</code>/nullable branches (16) and optional parameters (24) one request's grammar can contain. A looser draft schema (PR #37) brought the worst-case payload to 2,377 bytes, under a 6,000-byte budget, but two attempts were still rejected by the live API: the first because <code>additionalProperties: true</code> isn't supported, the second because the compiled grammar was too large.</p>
+
+      <p>PR #38 fixed it by splitting <em>wire enforcement</em> from <em>semantic validation</em>:</p>
+
+      <ul>
+        <li><strong>Flat wire schema:</strong> The top-level verdict object and all ten core safety-gate booleans remain strictly typed in the structured-output schema. The two deep evidence arrays move into two required string fields, <code>request_coverage_json</code> and <code>required_policy_statements_json</code>. The wire schema is now a constant 2,178 bytes, whatever the evidence contains.</li>
+        <li><strong>Fail-closed local Zod validation:</strong> On receipt, the pipeline parses both fields and validates them through the existing Zod schemas. Missing, non-string or unparseable evidence triggers the existing <code>llm_verdict_consistent</code> hold with explicit issue codes, and the stored <code>judge_evidence</code> shape is unchanged, so the dashboard didn't need to know anything happened.</li>
+      </ul>
+
+      <p>A paid replay of 216 runs checked the result: verdict-consistency failures dropped from 58 to 14. The safety rules themselves didn't change, only where they're enforced.</p>
+
+      <h2>7,334 tokens against an 8,000 ceiling</h2>
+
+      <p>The judge role moved to the newer model on November 28th. On the previous model, judge output had peaked at <code>3,494</code> tokens, comfortably under the <code>8,000</code>-token ceiling. Across the first 794 judge calls on the new model, output peaked at <code>7,334</code>, and on November 29th a live run failed permanently with <code>safety_gate_response_truncated</code> before emitting a verdict, leaving that ticket with no draft at all.</p>
+
+      <p>On a thinking-by-default model, <code>max_tokens</code> covers internal thinking and the structured response together, so a ceiling that had left more than 2x headroom became tight overnight. PR #64 adds <code>MIN_SAFETY_MAX_TOKENS_WHEN_THINKING = 16000</code> in <code>lib/ai/model-capabilities.ts</code>, applied only to the safety role and only when the configured model thinks by default. Generator, classifier, coach and non-thinking budgets stayed untouched, and because <code>max_tokens</code> is an upper bound rather than a billed reservation, the margin costs nothing on normal calls.</p>
+
+      <h2>Grounding judge exception quotes and recovering writer JSON</h2>
+
+      <p>Three adjacent fixes tightened the contract on both sides of the judge:</p>
+
+      <ul>
+        <li><strong>Binding exception quotes to supplied passages (PR #31):</strong> When the safety judge cites a policy exception quote, the pipeline now checks that the quote actually appears in the cited source passage. If it doesn't, it can rebind <em>only</em> if the quote matches exactly one other passage in the filtered source map, recording <code>exception_rebound_source_ref</code> without changing the judge's raw record. A quote with an ellipsis binds only if every piece is at least six words long and the pieces appear in order in the cited passage. All of it sits behind a default-off database setting until replay confirms it.</li>
+        <li><strong>Masking merge tags when locating writer JSON (PR #30):</strong> When the response writer emitted <code>{{merge_marker}}</code> placeholders before its JSON block, <code>extractJson</code> failed to locate the JSON block and returned "No JSON found." Masking merge-tag substrings at equal character offsets, only while scanning for the JSON boundaries, then parsing the original bytes, let the generator's existing single repair attempt run as intended.</li>
+        <li><strong>One delayed, fully re-gated retry (PR #105):</strong> An audit found <code>47</code> permanent <code>validation_or_schema</code> failures in 30 days (about 1.6 a day) that never got a second chance once the generator's format repair was exhausted. One delayed full-pipeline retry now runs for exhausted format errors only, never for safety-judge holds, identity holds, risk flags or refusals, and the retry goes through every gate again.</li>
+      </ul>
+
+      <h2>The pattern: schema complexity and reasoning budgets are model-coupled</h2>
+
+      <p>Prompts aren't the only thing that changes between model generations. Grammar limits on constrained decoding and shared thinking-plus-answer token budgets are runtime dependencies that only show up against the real API at production reasoning depth. Keeping the wire grammar minimal and doing strict validation locally kept the safety contract identical, and measuring before and after (failure rates, a paid replay, peak token counts) is what made it possible to say so.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="ai-critic-panel-verifying-generated-ads.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Critic Panel: Teaching an AI Pipeline to Check Its Own Work</a><br><span style="color:#8892b0;font-size:13px;">Earlier LLM-as-judge architecture and the subtle ways a critic itself can silently fail</span></li>
+        <li style="margin-bottom:12px;"><a href="narrated-beat-repair-identity-critics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Narrated-Beat Repair That Kept Causing Its Own Bug</a><br><span style="color:#8892b0;font-size:13px;">Judge-to-repair loops and grounded verdicts in another multi-stage AI pipeline</span></li>
+        <li style="margin-bottom:12px;"><a href="plan-gate-contradiction-chain.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Plan Gate Contradiction Chain</a><br><span style="color:#8892b0;font-size:13px;">Why planners and critics need shared, verifiable contracts</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>

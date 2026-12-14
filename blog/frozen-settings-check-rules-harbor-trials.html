@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
+  <title>Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice — Humza Tareen</title>
+  <meta name="description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Enterprise Platform, LLM Agents, Data Migration, TypeScript">
+  <link rel="canonical" href="https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html">
+  <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice">
+  <meta property="og:description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html">
+  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-14T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Enterprise Platform">
+  <meta property="article:tag" content="LLM Agents">
+  <meta property="article:tag" content="Data Migration">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice">
+  <meta name="twitter:description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
+  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice",
+    "description": "Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.",
+    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html" },
+    "keywords": ["Enterprise Platform", "LLM Agents", "Data Migration", "TypeScript"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Frozen Per Version"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-14" itemprop="datePublished">December 14, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Enterprise Platform</span>
+        <span class="blog-tag">LLM Agents</span>
+        <span class="blog-tag">Data Migration</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Once a pipeline's prompts and limits are configurable, a new failure becomes possible: an admin saves a change while a task is halfway through its run. On the enterprise workflow platform's task-generation pipeline, a single task version is produced by many separate dispatches: the next step, a retry, a queue redelivery, a different worker pod. Without some care, one version could be generated half on Tuesday's settings and half on Wednesday's, and nobody would be able to say which output came from which.</p>
+
+      <p>This post covers the second half of making the step agents configurable: freezing settings per task version, replacing two blunt repair toggles with per-stage check rules (and migrating existing projects without changing their behaviour), a Harbor trial bug that re-ran finished work, and what a 24-item code review found in all of it.</p>
+
+      <blockquote>
+        Configurable settings need a point in time. For a multi-step run, that point is the first dispatch of the version, and everything after it should read a frozen copy.
+      </blockquote>
+
+      <h2>Freeze at the first dispatch</h2>
+
+      <p>Every step now runs inside a wrapper that, on the first dispatch of a task version, fetches the effective settings for every agent the version will use and writes them to a snapshot file next to the version's other metadata in cloud storage. The write is create-only. If two first dispatches race, the second gets a conflict and reads the file the first one wrote, so both proceed on identical settings. Later steps, retries and redeliveries read the frozen entry instead of asking the backend again. A rework is a new version, so it freezes fresh settings, which is the behaviour people expect when they edit a prompt and send a task back.</p>
+
+      <p>If the settings can't be frozen, the run stops with a specific error rather than running on built-in defaults. That follows the same fail-closed rule as the configuration loader itself: a task generated on settings nobody chose is worse than a task that visibly waited.</p>
+
+      <h2>The snapshot that followed its version around</h2>
+
+      <p>Review found the first real bug in this design. The platform copies task versions in several places: reworks, roll-forward, golden-data and calibration forks, and a send-back from external QC. The copy logic copied everything in the version folder, including the snapshot. So every copied version ran on the source version's frozen settings, which defeats the point of freezing per version.</p>
+
+      <p>The fix has three parts. The shared version-copy package now always skips the snapshot path, and the calibration fork adds it to its own skip list. Each snapshot records the task and version it belongs to, so a snapshot read under the wrong version, or one missing an agent, throws instead of being used. And the "settings unavailable" error became retryable: before that change, a single brief backend outage ended a task with an unknown error instead of trying again. The regression test drives the real version-copy policy over a prior version and asserts that the copy freezes new settings.</p>
+
+      <h2>From two toggles to check rules</h2>
+
+      <p>The quality checks that run after each stage used to be governed by two flags: repair on trainer rework, per step, and repair on imported steps, both off by default. They answered one question, repair or not, for two situations. The replacement asks it per stage and per situation, with four situations instead of two (new task, world-based task, imported step, rework) and two outcomes for a failed check: repair then block, or just record it. New and world tasks repair by default; imported steps and reworks record. Individual checks can be marked advisory, which records a failure without blocking or triggering a repair. Repair rounds are set per stage, from 0 to 5, and a stage's variant inherits its parent stage's limit so the two can't drift apart. One check, the verifier obligation ledger, can never be switched off.</p>
+
+      <p>Moving existing projects onto the new rules needed a data migration, and the first version got one case wrong. It mapped a true toggle to "repair then block" and wrote nothing for a false one, but it treated a missing toggle differently from an explicit false, and a project that had switched repair off could end up recording only while its platform repaired. Because the original migration's checksum was already recorded, I added a forward reconciliation migration rather than editing history. It treats missing and false the same, writes a sparse project override only where the effective policy actually differs, and keeps imported Task Design blocking, since that stage has a gate other stages don't. The rollout notes say to back up the legacy flags first. The old toggles are still accepted and ignored if an older tab sends them, and the old controls stay on screen until the new editor ships, so no admin loses a control between two deploys.</p>
+
+      <h2>A verdict lookup that re-ran finished trials</h2>
+
+      <p>Harbor trials run generated tasks against a model to check that they work, and the trial verdict uses a configurable prompt. The first version looked the settings up from inside the Harbor pod, which turned out not to have the backend's address at all. The fix wrote a small sidecar file at packaging time carrying the task, version and config hash, and the verdict reads that instead.</p>
+
+      <p>Review then found a worse problem one layer up: if reading the verdict settings threw, the exception escaped the trial runner, the request returned 503, and the queue retried it, re-running an entire trial that had already finished. The fix catches that failure and marks the trial for manual review with its outcome intact. A sidecar that doesn't match its task and revision is rejected, and a missing one falls back to the shipped wording. The test feeds a corrupt sidecar to a completed trial and checks the outcome is held, not lost.</p>
+
+      <h2>Two admins, one document</h2>
+
+      <p>The configuration editor needed optimistic concurrency. Saves already carried the revision the editor had loaded, but review caught two gaps: the platform-level save and the new reset-to-default had no revision check. Both now take one, and the backend returns a 409 if the stored revision moved. The editor refuses to reset without a loaded revision and keeps the draft on screen after a conflict. Two smaller bugs came out of the same pass. The "unsaved changes" indicator compared serialized JSON, and the backend returned keys in a different order, so it reported changes that weren't there; it now compares stable serializations. And switching projects could silently drop an unsaved draft; the editor now counts it as unsaved. Renaming a template variable moved from a regex to the Liquid parser, so references inside conditions and filters are renamed too, and the template engine gained render and memory limits with file-system access disabled.</p>
+
+      <h2>Writing down what stays in code</h2>
+
+      <p>A configuration system invites requests to make everything configurable, so the API documentation has a section for what isn't, with reasons. Workspace layout, safety rules, output contracts, quality-gate criteria and output schemas stay in code. The tool access contract is rendered from the effective tool list, so the prompt can't promise a tool that enforcement denies. Check weights and a per-stage stuck timeout were left out because the in-process checks ignore severity and the timeout is global, so a control for either would do nothing. A setting that does nothing is worse than no setting. That list needs a pass of its own now: a few lines written before advisory checks and the helper switch landed still describe them as fixed.</p>
+
+      <h2>Where it stands</h2>
+
+      <p>The work is a three-PR stack, the API with its shared package and migrations, the pipeline with the per-version snapshot, and the admin editor, at roughly +10,100, +5,300 and +7,300 lines. A single reviewer requested changes on all three, 24 items in total. The fixes above answer most of them and are going back for another round of review. The order of work matters here too: the reviewer's own runs had the API package passing 168 of 168 tests, and the few pipeline and editor failures also failed on the base branch, which kept the review focused on design rather than on noise.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Configurable Step Agents That Change Nothing Until You Ask</a><br><span style="color:#8892b0;font-size:13px;">The first half of this work: golden hashes, narrow-only overrides, and failing closed</span></li>
+        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</a><br><span style="color:#8892b0;font-size:13px;">The same platform's pipeline metrics, rebuilt from run manifests</span></li>
+        <li style="margin-bottom:12px;"><a href="enterprise-workflow-versioning-golden-data.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline</a><br><span style="color:#8892b0;font-size:13px;">Earlier work on the task-versioning model these snapshots depend on</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+</body>
+</html>
