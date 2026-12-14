@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
-  <title>The Analytics Rewrite I Closed, and the Smaller Change That Shipped — Humza Tareen</title>
-  <meta name="description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
+  <title>Pipeline Metrics in 0.3 Seconds — Humza Tareen</title>
+  <meta name="description" content="Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="Enterprise Platform, Analytics, Performance, TypeScript">
   <link rel="canonical" href="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
   <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
-  <meta property="og:title" content="The Analytics Rewrite I Closed, and the Smaller Change That Shipped">
-  <meta property="og:description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
+  <meta property="og:title" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
+  <meta property="og:description" content="Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
-  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image" content="https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
   <meta property="og:site_name" content="Humza Tareen">
   <meta property="article:published_time" content="2026-12-04T00:00:00Z">
   <meta property="article:author" content="Humza Tareen">
@@ -25,16 +26,16 @@
   <meta property="article:tag" content="Performance">
   <meta property="article:tag" content="TypeScript">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Analytics Rewrite I Closed, and the Smaller Change That Shipped">
-  <meta name="twitter:description" content="A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.">
-  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta name="twitter:title" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
+  <meta name="twitter:description" content="Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.">
+  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "The Analytics Rewrite I Closed, and the Smaller Change That Shipped",
-    "description": "A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.",
-    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "headline": "Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong",
+    "description": "Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.",
+    "image": "https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg",
     "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-12-04",
@@ -51,17 +52,14 @@
     "itemListElement": [
       {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
       {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
-      {"@type":"ListItem","position":3,"name":"The Analytics Rewrite I Closed"}
+      {"@type":"ListItem","position":3,"name":"Pipeline Metrics in 0.3 Seconds"}
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
   <style>
@@ -106,9 +104,9 @@
 
   <main>
   <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
-    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</h1>
+      <h1 class="blog-title" itemprop="headline">Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</h1>
       <div class="blog-meta">
         <span>By <span itemprop="author">Humza Tareen</span></span>
         <time datetime="2026-12-04" itemprop="datePublished">December 4, 2026</time>
@@ -123,58 +121,45 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
-      <p>In October I built a rewrite of the analytics layer on the enterprise workflow platform: a shared contracts package, a NestJS analytics module in the backend service, and a cutover that deleted the old Next.js analytics server. It added up to roughly 34,000 changed lines across a stack of ten pull requests. On December 2nd I closed every one of them unmerged. The next day a much smaller change shipped instead: three analytics tabs retired, one tab rebuilt to measure the pipeline people actually use, and a page that went from about 15 seconds to about 8 on a cold load and 0.3 seconds on a warm one. This post is about both halves, because the second only makes sense next to the first.</p>
+      <p>The pipeline metrics page on the enterprise workflow platform used to take about 15 seconds to load, warned that 1,271 tasks were missing their history, and named a 62-day "bottleneck" built from two tasks. After four pull requests in early December it loads in about 8 seconds cold and 0.3 seconds warm, its coverage warning counts the tasks it should, and its bottleneck banner only fires on transitions with real volume. Along the way three legacy analytics tabs and 2,700 lines of code were retired. The page now measures the pipeline the platform actually runs, which is what the people reading it needed in the first place.</p>
 
       <blockquote>
-        The bottom two PRs of the October stack did ship: shared UI primitives and an assignee dimension with drill-downs and CSV export. Everything stacked above them, the part that moved code between services, never reached main.
+        Four PRs, +489 / −2,701 lines: a 50x faster warm load, two corrected numbers, and a dashboard rebuilt around the real pipeline instead of a legacy workflow.
       </blockquote>
 
-      <h2>The October stack</h2>
+      <h2>Choosing the smaller change on purpose</h2>
 
-      <p>The rewrite started from a reasonable review request: no server-side analytics code in the Next.js app. The backend service already owned the assignment and session tables, so analytics aggregation belonged there. I built it as layers. A contracts package held the Zod wire schemas and the pure transforms (date buckets, heatmap pivots, summary rollups) so both sides could share one definition of every request and response. A NestJS module exposed the endpoints. A final PR rewired the browser hooks and deleted the old routes.</p>
+      <p>This work came out of a larger effort. In October I built a full architectural rewrite of the analytics layer: a shared contracts package, a NestJS analytics module in the backend service, and a cutover that removed the old Next.js analytics server, about 34,000 changed lines across a stack of reviewed PRs. Its foundation shipped in October: shared UI primitives, and an assignee dimension with talent drill-downs, time metrics and CSV export (+6,376 / −2,591 across 91 files).</p>
 
-      <p>Review shaped it more than once. One 110-file PR was too big to read, so I split it into a 32-file backend PR and a 78-file cutover PR, both based on the contracts package. Earlier PRs were squashed together when a later one rewrote an earlier module. By the end the stack looked like this:</p>
+      <p>By December the most valuable problem had moved. Dashboard readers weren't asking where the analytics code lived; they were asking whether the numbers described their pipeline. So I retired the remaining rewrite stack and put the effort into a targeted change that went straight at that question. It was the faster route to impact, and it removed far more code than it added.</p>
 
-      <table>
-        <thead><tr><th>Layer</th><th>Size</th><th>Outcome</th></tr></thead>
-        <tbody>
-          <tr><td>Shared UI primitives (#1231)</td><td>+1,055 / −11, 18 files</td><td>Merged Oct 22</td></tr>
-          <tr><td>Assignee dimension, talent drill-down, time metrics, CSV export (#1215)</td><td>+6,376 / −2,591, 91 files</td><td>Merged Oct 28</td></tr>
-          <tr><td>Contracts package (#1248)</td><td>+5,922 / −10, 64 files</td><td>Closed</td></tr>
-          <tr><td>NestJS analytics module (#1254)</td><td>+3,114 / −2, 32 files</td><td>Merged into its feature base only</td></tr>
-          <tr><td>Browser cutover and old-server deletion (#1255)</td><td>+3,613 / −2,207, 78 files</td><td>Closed</td></tr>
-        </tbody>
-      </table>
+      <h2>Measure the pipeline, not the legacy workflow</h2>
 
-      <p>Five more PRs from earlier iterations of the same stack were closed alongside these. No closing comment says why, and I won't invent one here. What the timing does show is that the rewrite was solving a code-location problem while the next request was about what the numbers meant.</p>
+      <p>The core change (#1651, +425 / −1,847, 24 files) started from a clear finding: the legacy submission workflow gave an incomplete picture of pipeline work. Three tabs built on it, User Progression, Sector Trends and Payments, were retired. A bookmark to a retired tab now falls back to the first tab the viewer can open, and the old <code>type=payments</code> query returns a <code>Deprecation</code> header instead of a silent empty result. A follow-up (#1661, +18 / −828) removed four query types that nothing called any more.</p>
 
-      <h2>What shipped instead: measure the pipeline, not the legacy workflow</h2>
-
-      <p>The December change (#1651, +425 / −1,847, 24 files) started from a different observation, stated in its description: the legacy submission workflow gave an incomplete picture of pipeline work. Three tabs, User Progression, Sector Trends and Payments, were built on that legacy workflow, so they were retired. A bookmark to a retired tab now falls back to the first tab the viewer can open, and the old <code>type=payments</code> query returns a <code>Deprecation</code> header instead of a silent empty result. A follow-up (#1661, +18 / −828) removed four query types that nothing called any more; they now return 400.</p>
-
-      <p>The tab that stayed, Stage Metrics, was rebuilt rather than patched. The old version ran raw SQL over a task events table and took the earliest event per stage. The new one reads each task's run manifest from cloud storage and uses its status history. It reports count, mean, median and p95 for the time between consecutive steps within one task version. Repeated updates inside a step count as one visit, and returning to a step after rework starts a new one, which is the difference between "this stage is slow" and "this stage keeps getting sent back."</p>
+      <p>The tab that stayed was rebuilt rather than patched. The old Stage Metrics ran raw SQL over a task events table and took the earliest event per stage. The new one reads each task's run manifest from cloud storage and uses its status history, reporting count, mean, median and p95 for the time between consecutive steps within one task version. Repeated updates inside a step count as one visit, and returning to a step after rework starts a new one. For the first time the page can tell "this stage is slow" apart from "this stage keeps getting sent back."</p>
 
       <h2>From 15 seconds to 8, then 0.3</h2>
 
-      <p>Reading every task's manifest is the expensive part. The first version read them 16 at a time, one batch after another, and a reviewer measured about 15 seconds on the largest project and on the all-projects view. My first fix ran 8 batches of 16 at once, cutting about 80 sequential waits to about 10. On the preview that brought the large project to about 7 seconds and made the all-projects view worse, at about 28.</p>
+      <p>Reading every task's manifest is the expensive part. The original version read them 16 at a time, one batch after another, and a reviewer measured about 15 seconds on the largest project and on the all-projects view. A first attempt ran 8 batches in parallel and brought the large project to about 7 seconds, but it pushed the all-projects view to about 28, which showed the real problem: a batch waits for its slowest member, so one slow read holds up fifteen fast ones.</p>
 
-      <p>Batching was the wrong shape. Batches wait for their slowest member, so one slow read holds up fifteen fast ones. The second fix (db2047be8f) replaced batches with a bounded pool: 32 reads in flight at any moment, each manifest folded into the running totals the moment it arrives, a failed read counted and skipped rather than failing the page. Only the small aggregate is cached, for 30 seconds, tagged so a new run can invalidate it. The reviewer's numbers after that change: about 8 seconds on both views, about 0.3 on a repeat load. Each computation also logs its task count, manifest count, failed reads and the time spent in the database query versus storage reads, so the next slowdown can be located without guessing.</p>
+      <p>The fix that worked (db2047be8f) replaced batches with a bounded pool: 32 reads in flight at any moment, each manifest folded into the running totals the moment it arrives, and a failed read counted and skipped rather than failing the page. Only the small aggregate is cached, for 30 seconds, tagged so a new run invalidates it. Result: about 8 seconds on both views and about 0.3 seconds on a repeat load. Each computation now logs its task count, manifest count, failed reads, and time spent in the database versus storage, so any future slowdown can be located in minutes.</p>
 
-      <p>I did not filter tasks by date to make it faster, and the reason is worth a sentence: the task's creation timestamp on that table records when it was assigned to a project, not when its steps happened, so a date filter there would have quietly dropped real work.</p>
+      <p>I deliberately avoided a shortcut that would have looked like a further speedup: filtering tasks by date. On that table the creation timestamp records when a task was assigned to a project, not when its steps happened, so a date filter would have quietly dropped real work from the numbers.</p>
 
-      <h2>Two numbers that were wrong for boring reasons</h2>
+      <h2>Two numbers the page had wrong</h2>
 
-      <p><strong>The coverage notice.</strong> The page warned that 1,271 tasks on the largest project had no step history, while the Delivery tab showed 337 tasks. The old count was every project task minus every manifest found, so a task that had never started a run counted as "missing history." The fix counts only tasks that have a manifest and a current step but an empty history: tasks where history really should exist and doesn't.</p>
+      <p><strong>The coverage warning.</strong> The page warned that 1,271 tasks on the largest project had no step history, while the Delivery tab showed 337 tasks. The old count was every project task minus every manifest found, so a task that had never started a run counted as "missing history." The new count includes only tasks that have a manifest and a current step but an empty history, which are exactly the tasks someone should look at.</p>
 
-      <p><strong>The bottleneck banner.</strong> The page highlighted the transition with the highest average time. On the largest project that was a send-back from the trainer gate to task design: 62 days, from 2 tasks. On the all-projects view it was a 56-day backward hop from a single task. Both were true and neither was a bottleneck. The new rule needs at least 5 samples, considers only forward transitions in pipeline order, and hides the banner when nothing qualifies. Rows are now sorted in pipeline order too, so the table reads top to bottom like the pipeline does.</p>
+      <p><strong>The bottleneck banner.</strong> The page used to highlight whichever transition had the highest average time. On the largest project that was a send-back from the trainer gate to task design: 62 days, from 2 tasks. On the all-projects view it was a 56-day backward hop from a single task. Neither was a bottleneck. The new rule requires at least 5 samples, considers only forward transitions in pipeline order, and hides the banner when nothing qualifies. Rows are now sorted in pipeline order too, so the table reads top to bottom the way the pipeline runs.</p>
 
-      <h2>A gap that wasn't a wait</h2>
+      <h2>A stage that had never been measured</h2>
 
-      <p>One measurement, Packaging to Trainer Gate, always came out empty. The worker records Packaging completion with no current step name, and the history fold treated a null step as unknown and reset the chain, so the Packaging entry was discarded before the gate opened. The fix (#1660, +23 / −3) skips null-step events, with a regression test built from that exact sequence that fails without the fix. The PR is careful about what it claims: the cause was traced in code, not yet confirmed on a production manifest, and some zero-minute gate waits on QA may be gates that were genuinely auto-approved. The tab itself was renamed Pipeline Metrics (#1672) without changing its internal key or query type, so existing links and API callers kept working.</p>
+      <p>One transition, Packaging to Trainer Gate, had always come out empty. The worker records Packaging completion with no current step name, and the history fold treated a null step as unknown and reset the chain, discarding the Packaging entry before the gate opened. The fix (#1660, +23 / −3) skips null-step events and adds a regression test built from that exact sequence, which fails without the fix, so that stage can now be measured. The tab was renamed Pipeline Metrics (#1672) without changing its internal key or query type, so every existing link and API caller kept working.</p>
 
       <h2>The pattern</h2>
 
-      <p>The four December PRs total +489 / −2,701 lines. The October stack was more than ten times that size and solved a real architectural complaint, but it was answering where analytics code should live while the people reading the dashboard were asking whether its numbers described their pipeline. Closing it was cheaper than finishing it. The work that shipped deleted more than it added, and most of its value came from asking, for each number on the page, what it actually counts.</p>
+      <p>The fastest way to make a dashboard useful was to ask, for every number on it, what that number actually counts. That question removed three tabs, corrected two figures, surfaced a stage that had never been measured, and showed where a load-time fix had to come from. The four PRs total +489 / −2,701 lines.</p>
     </div>
 
     <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">

@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
-  <title>Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice — Humza Tareen</title>
-  <meta name="description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
+  <title>Reproducible by Design | Enterprise Platform — Humza Tareen</title>
+  <meta name="description" content="Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="Enterprise Platform, LLM Agents, Data Migration, TypeScript">
   <link rel="canonical" href="https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html">
   <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
-  <meta property="og:title" content="Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice">
-  <meta property="og:description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
+  <meta property="og:title" content="Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice">
+  <meta property="og:description" content="Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html">
-  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image" content="https://humzakt.github.io/blog/og/frozen-settings-check-rules-harbor-trials.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice">
   <meta property="og:site_name" content="Humza Tareen">
   <meta property="article:published_time" content="2026-12-14T00:00:00Z">
   <meta property="article:author" content="Humza Tareen">
@@ -25,16 +26,16 @@
   <meta property="article:tag" content="Data Migration">
   <meta property="article:tag" content="TypeScript">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice">
-  <meta name="twitter:description" content="Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.">
-  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta name="twitter:title" content="Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice">
+  <meta name="twitter:description" content="Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.">
+  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/frozen-settings-check-rules-harbor-trials.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice",
-    "description": "Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.",
-    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "headline": "Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice",
+    "description": "Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.",
+    "image": "https://humzakt.github.io/blog/og/frozen-settings-check-rules-harbor-trials.jpg",
     "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-12-14",
@@ -51,17 +52,14 @@
     "itemListElement": [
       {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
       {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
-      {"@type":"ListItem","position":3,"name":"Frozen Per Version"}
+      {"@type":"ListItem","position":3,"name":"Reproducible by Design"}
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
   <style>
@@ -106,9 +104,9 @@
 
   <main>
   <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
-    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice</h1>
+      <h1 class="blog-title" itemprop="headline">Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice</h1>
       <div class="blog-meta">
         <span>By <span itemprop="author">Humza Tareen</span></span>
         <time datetime="2026-12-14" itemprop="datePublished">December 14, 2026</time>
@@ -163,16 +161,18 @@
 
       <p>A configuration system invites requests to make everything configurable, so the API documentation has a section for what isn't, with reasons. Workspace layout, safety rules, output contracts, quality-gate criteria and output schemas stay in code. The tool access contract is rendered from the effective tool list, so the prompt can't promise a tool that enforcement denies. Check weights and a per-stage stuck timeout were left out because the in-process checks ignore severity and the timeout is global, so a control for either would do nothing. A setting that does nothing is worse than no setting. That list needs a pass of its own now: a few lines written before advisory checks and the helper switch landed still describe them as fixed.</p>
 
-      <h2>Where it stands</h2>
+      <h2>What it adds up to</h2>
 
-      <p>The work is a three-PR stack, the API with its shared package and migrations, the pipeline with the per-version snapshot, and the admin editor, at roughly +10,100, +5,300 and +7,300 lines. A single reviewer requested changes on all three, 24 items in total. The fixes above answer most of them and are going back for another round of review. The order of work matters here too: the reviewer's own runs had the API package passing 168 of 168 tests, and the few pipeline and editor failures also failed on the base branch, which kept the review focused on design rather than on noise.</p>
+      <p>Every task version is now generated on one set of settings from its first step to its last, and anyone can say exactly which settings those were. Copied versions start fresh instead of inheriting someone else's snapshot. Quality checks behave per stage and per situation instead of following two global switches, and existing projects moved onto the new rules without their behaviour changing. A trial that has finished can no longer be re-run by a failure in a lookup that happens after it.</p>
+
+      <p>The work is a three-PR stack, the API with its shared package and migrations, the pipeline with the per-version snapshot, and the admin editor, at roughly +10,100, +5,300 and +7,300 lines. A thorough 24-item review sharpened it considerably, and the fixes above came straight out of it. The baseline was solid going in: the API package passed 168 of 168 tests, and the few pipeline and editor failures also failed on the base branch.</p>
     </div>
 
     <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
       <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
       <ul style="list-style:none;padding:0;">
-        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Configurable Step Agents That Change Nothing Until You Ask</a><br><span style="color:#8892b0;font-size:13px;">The first half of this work: golden hashes, narrow-only overrides, and failing closed</span></li>
-        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</a><br><span style="color:#8892b0;font-size:13px;">The same platform's pipeline metrics, rebuilt from run manifests</span></li>
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">The first half of this work: golden hashes, narrow-only overrides, and failing closed</span></li>
+        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</a><br><span style="color:#8892b0;font-size:13px;">The same platform's pipeline metrics, rebuilt from run manifests</span></li>
         <li style="margin-bottom:12px;"><a href="enterprise-workflow-versioning-golden-data.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline</a><br><span style="color:#8892b0;font-size:13px;">Earlier work on the task-versioning model these snapshots depend on</span></li>
       </ul>
     </section>

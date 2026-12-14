@@ -163,12 +163,12 @@
     </item>
 
     <item>
-      <title>Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice</title>
+      <title>Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice</title>
       <link>https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html</link>
       <guid isPermaLink="true">https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <dc:creator>Humza Tareen</dc:creator>
-      <description>Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.</description>
+      <description>Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.</description>
       <category>Enterprise Platform</category>
       <category>LLM Agents</category>
       <category>Data Migration</category>
@@ -176,12 +176,12 @@
     </item>
 
     <item>
-      <title>Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed</title>
+      <title>Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</title>
       <link>https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html</link>
       <guid isPermaLink="true">https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <dc:creator>Humza Tareen</dc:creator>
-      <description>Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.</description>
+      <description>Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.</description>
       <category>Enterprise Platform</category>
       <category>LLM Agents</category>
       <category>Configuration</category>
@@ -189,12 +189,12 @@
     </item>
 
     <item>
-      <title>The Analytics Rewrite I Closed, and the Smaller Change That Shipped</title>
+      <title>Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</title>
       <link>https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html</link>
       <guid isPermaLink="true">https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <dc:creator>Humza Tareen</dc:creator>
-      <description>A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.</description>
+      <description>Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.</description>
       <category>Enterprise Platform</category>
       <category>Analytics</category>
       <category>Performance</category>

@@ -4,26 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
-  <title>Blog — Humza Tareen | Cloud Architecture &amp; AI Engineering</title>
-  <meta name="description" content="Technical articles on GCP cloud architecture, AI/ML infrastructure, and lessons from building production systems at scale.">
+  <title>Engineering Blog — Humza Tareen | LLM Agents &amp; AI Systems</title>
+  <meta name="description" content="Engineering deep-dives on LLM agents, AI evaluation, RAG, AI video pipelines and production infrastructure, from real systems with real numbers.">
   <meta name="author" content="Humza Tareen">
-  <meta property="og:title" content="Blog — Humza Tareen">
-  <meta property="og:description" content="Technical articles on cloud architecture, AI/ML infrastructure, and production engineering.">
+  <meta property="og:title" content="Engineering Blog — Humza Tareen">
+  <meta property="og:description" content="Engineering deep-dives on LLM agents, AI evaluation, RAG, AI video pipelines and production infrastructure, from real systems with real numbers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://humzakt.github.io/blog.html">
-  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image" content="https://humzakt.github.io/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Humza Tareen, AI Engineer and Researcher">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Blog — Humza Tareen">
-  <meta name="twitter:description" content="Technical articles on cloud architecture, AI/ML infrastructure, and production engineering.">
-  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
-  <meta name="keywords" content="Humza Tareen, Blog, GCP, Cloud Architecture, AI Engineering, Kubernetes, Cloud Run, AlloyDB, Pub/Sub, Microservices, Production Engineering, FastAPI, Python">
+  <meta name="twitter:title" content="Engineering Blog — Humza Tareen">
+  <meta name="twitter:description" content="Engineering deep-dives on LLM agents, AI evaluation, RAG, AI video pipelines and production infrastructure, from real systems with real numbers.">
+  <meta name="twitter:image" content="https://humzakt.github.io/og-default.jpg">
+  <meta name="keywords" content="Humza Tareen, Engineering Blog, LLM Agents, AI Engineering, AI Evaluation, RAG, LLM-as-Judge, AI Video Generation, Production Engineering, TypeScript, Python, GCP">
   <link rel="canonical" href="https://humzakt.github.io/blog.html">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "Humza Tareen — Engineering Blog",
-    "description": "Technical deep-dives on cloud architecture, AI/ML infrastructure, and production engineering.",
+    "description": "Engineering deep-dives on LLM agents, AI evaluation, RAG, AI video pipelines and production infrastructure.",
     "url": "https://humzakt.github.io/blog.html",
     "author": {
       "@type": "Person",
@@ -239,9 +242,9 @@
 
     <!-- Article grid (JS-rendered from article-meta.json) -->
     <div class="blog-grid" id="blog-grid">
-      <a class="blog-card" href="blog/frozen-settings-check-rules-harbor-trials.html"><h3>Frozen Per Version: Settings Snapshots, Check Rules, and a Trial That Ran Twice</h3><p>Making an LLM task pipeline's configurable settings safe mid-run: snapshots frozen at a version's first dispatch, a copy bug that carried them to the wrong version, two repair toggles migrated to per-stage check rules without changing behaviour, and a verdict lookup that re-ran finished Harbor trials.</p></a>
-      <a class="blog-card" href="blog/configurable-step-agents-golden-hashes.html"><h3>Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed</h3><p>Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.</p></a>
-      <a class="blog-card" href="blog/analytics-rewrite-closed-pipeline-metrics.html"><h3>The Analytics Rewrite I Closed, and the Smaller Change That Shipped</h3><p>A 34,000-line analytics migration stack closed unmerged, and the 2,700-line deletion that replaced it: three legacy tabs retired, stage metrics rebuilt from run manifests, a bounded read pool that took a page from 15 seconds to 8, and two numbers that were wrong for boring reasons.</p></a>
+      <a class="blog-card" href="blog/frozen-settings-check-rules-harbor-trials.html"><h3>Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice</h3><p>Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.</p></a>
+      <a class="blog-card" href="blog/configurable-step-agents-golden-hashes.html"><h3>Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</h3><p>Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.</p></a>
+      <a class="blog-card" href="blog/analytics-rewrite-closed-pipeline-metrics.html"><h3>Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</h3><p>Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.</p></a>
       <a class="blog-card" href="blog/zero-downtime-kb-manifests-chunk-atomicity.html"><h3>Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests</h3><p>Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.</p></a>
       <a class="blog-card" href="blog/action-engine-closed-policy-shadow-replay.html"><h3>Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</h3><p>How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.</p></a>
       <a class="blog-card" href="blog/thinking-models-safety-judge-schemas.html"><h3>When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h3><p>What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.</p></a>

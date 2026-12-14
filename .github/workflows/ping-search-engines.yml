@@ -17,7 +17,7 @@ jobs:
       - name: Submit URLs to IndexNow (Bing, Yandex, Seznam, Naver)
         run: |
           KEY=$(cat indexnow-key.txt)
-          URLS=$(grep -oP 'https://humzakt\.github\.io[^<]+' sitemap.xml | head -50)
+          URLS=$(grep -oP 'https://humzakt\.github\.io[^<]+' sitemap.xml)
           if [ -z "$URLS" ]; then
             echo "No URLs found in sitemap.xml, skipping."
             exit 0

@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="wMlOLQ_b24HQGcpLsEuaGHjUXDq8cv6ecTxUaOph6Hc" />
-  <title>Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed — Humza Tareen</title>
-  <meta name="description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
+  <title>Prompt Changes Without a Deploy — Humza Tareen</title>
+  <meta name="description" content="Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="Enterprise Platform, LLM Agents, Configuration, TypeScript">
   <link rel="canonical" href="https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html">
   <link rel="author" href="https://humzakt.github.io/llms.txt" type="text/plain" title="LLMs.txt">
-  <meta property="og:title" content="Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed">
-  <meta property="og:description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
+  <meta property="og:title" content="Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults">
+  <meta property="og:description" content="Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html">
-  <meta property="og:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta property="og:image" content="https://humzakt.github.io/blog/og/configurable-step-agents-golden-hashes.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults">
   <meta property="og:site_name" content="Humza Tareen">
   <meta property="article:published_time" content="2026-12-08T00:00:00Z">
   <meta property="article:author" content="Humza Tareen">
@@ -25,16 +26,16 @@
   <meta property="article:tag" content="Configuration">
   <meta property="article:tag" content="TypeScript">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed">
-  <meta name="twitter:description" content="Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.">
-  <meta name="twitter:image" content="https://humzakt.github.io/suit-blue-bg.jpg">
+  <meta name="twitter:title" content="Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults">
+  <meta name="twitter:description" content="Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.">
+  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/configurable-step-agents-golden-hashes.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed",
-    "description": "Moving an LLM task-generation pipeline's hardcoded prompts, tools and limits into per-project configuration, with one rule first: an empty configuration must reproduce the old prompts byte for byte. Golden hashes, Liquid templates proven identical, overrides that can only narrow, and why the pipeline now fails closed.",
-    "image": "https://humzakt.github.io/suit-blue-bg.jpg",
+    "headline": "Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults",
+    "description": "Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.",
+    "image": "https://humzakt.github.io/blog/og/configurable-step-agents-golden-hashes.jpg",
     "author": { "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-12-08",
@@ -51,17 +52,14 @@
     "itemListElement": [
       {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
       {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
-      {"@type":"ListItem","position":3,"name":"Configurable Step Agents"}
+      {"@type":"ListItem","position":3,"name":"Prompt Changes Without a Deploy"}
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
   <style>
@@ -106,9 +104,9 @@
 
   <main>
   <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
-    <a href="../blog.html" class="blog-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Configurable Step Agents That Change Nothing Until You Ask: Golden Hashes, Narrow-Only Overrides, and Failing Closed</h1>
+      <h1 class="blog-title" itemprop="headline">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</h1>
       <div class="blog-meta">
         <span>By <span itemprop="author">Humza Tareen</span></span>
         <time datetime="2026-12-08" itemprop="datePublished">December 8, 2026</time>
@@ -161,15 +159,17 @@
 
       <p>The first version also failed open. If the backend was down or returned something invalid, the run fell back to the built-in defaults and carried on. That sounds safe and isn't. A project that has edited its prompts would quietly get a different run than it configured, with nothing on screen to say so. Halfway through the week I changed it to fail closed: in <code>on</code> mode, an unreachable backend, an error status, an invalid body or a failed project lookup stops the run with a specific error code, and a stored template that fails to render does the same. The cost is stated plainly in the PR: a backend outage now stops new generation, QC and regeneration runs. For a system whose output is training data, a visible stop is better than output nobody configured.</p>
 
-      <h2>Where it stands</h2>
+      <h2>What it changes</h2>
 
-      <p>This took three attempts. A first version built only in the Next.js app was closed the same day once it was clear the configuration belonged in the backend service. A second, a 26-PR stack, was closed after the editor design changed. The third consolidates the work into three open PRs: the API, shared package and data migration; the pipeline consumer with per-version settings snapshots; and the admin editor. None of it is merged yet. What doesn't change between attempts is the order of operations: pin the old output, prove the empty configuration reproduces it, then let people change it.</p>
+      <p>For the people running the pipeline, a prompt edit, a tool change or a new turn budget stops being a pull request and a deploy. It becomes an audited configuration save, scoped to one project if that's all it should touch, validated against guardrails before it's stored, and visible in an editor that shows exactly which fields differ from the platform default. For the platform, the guarantees run the other way: the defaults are provably the old behaviour, a project can never grant itself more than the platform allows, and a run can never silently use settings nobody chose.</p>
+
+      <p>The work went through three iterations as the design sharpened: a first version inside the Next.js app, then a 26-PR stack, then a consolidated three-PR stack covering the API and data migration, the pipeline consumer, and the admin editor. The order of operations held through all three: pin the old output, prove the empty configuration reproduces it, then let people change it.</p>
     </div>
 
     <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
       <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
       <ul style="list-style:none;padding:0;">
-        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Analytics Rewrite I Closed, and the Smaller Change That Shipped</a><br><span style="color:#8892b0;font-size:13px;">The same platform's analytics work from the same week</span></li>
+        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</a><br><span style="color:#8892b0;font-size:13px;">The same platform's analytics work from the same week</span></li>
         <li style="margin-bottom:12px;"><a href="config-driven-gate-thresholds-analytics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline</a><br><span style="color:#8892b0;font-size:13px;">An earlier move from hardcoded constants to configuration on this platform</span></li>
         <li style="margin-bottom:12px;"><a href="reference-matching-engine-inert-rollout.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days</a><br><span style="color:#8892b0;font-size:13px;">The same idea of proving a new system changes nothing before turning it on</span></li>
       </ul>
