@@ -21,8 +21,8 @@ User-agent: *
 Allow: /
 Disallow: /HumzaTareen_Resume/
 
-Sitemap: https://humzakt.github.io/sitemap-index.xml
-Sitemap: https://humzakt.github.io/sitemap.xml
+Sitemap: https://humzatareen.com/sitemap-index.xml
+Sitemap: https://humzatareen.com/sitemap.xml
 
-# Feed: https://humzakt.github.io/blog/feed.xml
-# llms.txt: https://humzakt.github.io/llms.txt (full text: /llms-full.txt)
+# Feed: https://humzatareen.com/blog/feed.xml
+# llms.txt: https://humzatareen.com/llms.txt (full text: /llms-full.txt)

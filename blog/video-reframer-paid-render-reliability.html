@@ -8,13 +8,13 @@
   <meta name="description" content="An AI outpainting tool that turns 9:16 video into 16:9 meets paid work: vendor retries instead of abandoned renders, 720p billed as 1080p, and a fallback chain.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="AI Video, Reliability, Cost Engineering, Video Rendering, TypeScript">
-  <link rel="canonical" href="https://humzakt.github.io/blog/video-reframer-paid-render-reliability.html">
-  <link rel="author" href="https://humzakt.github.io/">
+  <link rel="canonical" href="https://humzatareen.com/blog/video-reframer-paid-render-reliability.html">
+  <link rel="author" href="https://humzatareen.com/">
   <meta property="og:title" content="Stop Losing Paid Renders: Hardening a Portrait-to-Widescreen Reframing Tool">
   <meta property="og:description" content="A young AI outpainting tool that turns 9:16 video into 16:9 starts handling real paid work: vendor retries instead of abandoned renders, 720p quietly billed as 1080p, and a two-tier fallback chain across models that disagree with each other's documentation.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://humzakt.github.io/blog/video-reframer-paid-render-reliability.html">
-  <meta property="og:image" content="https://humzakt.github.io/blog/og/video-reframer-paid-render-reliability.jpg">
+  <meta property="og:url" content="https://humzatareen.com/blog/video-reframer-paid-render-reliability.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/video-reframer-paid-render-reliability.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Stop Losing Paid Renders: Hardening a Portrait-to-Widescreen Reframing Tool">
@@ -28,19 +28,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stop Losing Paid Renders: Hardening a Portrait-to-Widescreen Reframing Tool">
   <meta name="twitter:description" content="A young AI outpainting tool that turns 9:16 video into 16:9 starts handling real paid work: vendor retries instead of abandoned renders, 720p quietly billed as 1080p, and a two-tier fallback chain across models that disagree with each other's documentation.">
-  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/video-reframer-paid-render-reliability.jpg">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/video-reframer-paid-render-reliability.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Stop Losing Paid Renders: Hardening a Portrait-to-Widescreen Reframing Tool",
     "description": "A young AI outpainting tool that turns 9:16 video into 16:9 starts handling real paid work: vendor retries instead of abandoned renders, 720p quietly billed as 1080p, and a two-tier fallback chain across models that disagree with each other's documentation.",
-    "image": "https://humzakt.github.io/blog/og/video-reframer-paid-render-reliability.jpg",
-    "author": { "@id": "https://humzakt.github.io/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "image": "https://humzatareen.com/blog/og/video-reframer-paid-render-reliability.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-09-21",
     "dateModified": "2026-09-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/video-reframer-paid-render-reliability.html" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/video-reframer-paid-render-reliability.html" },
     "keywords": ["AI Video", "Reliability", "Cost Engineering", "Video Rendering"],
     "articleSection": "ML / AI"
   }
@@ -50,8 +50,8 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
-      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
       {"@type":"ListItem","position":3,"name":"Stop Losing Paid Renders"}
     ]
   }
@@ -61,7 +61,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
   <style>
     .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
     .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }

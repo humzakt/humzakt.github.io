@@ -8,13 +8,13 @@
   <meta name="description" content="How I built and hardened an automated rating service that scores LLM outputs. Idempotent Cloud Tasks, LiteLLM proxy, Redis state management, and VPC networking.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="LLM, Auto-Rating, Cloud Run, Cloud Tasks, Redis, LiteLLM, PostgreSQL, Python, FastAPI">
-  <link rel="canonical" href="https://humzakt.github.io/blog/auto-rater-service-llm-scoring.html">
-  <link rel="author" href="https://humzakt.github.io/">
+  <link rel="canonical" href="https://humzatareen.com/blog/auto-rater-service-llm-scoring.html">
+  <link rel="author" href="https://humzatareen.com/">
   <meta property="og:title" content="LLM Scoring: Prototype to Production">
   <meta property="og:description" content="How I built and hardened an automated rating service that scores LLM outputs. From idempotent Cloud Tasks to LiteLLM proxy, Redis state management, and VPC networking battles.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://humzakt.github.io/blog/auto-rater-service-llm-scoring.html">
-  <meta property="og:image" content="https://humzakt.github.io/blog/og/auto-rater-service-llm-scoring.jpg">
+  <meta property="og:url" content="https://humzatareen.com/blog/auto-rater-service-llm-scoring.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/auto-rater-service-llm-scoring.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="LLM Scoring: Prototype to Production">
@@ -30,19 +30,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LLM Scoring: Prototype to Production">
   <meta name="twitter:description" content="Idempotent Cloud Tasks, LiteLLM proxy, Redis state management, and VPC networking battles.">
-  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/auto-rater-service-llm-scoring.jpg">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/auto-rater-service-llm-scoring.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "LLM Scoring: Prototype to Production",
     "description": "How I built and hardened an automated rating service that scores LLM outputs.",
-    "image": "https://humzakt.github.io/blog/og/auto-rater-service-llm-scoring.jpg",
-    "author": { "@id": "https://humzakt.github.io/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "image": "https://humzatareen.com/blog/og/auto-rater-service-llm-scoring.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-02-08",
     "dateModified": "2026-02-08",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/auto-rater-service-llm-scoring.html" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/auto-rater-service-llm-scoring.html" },
     "keywords": ["Cloud Run", "Cloud Tasks", "Redis", "LiteLLM", "Python", "FastAPI"],
     "articleSection": "AI Infrastructure"
   }
@@ -52,7 +52,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
   <style>
     .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
     .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
@@ -93,9 +93,9 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://humzakt.github.io/" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://humzakt.github.io/blog.html" },
-      { "@type": "ListItem", "position": 3, "name": "Building an Automated LLM Scoring Service: From Prototype to Production", "item": "https://humzakt.github.io/blog/auto-rater-service-llm-scoring.html" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://humzatareen.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://humzatareen.com/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "Building an Automated LLM Scoring Service: From Prototype to Production", "item": "https://humzatareen.com/blog/auto-rater-service-llm-scoring.html" }
     ]
   }
   </script>

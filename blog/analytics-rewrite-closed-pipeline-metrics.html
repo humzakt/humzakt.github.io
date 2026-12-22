@@ -8,13 +8,13 @@
   <meta name="description" content="Rebuilding analytics around the pipeline it runs: stage metrics from run manifests, load time cut from 15 seconds to 0.3 warm, and 2,700 legacy lines retired.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="Enterprise Platform, Analytics, Performance, TypeScript">
-  <link rel="canonical" href="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
-  <link rel="author" href="https://humzakt.github.io/">
+  <link rel="canonical" href="https://humzatareen.com/blog/analytics-rewrite-closed-pipeline-metrics.html">
+  <link rel="author" href="https://humzatareen.com/">
   <meta property="og:title" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
   <meta property="og:description" content="Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html">
-  <meta property="og:image" content="https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
+  <meta property="og:url" content="https://humzatareen.com/blog/analytics-rewrite-closed-pipeline-metrics.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
@@ -28,19 +28,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong">
   <meta name="twitter:description" content="Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.">
-  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong",
     "description": "Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.",
-    "image": "https://humzakt.github.io/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg",
-    "author": { "@id": "https://humzakt.github.io/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "image": "https://humzatareen.com/blog/og/analytics-rewrite-closed-pipeline-metrics.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-12-04",
     "dateModified": "2026-12-04",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/analytics-rewrite-closed-pipeline-metrics.html" },
     "keywords": ["Enterprise Platform", "Analytics", "Performance", "TypeScript"],
     "articleSection": "Infrastructure"
   }
@@ -50,8 +50,8 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzakt.github.io/"},
-      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzakt.github.io/blog.html"},
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
       {"@type":"ListItem","position":3,"name":"Pipeline Metrics in 0.3 Seconds"}
     ]
   }
@@ -61,7 +61,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
   <style>
     .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
     .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }

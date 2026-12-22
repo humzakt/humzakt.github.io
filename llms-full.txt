@@ -4,7 +4,7 @@
 
 ## N-Person Cast: Teaching a One-Presenter Video Pipeline to Handle a Cast
 
-URL: https://humzakt.github.io/blog/multi-presenter-cast-pipeline.html
+URL: https://humzatareen.com/blog/multi-presenter-cast-pipeline.html
 
 Extending an AI ad pipeline built for one on-camera presenter into one that can cast two: voice cloning from a vendor-accepted sample, a plan gate that binds a cast, and five separate ways the feature shipped correct and stayed inert.
 
@@ -12,7 +12,7 @@ Extending an AI ad pipeline built for one on-camera presenter into one that can 
 
 ## Every God File Split: Enforcing a 400-Line Cap Across a Video Pipeline
 
-URL: https://humzakt.github.io/blog/modularization-400-line-file-cap.html
+URL: https://humzatareen.com/blog/modularization-400-line-file-cap.html
 
 Splitting a 15,177-line wizard runner and a 7,341-line page component into modules, then closing the gaps the split itself created — dead error handling, a stale-cache bug hit twice, and a hard 400-line cap enforced at lint time on main and dev alike.
 
@@ -20,7 +20,7 @@ Splitting a 15,177-line wizard runner and a 7,341-line page component into modul
 
 ## The Critic Panel: Teaching an AI Pipeline to Check Its Own Work
 
-URL: https://humzakt.github.io/blog/ai-critic-panel-verifying-generated-ads.html
+URL: https://humzatareen.com/blog/ai-critic-panel-verifying-generated-ads.html
 
 Building a panel of AI critics that check a generated ad against itself — same product, same person, does the cutaway match its line, is the person alive — and the ways a critic itself can be quietly wrong: starved of slots, unable to fail, or grading a picture that will never render.
 
@@ -28,7 +28,7 @@ Building a panel of AI critics that check a generated ad against itself — same
 
 ## The Plan Gate Contradiction Chain: When a Planner Is Blind to Its Own Grading Criteria
 
-URL: https://humzakt.github.io/blog/plan-gate-contradiction-chain.html
+URL: https://humzatareen.com/blog/plan-gate-contradiction-chain.html
 
 A recurring bug class in an AI ad planner: the plan and the gate meant to check it disagree, a role gets overwritten after the prose is written for it, and a judge's findings go nowhere because a re-roll re-reads the old verdict.
 
@@ -36,7 +36,7 @@ A recurring bug class in an AI ad planner: the plan and the gate meant to check 
 
 ## B-Roll Gone Wrong: Strangers in Cutaways, Color Swings, and a Library That Couldn't Say No
 
-URL: https://humzakt.github.io/blog/broll-cutaway-defects-library-gap.html
+URL: https://humzatareen.com/blog/broll-cutaway-defects-library-gap.html
 
 A cluster of b-roll and cutaway content-quality defects in an AI ad generator: a stranger in a cutaway, a color grade that was never actually called, a library that returned a bad match instead of admitting it had none, and near-miss fixes that shipped inert.
 
@@ -44,7 +44,7 @@ A cluster of b-roll and cutaway content-quality defects in an AI ad generator: a
 
 ## What Paid Runs Found: Reconciling a Video Pipeline's Cost Ledger
 
-URL: https://humzakt.github.io/blog/ledger-billing-reconciliation-paid-runs.html
+URL: https://humzatareen.com/blog/ledger-billing-reconciliation-paid-runs.html
 
 Real money billed at $0, a resume path that silently re-decided a paid render's settings, a $0.82 measurement of the wrong build, and a reconciliation script that had to recount artifacts because nobody had vendor dashboard access.
 
@@ -52,7 +52,7 @@ Real money billed at $0, a resume path that silently re-decided a paid render's 
 
 ## From J/L-Cuts to One Call: Consolidating a Video Pipeline's Voiceover Path
 
-URL: https://humzakt.github.io/blog/one-call-voiceover-consolidation.html
+URL: https://humzatareen.com/blog/one-call-voiceover-consolidation.html
 
 Moving an AI video pipeline from fifteen independent voice-synthesis calls stitched together to one continuous take, and the string of measurement bugs found proving it actually worked.
 
@@ -60,7 +60,7 @@ Moving an AI video pipeline from fifteen independent voice-synthesis calls stitc
 
 ## A Brand's Voice Becomes Persistent: Avatar Profiles Instead of Per-Run Re-Supply
 
-URL: https://humzakt.github.io/blog/brand-voice-avatar-profile-persistence.html
+URL: https://humzatareen.com/blog/brand-voice-avatar-profile-persistence.html
 
 Splitting a video pipeline's brand identity from its per-run reference: a persistent voice profile, a route built on purpose instead of a thin forwarder, and an avatar client that shipped deliberately without a feature flag.
 
@@ -68,7 +68,7 @@ Splitting a video pipeline's brand identity from its per-run reference: a persis
 
 ## Making the Swipe Follow Its Reference: Placement, Timing, Color, and Multi-Shot Bundling
 
-URL: https://humzakt.github.io/blog/reference-fidelity-swipe-fixes.html
+URL: https://humzatareen.com/blog/reference-fidelity-swipe-fixes.html
 
 A month of editor complaints that a swiped AI ad no longer matched its reference — traced through a three-layer role-casting bug, a word budget measured in the wrong voice, a color pipeline reading RGB as GBR, and a multi-shot bundle the planner had been computing and discarding for two weeks.
 
@@ -76,7 +76,7 @@ A month of editor complaints that a swiped AI ad no longer matched its reference
 
 ## Building a Six-Reference Sweep: An Eval Harness for AI Video Generation
 
-URL: https://humzakt.github.io/blog/six-reference-sweep-eval-harness.html
+URL: https://humzatareen.com/blog/six-reference-sweep-eval-harness.html
 
 Packaging a render-six-references-and-measure workflow into a reusable skill for an AI ad generator, and the audit backlog it surfaced: dead flags, a stop-ship brand gate, a misspelled brand name on a finished master, and a documentation culture that corrects its own wrong claims.
 
@@ -84,7 +84,7 @@ Packaging a render-six-references-and-measure workflow into a reusable skill for
 
 ## Repeat a Clip, Pin It Everywhere: Fixing Instance Semantics in a Render Batch Tool
 
-URL: https://humzakt.github.io/blog/render-web-clip-repeat-pinning.html
+URL: https://humzatareen.com/blog/render-web-clip-repeat-pinning.html
 
 A render-batch builder tool couldn't do what every NLE and design tool takes for granted: put the same clip in a slot twice. Two PRs on modeling instances correctly — explicit repeats, cross-variant pinning, and a follow-up that found the first fix's own claim was wrong.
 
@@ -92,7 +92,7 @@ A render-batch builder tool couldn't do what every NLE and design tool takes for
 
 ## Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice
 
-URL: https://humzakt.github.io/blog/frozen-settings-check-rules-harbor-trials.html
+URL: https://humzatareen.com/blog/frozen-settings-check-rules-harbor-trials.html
 
 Making every task version in an LLM pipeline run on one set of settings from first step to last: snapshots frozen at first dispatch and isolated from version copies, repair toggles migrated to per-stage check rules with no behaviour change, and finished Harbor trials protected from re-runs.
 
@@ -100,7 +100,7 @@ Making every task version in an LLM pipeline run on one set of settings from fir
 
 ## Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults
 
-URL: https://humzakt.github.io/blog/configurable-step-agents-golden-hashes.html
+URL: https://humzatareen.com/blog/configurable-step-agents-golden-hashes.html
 
 Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits into audited per-project configuration, with defaults proven byte-identical to the old prompts: 136 golden hashes, Liquid templates checked by string equality, overrides that can only narrow, and a pipeline that fails closed.
 
@@ -108,7 +108,7 @@ Turning an LLM task-generation pipeline's hardcoded prompts, tools and limits in
 
 ## Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong
 
-URL: https://humzakt.github.io/blog/analytics-rewrite-closed-pipeline-metrics.html
+URL: https://humzatareen.com/blog/analytics-rewrite-closed-pipeline-metrics.html
 
 Rebuilding an enterprise platform's analytics around the pipeline it actually runs: stage metrics from run manifests, a bounded read pool that cut load time from 15 seconds to 8 cold and 0.3 warm, three legacy tabs and 2,700 lines retired, and two misleading numbers corrected.
 
@@ -116,7 +116,7 @@ Rebuilding an enterprise platform's analytics around the pipeline it actually ru
 
 ## Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests
 
-URL: https://humzakt.github.io/blog/zero-downtime-kb-manifests-chunk-atomicity.html
+URL: https://humzatareen.com/blog/zero-downtime-kb-manifests-chunk-atomicity.html
 
 Three production knowledge-base failure modes in an AI support pipeline: missing sibling chunks on 93% of split sections, re-index blackout windows fixed by staged embedding swaps, and silent code-to-KB drift solved with anchored manifests.
 
@@ -124,7 +124,7 @@ Three production knowledge-base failure modes in an AI support pipeline: missing
 
 ## Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts
 
-URL: https://humzakt.github.io/blog/action-engine-closed-policy-shadow-replay.html
+URL: https://humzatareen.com/blog/action-engine-closed-policy-shadow-replay.html
 
 How to give an AI customer-support pipeline real order-cancellation authority in four stages: a closed policy and ledger with zero write code, a read-only shadow evaluator, isolated execute-once adapters with read-back receipts, and per-action autonomy levels with an approval queue.
 
@@ -132,7 +132,7 @@ How to give an AI customer-support pipeline real order-cancellation authority in
 
 ## When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence
 
-URL: https://humzakt.github.io/blog/thinking-models-safety-judge-schemas.html
+URL: https://humzatareen.com/blog/thinking-models-safety-judge-schemas.html
 
 What broke when moving an LLM safety judge to a thinking model: a structured-output grammar the API refused to compile, fixed by moving nested evidence into validated strings, then a shared thinking-plus-answer token cap that truncated at 8,000, plus grounding exception quotes to supplied passages.
 
@@ -140,7 +140,7 @@ What broke when moving an LLM safety judge to a thinking model: a structured-out
 
 ## Log Levels That Lie: One Sweep, Two Repos, the Same Bug
 
-URL: https://humzakt.github.io/blog/log-levels-that-lie-week-overview-access.html
+URL: https://humzatareen.com/blog/log-levels-that-lie-week-overview-access.html
 
 A Railway log sweep finds the same false-alarm pattern in two unrelated tools — routine lines filed as errors because log level gets assigned by output stream, not content — plus opening a manager-only weekly dashboard to every editor without leaking other editors' numbers.
 
@@ -148,7 +148,7 @@ A Railway log sweep finds the same false-alarm pattern in two unrelated tools �
 
 ## Assignee Dimension, Fleet Guards, and a Lineage Fix for an Unclaimable Task
 
-URL: https://humzakt.github.io/blog/assignee-dimension-fleet-guards-lineage-fix.html
+URL: https://humzatareen.com/blog/assignee-dimension-fleet-guards-lineage-fix.html
 
 A lineage walk that couldn't handle its own QC marker, a fleet guard that locked ADMIN out of analytics meant for them, a retry budget charging the wrong party, and a shared-catalog analytics rebuild so Overview and All Tasks can't disagree.
 
@@ -156,7 +156,7 @@ A lineage walk that couldn't handle its own QC marker, a fleet guard that locked
 
 ## Caching Correctly: Keys, Experiments, and a Decision Overturned
 
-URL: https://humzakt.github.io/blog/caching-correctly-cost-experiments.html
+URL: https://humzatareen.com/blog/caching-correctly-cost-experiments.html
 
 A cost-instrumentation audit finds caches keyed on the wrong field, a guard that stopped a 'cheaper' model from silently breaking 16 call sites, and a controlled experiment that overturns a prior DO-NOT-RETRY decision once the real numbers come in 27.5% cheaper than believed.
 
@@ -164,7 +164,7 @@ A cost-instrumentation audit finds caches keyed on the wrong field, a guard that
 
 ## Billing What the Vendor Billed: A Cost Audit That Found a Tracker Recording $0 for Its Entire Life
 
-URL: https://humzakt.github.io/blog/billing-what-the-vendor-billed.html
+URL: https://humzatareen.com/blog/billing-what-the-vendor-billed.html
 
 An AI video pipeline's cost-tracing tool had recorded $0 for every day of its operational life. A vendor worth 36% of total spend reported $0 on every call. The audit that found both, and the dozen smaller leaks hiding next to them.
 
@@ -172,7 +172,7 @@ An AI video pipeline's cost-tracing tool had recorded $0 for every day of its op
 
 ## Styles That Fight Their Own Prompts, Previews That Lie, and Artifacts a Redeploy Erases
 
-URL: https://humzakt.github.io/blog/styles-previews-redeploy-data-loss.html
+URL: https://humzatareen.com/blog/styles-previews-redeploy-data-loss.html
 
 Three clusters of real-content defects in an AI ad pipeline: non-Pixar visual styles silently unreachable or self-contradicting, review-gate previews that don't match what actually renders, and artifacts that a redeploy quietly drops on the floor.
 
@@ -180,7 +180,7 @@ Three clusters of real-content defects in an AI ad pipeline: non-Pixar visual st
 
 ## The Narrated-Beat Repair That Kept Causing Its Own Bug
 
-URL: https://humzakt.github.io/blog/narrated-beat-repair-identity-critics.html
+URL: https://humzatareen.com/blog/narrated-beat-repair-identity-critics.html
 
 A repair step built to fix narrated-beat framing in an AI ad pipeline kept producing the exact defect it was meant to prevent — plus critics that could detect identity drift but never repair it, grade a cutaway on criteria it was never shown, and a verdict describing frames that had already been replaced.
 
@@ -188,7 +188,7 @@ A repair step built to fix narrated-beat framing in an AI ad pipeline kept produ
 
 ## Stylizing Every Cast Member: Hardening an Animated-Cast Feature After It Shipped
 
-URL: https://humzakt.github.io/blog/stylizing-every-cast-member.html
+URL: https://humzatareen.com/blog/stylizing-every-cast-member.html
 
 A single-presenter 'animated' feature meets a real multi-person cast: one twin stylized and two left photoreal in the same frame, a redeploy that silently re-buys an expensive identity render, and a planner that finally declares which cast member a shot is about.
 
@@ -196,7 +196,7 @@ A single-presenter 'animated' feature meets a real multi-person cast: one twin s
 
 ## Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline
 
-URL: https://humzakt.github.io/blog/config-driven-gate-thresholds-analytics.html
+URL: https://humzatareen.com/blog/config-driven-gate-thresholds-analytics.html
 
 Replacing a hardcoded pass/fail bar with per-category, admin-editable thresholds for an enterprise review pipeline's QC gates, a stack rebuilt from scratch after a merge-gate wall, and the analytics layer built alongside it.
 
@@ -204,7 +204,7 @@ Replacing a hardcoded pass/fail bar with per-category, admin-editable thresholds
 
 ## Locking Down Sign-In: Workspace-Only Auth and a Session Lifecycle That Matches Its Provider
 
-URL: https://humzakt.github.io/blog/locking-down-sign-in-session-lifecycle.html
+URL: https://humzatareen.com/blog/locking-down-sign-in-session-lifecycle.html
 
 Restricting sign-in to a verified company Workspace domain, closing identity-forwarding and shared-table gaps a security audit found in one evening, and building a session lifecycle whose idle and absolute limits are tuned to match the identity provider's own clock.
 
@@ -212,7 +212,7 @@ Restricting sign-in to a verified company Workspace domain, closing identity-for
 
 ## Forty Hand-Rolled Variants Retired: A Design System Consolidation for an Internal Ops Platform
 
-URL: https://humzakt.github.io/blog/forty-hand-rolled-variants-retired.html
+URL: https://humzatareen.com/blog/forty-hand-rolled-variants-retired.html
 
 Retiring roughly forty hand-rolled UI component variants into a shared design system across an internal ops platform — tokens, a lint rule that proves it can fail, and the two production outages the migration itself caused.
 
@@ -220,7 +220,7 @@ Retiring roughly forty hand-rolled UI component variants into a shared design sy
 
 ## Stop Paying Twice: Hardening a Reframing Tool's Generation-Collection Sweep
 
-URL: https://humzakt.github.io/blog/stop-paying-twice-generations.html
+URL: https://humzatareen.com/blog/stop-paying-twice-generations.html
 
 A background sweep meant to collect vendor generations a reframing tool had already paid for turned out to have the same class of bugs as the pipeline it was auditing — including being structurally unable to see the one case it was built for.
 
@@ -228,7 +228,7 @@ A background sweep meant to collect vendor generations a reframing tool had alre
 
 ## Seven Flips: A CI Gate That Could Never Go Green, and What a Dark Month Cost
 
-URL: https://humzakt.github.io/blog/ci-gate-seven-flips-runaway-costs.html
+URL: https://humzatareen.com/blog/ci-gate-seven-flips-runaway-costs.html
 
 A CI gate on an AI video pipeline flipped between blocked and working seven times in a month, for reasons that had nothing to do with the code under test — alongside the runaway-cost bugs a stalled stream, a hung ffmpeg, and an uncapped filter graph were quietly writing off as normal.
 
@@ -236,7 +236,7 @@ A CI gate on an AI video pipeline flipped between blocked and working seven time
 
 ## One Brief Instead of Four: Unifying Create Flows Into a VSL Generator and an AI Presenter
 
-URL: https://humzakt.github.io/blog/vsl-generator-ai-presenter-unification.html
+URL: https://humzatareen.com/blog/vsl-generator-ai-presenter-unification.html
 
 Collapsing four separate ad-creation entry points into one brief-driven flow, building a VSL Generator and an AI Presenter mode on top of it, and the sample-rendering and cost-quoting accuracy work needed to make the pre-review sample trustworthy before a paid run.
 
@@ -244,7 +244,7 @@ Collapsing four separate ad-creation entry points into one brief-driven flow, bu
 
 ## Four Stops Instead of Thirty: Rebuilding the Dashboard and Retiring Hand-Rolled UI
 
-URL: https://humzakt.github.io/blog/dashboard-design-system-consolidation.html
+URL: https://humzatareen.com/blog/dashboard-design-system-consolidation.html
 
 A month-long UI rebuild for an AI ad-video pipeline: collapsing thirty review-gate stops to four while keeping the ones that gate real spend, a dashboard reorganized around what needs a person versus what's merely recent, and eight hand-rolled component shapes retired into a shared design system.
 
@@ -252,7 +252,7 @@ A month-long UI rebuild for an AI ad-video pipeline: collapsing thirty review-ga
 
 ## Retiring a Drive Folder Scan: A Queryable Run Index and a Ledger That Doesn't Lose the Delta
 
-URL: https://humzakt.github.io/blog/run-index-cost-ledger-supabase-migration.html
+URL: https://humzatareen.com/blog/run-index-cost-ledger-supabase-migration.html
 
 Replacing a Drive-folder-scan run list with a fail-open Supabase index, building a durable per-charge cost ledger after finding the delta was computed and thrown away, and the 1,897-binding lint sweep that found four real bugs hiding in dead code.
 
@@ -260,7 +260,7 @@ Replacing a Drive-folder-scan run list with a fail-open Supabase index, building
 
 ## The Storyboard Layer: Verifying an AI Ad Against Its Reference, Beat by Beat
 
-URL: https://humzakt.github.io/blog/storyboard-reference-fidelity-verification.html
+URL: https://humzatareen.com/blog/storyboard-reference-fidelity-verification.html
 
 Building a verification layer that checks a generated ad against its reference shot by shot — and the string of measurement bugs found once the checks themselves started getting checked.
 
@@ -268,7 +268,7 @@ Building a verification layer that checks a generated ad against its reference s
 
 ## Letting Operators Request Animated People Without Letting a Reference Do It By Accident
 
-URL: https://humzakt.github.io/blog/pixar-animated-lane-identity-guards.html
+URL: https://humzatareen.com/blog/pixar-animated-lane-identity-guards.html
 
 Turning 'animated' from a reference-derived accident into a deliberate operator choice in an AI ad pipeline — and the identity-anchor, face-check, and negative-prompt bugs that only existed once animated people became a real code path.
 
@@ -276,7 +276,7 @@ Turning 'animated' from a reference-derived accident into a deliberate operator 
 
 ## Building a Reference-Less Mode: When There's No Video to Mirror
 
-URL: https://humzakt.github.io/blog/referenceless-mode-script-only-generation.html
+URL: https://humzatareen.com/blog/referenceless-mode-script-only-generation.html
 
 Every plan-quality check in an AI ad pipeline had quietly assumed a reference video existed to measure against. Building a script-only mode meant finding every one of those assumptions the hard way — by running it and paying for the answer.
 
@@ -284,7 +284,7 @@ Every plan-quality check in an AI ad pipeline had quietly assumed a reference vi
 
 ## Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline
 
-URL: https://humzakt.github.io/blog/enterprise-workflow-versioning-golden-data.html
+URL: https://humzatareen.com/blog/enterprise-workflow-versioning-golden-data.html
 
 Replacing claim-time draft clearing with source-preserving roll-forward versioning in an enterprise AI training-data review pipeline, the navigation and lineage bugs it introduced, and a real race condition in concurrent golden-data forking during QC rework.
 
@@ -292,7 +292,7 @@ Replacing claim-time draft clearing with source-preserving roll-forward versioni
 
 ## Building an Internal Ops Platform: Employee Management, Evaluations, and a Proxy That Was Leaking Secrets
 
-URL: https://humzakt.github.io/blog/ve-tools-internal-ops-platform.html
+URL: https://humzatareen.com/blog/ve-tools-internal-ops-platform.html
 
 Moving a project tracker's hardcoded lists into Supabase-backed admin tables, shipping an Employee Management and Evaluations suite with access enforced at the API layer, and closing an SSRF-adjacent credential leak in a shared proxy.
 
@@ -300,7 +300,7 @@ Moving a project tracker's hardcoded lists into Supabase-backed admin tables, sh
 
 ## Stop Losing Paid Renders: Hardening a Portrait-to-Widescreen Reframing Tool
 
-URL: https://humzakt.github.io/blog/video-reframer-paid-render-reliability.html
+URL: https://humzatareen.com/blog/video-reframer-paid-render-reliability.html
 
 A young AI outpainting tool that turns 9:16 video into 16:9 starts handling real paid work: vendor retries instead of abandoned renders, 720p quietly billed as 1080p, and a two-tier fallback chain across models that disagree with each other's documentation.
 
@@ -308,7 +308,7 @@ A young AI outpainting tool that turns 9:16 video into 16:9 starts handling real
 
 ## Pin One Hook Into Every Variant: Fixing a Hook-Management Builder
 
-URL: https://humzakt.github.io/blog/speedup-export-hook-management.html
+URL: https://humzatareen.com/blog/speedup-export-hook-management.html
 
 Eight PRs fixing an ad-variant export tool: a naming bug that made every lead vanish from its own library, pinning a hook across a whole batch instead of clip by clip, and an audit that found a green test suite that had never actually run.
 
@@ -316,7 +316,7 @@ Eight PRs fixing an ad-variant export tool: a naming bug that made every lead va
 
 ## Shipping a New Tool With the Sibling Repos' Engineering Standards From Day One
 
-URL: https://humzakt.github.io/blog/endcard-converter-new-tool-standards.html
+URL: https://humzatareen.com/blog/endcard-converter-new-tool-standards.html
 
 A brand-new endcard conversion tool adopts hard-won engineering standards from its very first PR instead of re-learning them later — plus a short round of follow-up fixes on a sibling render-batch builder tool.
 
@@ -324,7 +324,7 @@ A brand-new endcard conversion tool adopts hard-won engineering standards from i
 
 ## Six Phases: Diagnosing an Ad Generator's Regression Against Its Own Corpus
 
-URL: https://humzakt.github.io/blog/six-phases-ad-generator-corpus-regression.html
+URL: https://humzatareen.com/blog/six-phases-ad-generator-corpus-regression.html
 
 How comparing two months of AI ad generator output against its own corpus surfaced a reliability-vs-intent regression — b-roll scenes dropped to zero, product-bearing scenes down a third — fixed across six phases: entity-correct mascot casting, activating an already-built b-roll bank, correcting an 11% pace bias, and rethinking percentage-based cutaway budgets on short ads.
 
@@ -332,7 +332,7 @@ How comparing two months of AI ad generator output against its own corpus surfac
 
 ## Hardening a Video Planner: Contradiction Gates, Dead Code, and a Scorer That Can Disagree
 
-URL: https://humzakt.github.io/blog/planner-hardening-gates-dead-code-scorer.html
+URL: https://humzatareen.com/blog/planner-hardening-gates-dead-code-scorer.html
 
 Auditing an AI ad planner for failures that report success rather than throw: a candidate frame scorer dormant in production behind a stale gate, two full measurement modules with zero callers, a self-contradicting plan caught at a gate instead of the render, and a review gate that reported 0% b-roll on a run that spent 43%.
 
@@ -340,7 +340,7 @@ Auditing an AI ad planner for failures that report success rather than throw: a 
 
 ## Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days
 
-URL: https://humzakt.github.io/blog/reference-matching-engine-inert-rollout.html
+URL: https://humzatareen.com/blog/reference-matching-engine-inert-rollout.html
 
 Rolling out a feature that lets an AI-generated ad mirror a competitor's reference video: an inert resolver and catalog, a vendor asset route deliberately excluded from auth, and the PR that discovered five prior PRs of clean, tested code had zero production callers.
 
@@ -348,7 +348,7 @@ Rolling out a feature that lets an AI-generated ad mirror a competitor's referen
 
 ## One Source of Truth for Aspect Ratio: Retrofitting 16:9 Into a Portrait-Only Pipeline
 
-URL: https://humzakt.github.io/blog/aspect-ratio-single-source-of-truth.html
+URL: https://humzatareen.com/blog/aspect-ratio-single-source-of-truth.html
 
 Nine PRs moving a video pipeline from 9:16 hardcoded in roughly thirty places to an inert aspect-ratio resolution table, then to a real 16:9 output — including a bug where an aspect-ratio setting had zero effect because the active image model never read the size field at all.
 
@@ -356,7 +356,7 @@ Nine PRs moving a video pipeline from 9:16 hardcoded in roughly thirty places to
 
 ## Voice Pipeline Economics: Double-Billing, a Backwards Ladder, and a Lexicon That Never Reached the Voice
 
-URL: https://humzakt.github.io/blog/voice-pipeline-billing-lipsync-kling-v3.html
+URL: https://humzatareen.com/blog/voice-pipeline-billing-lipsync-kling-v3.html
 
 Auditing a video pipeline's voice and lip-sync stack: billing what vendors actually charge instead of a hardcoded constant, a budget/quality SKU ladder that cuts cost 7x while only ever falling back to a better tier, content-keyed voiceover caching, and a Kling voice clone that was minted, billed, and never sent to the render call that needed it.
 
@@ -364,7 +364,7 @@ Auditing a video pipeline's voice and lip-sync stack: billing what vendors actua
 
 ## Guardrails for an AI Presenter: Spend Gates, Wasted Renders, and Logs a Redeploy Wipes
 
-URL: https://humzakt.github.io/blog/presenter-generation-guardrails.html
+URL: https://humzatareen.com/blog/presenter-generation-guardrails.html
 
 Eight PRs closing a forensic QA pass on an AI presenter tool: a flaky API call silently disarming a lip-sync spend gate, an aspect-ratio bug reproducing on every run, a green checkmark that passed on the wrong word due to a substring-match bug, and two diagnostic decisions logged to a file a routine redeploy wipes.
 
@@ -372,7 +372,7 @@ Eight PRs closing a forensic QA pass on an AI presenter tool: a flaky API call s
 
 ## Whole-Ad Product Swap: Deterministic Planning First, Model Only Where Forced
 
-URL: https://humzakt.github.io/blog/whole-ad-product-swap-deterministic-planning.html
+URL: https://humzatareen.com/blog/whole-ad-product-swap-deterministic-planning.html
 
 Swapping the featured product across an entire finished ad while keeping music, voice, and picture untouched: deterministic plain-text substitution for the majority of a script, a scoped model call only where no deterministic rule applies, and a byte-identical audio-only render that never re-encodes a picture that didn't need to change.
 
@@ -380,7 +380,7 @@ Swapping the featured product across an entire finished ad while keeping music, 
 
 ## Locking Down an Admin Dashboard: Role Guards and a Shared Resizable-Panel System
 
-URL: https://humzakt.github.io/blog/rbac-hardening-resizable-admin-panels.html
+URL: https://humzatareen.com/blog/rbac-hardening-resizable-admin-panels.html
 
 Splitting an enterprise workflow platform's admin role into a Platform Admin tier that alone can reach platform configuration, with one shared source of truth for assignable roles read by both the UI and the API — plus consolidating three ad hoc resizable-panel layouts into one shared component system across review gates.
 
@@ -388,7 +388,7 @@ Splitting an enterprise workflow platform's admin role into a Platform Admin tie
 
 ## Streaming Master Uploads to Disk: Preventing Memory Exhaustion in Video Pipelines
 
-URL: https://humzakt.github.io/blog/streaming-master-uploads-preventing-memory-exhaustion.html
+URL: https://humzatareen.com/blog/streaming-master-uploads-preventing-memory-exhaustion.html
 
 How streaming video uploads directly to disk instead of buffering in memory eliminated payload size crashes and OOM errors in high-resolution Next.js video pipelines. Bypassed in-memory buffer aggregation during upload ingestion, keeping peak memory consumption flat at ~35 MB regardless of file size.
 
@@ -396,7 +396,7 @@ How streaming video uploads directly to disk instead of buffering in memory elim
 
 ## Automated Dead-Air Trimming: Cleaning Up Leading Silence in Short-Form Video Hooks
 
-URL: https://humzakt.github.io/blog/automated-dead-air-trimming-video-hooks.html
+URL: https://humzatareen.com/blog/automated-dead-air-trimming-video-hooks.html
 
 How building an automated audio-visual silence detector and FFmpeg trimming engine eliminated leading dead air in 3-second AI ad openers. Uses FFmpeg's silencedetect filter to trim leading silence and synchronize avatar lip-sync offsets automatically.
 
@@ -404,7 +404,7 @@ How building an automated audio-visual silence detector and FFmpeg trimming engi
 
 ## Dual Aspect-Ratio Rendering: Synchronizing 16:9 Widescreen and 9:16 Portrait AI Ads
 
-URL: https://humzakt.github.io/blog/dual-aspect-ratio-rendering-ai-video.html
+URL: https://humzatareen.com/blog/dual-aspect-ratio-rendering-ai-video.html
 
 Engineering a multi-canvas layout engine to generate 16:9 desktop and 9:16 vertical video ad creatives with synchronized voiceovers and isolated DOM rendering. Shares voiceover synthesis while dynamically adapting element bounds.
 
@@ -412,7 +412,7 @@ Engineering a multi-canvas layout engine to generate 16:9 desktop and 9:16 verti
 
 ## Idempotency Transaction Guards & State Locks in Interactive Generative AI UX
 
-URL: https://humzakt.github.io/blog/idempotency-guards-state-locks-generative-ux.html
+URL: https://humzatareen.com/blog/idempotency-guards-state-locks-generative-ux.html
 
 How double-click transaction deduplication, cost ledger reconciliation, and strict state locks prevent duplicate billing and preserve user configuration in generative AI applications. Implemented client-side SHA-256 idempotency keys and server-side Redis distributed locks.
 
@@ -420,7 +420,7 @@ How double-click transaction deduplication, cost ledger reconciliation, and stri
 
 ## Systematic Cross-Tool Defect Auditing and Next.js 15 Middleware Hardening
 
-URL: https://humzakt.github.io/blog/cross-tool-defect-auditing-nextjs15-hardening.html
+URL: https://humzatareen.com/blog/cross-tool-defect-auditing-nextjs15-hardening.html
 
 How systematically auditing sibling codebases and fixing Next.js 15 route handler gotchas eliminated 14 shared defects across video tools. Refactored upload handlers for Next.js 15 Web Stream requirements and ported verified fixes across micro-apps.
 
@@ -428,7 +428,7 @@ How systematically auditing sibling codebases and fixing Next.js 15 route handle
 
 ## Long-Horizon RL Task Pipelines: From Scenario Design to Golden Data
 
-URL: https://humzakt.github.io/blog/long-horizon-rl-task-pipelines.html
+URL: https://humzatareen.com/blog/long-horizon-rl-task-pipelines.html
 
 How a multi-gate auto-seed pipeline turns occupational scenarios into long-horizon RL training and eval tasks. Covers claim roles (AUTHOR, GOLDEN_DATA, REVIEWER) enforced across ~11 pipeline stages, RL-World taxonomy as the front door to occupational diversity, golden-data production against model outputs, and QC orchestration at trainer gate and golden-data — edge cases that only surface at hour-scale human effort, not toy coding puzzles.
 
@@ -436,7 +436,7 @@ How a multi-gate auto-seed pipeline turns occupational scenarios into long-horiz
 
 ## Variant Multiplier: Swapping Sections of Winning Ads into Fresh Variants
 
-URL: https://humzakt.github.io/blog/variant-multiplier-ad-section-swap.html
+URL: https://humzatareen.com/blog/variant-multiplier-ad-section-swap.html
 
 23 PRs building a new AI video tool from scratch on an ad platform. Take a proven winning ad, swap exactly one section with fresh creative, and re-stitch so the viewer never feels the seam. Covers a 6-workstream studio layout, waveform timeline for precise section selection, word-level transcript selection for dialogue boundaries, grade-match colour transfer at splice points, and a batch queue for generating multiple variants from one winner.
 
@@ -444,7 +444,7 @@ URL: https://humzakt.github.io/blog/variant-multiplier-ad-section-swap.html
 
 ## Hook Machine: Scoring and Ranking 3-Second AI Ad Openers
 
-URL: https://humzakt.github.io/blog/hook-machine-3s-ad-openers.html
+URL: https://humzatareen.com/blog/hook-machine-3s-ad-openers.html
 
 21 PRs building a hook generation tool from scratch. Generates dozens of 3-second ad openers, scores each one with a custom algorithm, ranks them, and loops the winner back into production. Covers content-aware video engine routing to pick the right model per hook type, karaoke captions synced to the opener, seed frame dispatch for visual continuity, and a winner loop pattern that feeds top performers back into the generation pipeline.
 
@@ -452,7 +452,7 @@ URL: https://humzakt.github.io/blog/hook-machine-3s-ad-openers.html
 
 ## Seam-Free Video Splicing: Grade-Match, End-Frame Interpolation, and Karaoke Captions
 
-URL: https://humzakt.github.io/blog/seam-free-video-splicing-grade-match.html
+URL: https://humzatareen.com/blog/seam-free-video-splicing-grade-match.html
 
 Technical deep-dive into three problems that make section swaps visible to viewers: colour shifts at splice points, jarring cut-backs, and captions drifting out of sync. Covers deterministic colour transfer using grade-match at splice boundaries, end-frame interpolation for smooth cut-back transitions, and karaoke captions with libass rendering plus an FFmpeg drawtext fallback when libass is unavailable.
 
@@ -460,7 +460,7 @@ Technical deep-dive into three problems that make section swaps visible to viewe
 
 ## Trainer Gate QC: Integrating Quality Checks into a Multi-Stage Review Pipeline
 
-URL: https://humzakt.github.io/blog/trainer-gate-qc-claim-lifecycle.html
+URL: https://humzatareen.com/blog/trainer-gate-qc-claim-lifecycle.html
 
 Automated QC and human review as complementary layers in an enterprise AI training pipeline. Trainers claim tasks, review content, submit decisions — QC runs in between, but only when it should. Covers claim lifecycle edge cases when QC interrupts an active claim, spinner scoping so loading states don't block unrelated UI, manifest state transitions as QC results flow back, and force-pass guards for admin override scenarios.
 
@@ -468,7 +468,7 @@ Automated QC and human review as complementary layers in an enterprise AI traini
 
 ## Pre-Spend Guards and Content-Aware Routing for AI Video APIs
 
-URL: https://humzakt.github.io/blog/pre-spend-guards-content-aware-routing.html
+URL: https://humzatareen.com/blog/pre-spend-guards-content-aware-routing.html
 
 AI video generation APIs charge per call — often around $2 per generation. A bad prompt, policy violation, or retry storm can burn budget in minutes. Covers pre-spend validation gates that run before every expensive API call, content-aware engine routing to pick the cheapest viable model, content-policy self-healing that rewrites prompts before rejection, live cost preview in the UI, and transient error retries that don't double-charge on vendor failures.
 
@@ -476,7 +476,7 @@ AI video generation APIs charge per call — often around $2 per generation. A b
 
 ## AI Writing Markers: Building an Open Dataset and Checker on Hugging Face
 
-URL: https://humzakt.github.io/blog/ai-writing-markers-huggingface-dataset.html
+URL: https://humzatareen.com/blog/ai-writing-markers-huggingface-dataset.html
 
 87+ source-backed markers of AI-generated writing, curated from published research and structured as an open Hugging Face dataset. Includes a zero-dependency Python checker that scores text against marker categories — designed as a transparency tool for surfacing stylistic patterns, not a binary AI detector. Covers dataset schema design, marker taxonomy, and how to use the checker locally without external API calls.
 
@@ -484,7 +484,7 @@ URL: https://humzakt.github.io/blog/ai-writing-markers-huggingface-dataset.html
 
 ## PSX Investor: A FastAPI Tool for Disciplined Stock Investing on the Pakistan Stock Exchange
 
-URL: https://humzakt.github.io/blog/psx-investor-fastapi-stock-tool.html
+URL: https://humzatareen.com/blog/psx-investor-fastapi-stock-tool.html
 
 A local FastAPI tool for disciplined stock investing on the Pakistan Stock Exchange. Pulls live PSX prices, generates whole-share buy plans for a Shariah/KMI30 portfolio, tracks purchase history, and implements resilient price fallback when primary data sources fail. Covers API design, portfolio allocation logic, and building a personal finance tool that runs entirely on your machine.
 
@@ -492,7 +492,7 @@ A local FastAPI tool for disciplined stock investing on the Pakistan Stock Excha
 
 ## UGC Pipeline: Script-First AI Video Generation
 
-URL: https://humzakt.github.io/blog/ugc-pipeline-script-first-video-generation.html
+URL: https://humzatareen.com/blog/ugc-pipeline-script-first-video-generation.html
 
 Paradigm shift from reference-first to script-first video generation for UGC ad production. Covers wizard UX flow, scene-level review gates where creators approve prompts before render, candidate frame selection from multiple generations, and batch approve-and-render for throughput. Script-first means the narrative drives clip generation rather than reverse-engineering from a reference viral.
 
@@ -500,7 +500,7 @@ Paradigm shift from reference-first to script-first video generation for UGC ad 
 
 ## Three Phases of AI B-Roll: From Manual Beats to Vision-Authored Cutaways
 
-URL: https://humzakt.github.io/blog/ai-broll-three-phases-vision-authored.html
+URL: https://humzatareen.com/blog/ai-broll-three-phases-vision-authored.html
 
 The b-roll system evolved through three phases: Phase 1 manual beat placement on a timeline, Phase 2 AI-swiped timing extracted from reference video, and Phase 3 vision-authored cutaway prompts where a vision model inspects the main frame and writes targeted b-roll insert prompts. Progressive feature-flag rollout allowed safe migration without disrupting live production.
 
@@ -508,7 +508,7 @@ The b-roll system evolved through three phases: Phase 1 manual beat placement on
 
 ## Drive-Backed Asset Catalogs: Avatars and Products Without Code Deploys
 
-URL: https://humzakt.github.io/blog/drive-backed-asset-catalogs-runtime.html
+URL: https://humzatareen.com/blog/drive-backed-asset-catalogs-runtime.html
 
 Using Google Drive as a runtime-configurable asset catalog for avatars and product images. JSON index files live alongside media in Drive folders, auto-save on upload keeps the index in sync, and multi-product support lets marketing teams add new assets without code deploys. Next.js route handlers serve catalog data with cache invalidation on index changes.
 
@@ -516,7 +516,7 @@ Using Google Drive as a runtime-configurable asset catalog for avatars and produ
 
 ## Auto-Seed Admin Controls: Building Governance for an AI Training Pipeline
 
-URL: https://humzakt.github.io/blog/auto-seed-admin-controls-ai-training.html
+URL: https://humzatareen.com/blog/auto-seed-admin-controls-ai-training.html
 
 Governance layer for an AI training pipeline: kill-switches per quality gate, reviewer attribution tracking who approved what, admin impersonation with full audit trails, and configurable claim timeouts per workflow stage. The controls that turn a prototype auto-seeder into an enterprise product with compliance-ready auditability.
 
@@ -524,7 +524,7 @@ Governance layer for an AI training pipeline: kill-switches per quality gate, re
 
 ## Vision-in-the-Loop: When the AI Rewrites Its Own Prompts from the Generated Frame
 
-URL: https://humzakt.github.io/blog/vision-in-the-loop-prompt-authoring.html
+URL: https://humzatareen.com/blog/vision-in-the-loop-prompt-authoring.html
 
 Closed-loop prompt authoring for an AI video ad platform: the pipeline generates a frame, a vision model inspects its own output, and rewrites scene prompts with targeted fixes for camera angle, color grading, and composition. Covers the prompt-review-rewrite loop, motion-transfer defaults, and avatar persona anchoring so regenerated scenes stay visually consistent. A closed-loop feedback system for video generation where the AI critiques and improves its own prompts from the generated frame.
 
@@ -532,7 +532,7 @@ Closed-loop prompt authoring for an AI video ad platform: the pipeline generates
 
 ## Universal Vendor Polling: One Heartbeat Template for Every AI Model Provider
 
-URL: https://humzakt.github.io/blog/universal-vendor-polling-heartbeat-template.html
+URL: https://humzatareen.com/blog/universal-vendor-polling-heartbeat-template.html
 
 Replaced five incompatible vendor poll loops with a single heartbeat-aware polling abstraction wrapping every AI vendor's status endpoint. Unified heartbeats, timeouts, and exponential backoff — fixing watchdog kills on live jobs, inconsistent timeouts across providers, and runaway regeneration on an AI video platform. One template for Kling, Claude, ElevenLabs, and other async AI providers.
 
@@ -540,7 +540,7 @@ Replaced five incompatible vendor poll loops with a single heartbeat-aware polli
 
 ## Post-Launch Audit: 20 PRs and 12 Fixes in 48 Hours
 
-URL: https://humzakt.github.io/blog/post-launch-audit-20-prs-48-hours.html
+URL: https://humzatareen.com/blog/post-launch-audit-20-prs-48-hours.html
 
 Systematic 48-hour post-launch audit on an AI video platform: triaging reliability regressions, UX confusion, and data honesty issues across 20 PRs batched into themed fix rounds. Every fix recorded in a living roadmap doc. Covers post-launch triage methodology, reliability regression patterns, UX leak detection, and production engineering discipline after a major launch.
 
@@ -548,7 +548,7 @@ Systematic 48-hour post-launch audit on an AI video platform: triaging reliabili
 
 ## Streaming AI-Generated Video from Cloud Storage to Browser
 
-URL: https://humzakt.github.io/blog/streaming-ai-video-cloud-storage.html
+URL: https://humzatareen.com/blog/streaming-ai-video-cloud-storage.html
 
 Replaced in-memory buffering with Range-request streaming from Google Drive through Next.js route handlers for 500MB+ AI-generated video renders. Index-first run history for fast dashboard loads. Safari black-video fix requiring poster frames and H.264 re-encoding. Performance engineering for cloud-stored AI video delivery to browsers.
 
@@ -556,7 +556,7 @@ Replaced in-memory buffering with Range-request streaming from Google Drive thro
 
 ## Validate Before Building: A Technical Discovery Framework for Startup Clients
 
-URL: https://humzakt.github.io/blog/validate-before-building-technical-discovery.html
+URL: https://humzatareen.com/blog/validate-before-building-technical-discovery.html
 
 How a discovery call with a startup founder pivoted from an 8-phase fixed-price MVP build to problem validation first — and why refusing to design immediately built more trust. Redirected a client from a $27K fixed-price MVP to problem validation, challenging on-prem assumptions, compliance over-engineering, and the instinct to design before the problem statement was proven. Technical discovery framework for consulting with early-stage startups.
 
@@ -564,7 +564,7 @@ How a discovery call with a startup founder pivoted from an 8-phase fixed-price 
 
 ## Building an AI Video Generation Pipeline from Scratch
 
-URL: https://humzakt.github.io/blog/ai-video-generation-pipeline-architecture.html
+URL: https://humzatareen.com/blog/ai-video-generation-pipeline-architecture.html
 
 Five-stage pipeline for generating viral-feel video ads: analyzer (scene detection, story structure, emotion), Claude planner (scene-by-scene with VO budgeting and story spine), Kling clip generation (avatar/product conditioning, checkpointing), FFmpeg stitch (concat, xfade, sidechain-ducked audio bed, color grading), and cross-scene narrative QA (protagonist drift, missing causality, pacing auto-fit). Restructured 72 flat TypeScript files into 5 domain folders (core, swipe, vendors, media, catalog). Tech stack: Next.js, Claude, Kling, ElevenLabs, FFmpeg, Railway, Google Drive checkpointing. 20 PRs, 7,000 lines in 3 days.
 
@@ -572,7 +572,7 @@ Five-stage pipeline for generating viral-feel video ads: analyzer (scene detecti
 
 ## Viral Feel Parity: Making AI-Generated Ads Feel Like the Original
 
-URL: https://humzakt.github.io/blog/viral-feel-parity-ai-video-ads.html
+URL: https://humzatareen.com/blog/viral-feel-parity-ai-video-ads.html
 
 Making AI-generated video ads match the "feel" of the reference viral: avatar consistency (default protagonist across scenes), caption rendering (bundled font, pill backgrounds, emoji stripping), ElevenLabs audio bed with sidechain ducking (volume 0.18→0.40, duck ratio 8:1→3:1), voice-over pacing (timeline stretches to fit VO, never speeds audio), per-scene emotion-driven voice settings, FFmpeg xfade transitions for soft joins, color grading via eq filter. 2,800+ lines across multiple PRs.
 
@@ -580,7 +580,7 @@ Making AI-generated video ads match the "feel" of the reference viral: avatar co
 
 ## Narrative Continuity: Story Spine and L/J-Cut Editing in AI Video
 
-URL: https://humzakt.github.io/blog/narrative-continuity-story-spine-video-gen.html
+URL: https://humzatareen.com/blog/narrative-continuity-story-spine-video-gen.html
 
 Solving disjoint AI-generated scenes: story spine enforcement (each scene advances protagonist, sets up next), cross-scene narrative QA (flags protagonist_drift, missing_causality, time_jump), continuous VO over cuts (L/J-cut editing at ~150 wpm), pacing auto-fit (rewrites over-budget VO across ≤3 passes). Later revision back to per-scene audio segments for natural sync. ~850 lines across two PRs.
 
@@ -588,7 +588,7 @@ Solving disjoint AI-generated scenes: story spine enforcement (each scene advanc
 
 ## Production Hardening an AI Video Pipeline: Retries, Fallbacks, and Crash Guards
 
-URL: https://humzakt.github.io/blog/production-hardening-ai-video-pipeline.html
+URL: https://humzatareen.com/blog/production-hardening-ai-video-pipeline.html
 
 Hardening a multi-provider AI video pipeline: transient error classifier (isTransientError) with exponential backoff 15→120s, Claude model fallback (primary → ANTHROPIC_FALLBACK_MODEL), process crash guards (unhandledRejection → log + keep running, uncaughtException → exit for clean restart), Zod llmOptionalString helper (null → undefined), env-gated local frame hosting via provider's File Upload API. Five PRs totaling ~1,200 lines.
 
@@ -596,7 +596,7 @@ Hardening a multi-provider AI video pipeline: transient error classifier (isTran
 
 ## QC Orchestration: Agent-Driven Quality Checks in a Review Pipeline
 
-URL: https://humzakt.github.io/blog/qc-orchestration-agent-driven-quality.html
+URL: https://humzatareen.com/blog/qc-orchestration-agent-driven-quality.html
 
 Config-driven QC orchestration service: submit → check config → qc_pending → Cloud Tasks worker → dispatch to external AI agents → HMAC-signed webhook callback → result processing → approved or qc_error. QcOrchestrationService (829 lines), signed-url.ts with HMAC + expiry, task-data packaging from GCS manifests, three new state machine states, zero-change fallback for unconfigured steps. 3,766 lines, 27 files, 137 tests.
 
@@ -604,7 +604,7 @@ Config-driven QC orchestration service: submit → check config → qc_pending �
 
 ## Halving Reviewer Clicks: Feedback Navigator, Keyboard Nav, and Read-Only Context
 
-URL: https://humzakt.github.io/blog/reviewer-ux-click-reduction-feedback-navigator.html
+URL: https://humzatareen.com/blog/reviewer-ux-click-reduction-feedback-navigator.html
 
 51% click reduction in reviewer workflow: independent accordion sections (both open by default), FeedbackNavigator chip strip with status dots and progress label, keyboard navigation (j/k/n/Home/End), auto-advance after decisions, read-only context pattern (model outputs moved to "context" section, renderFeedback returns null → 2-pane layout, context items skipped in progress/navigation/submit). 1,800 lines across 3 PRs, 132 tests.
 
@@ -612,7 +612,7 @@ URL: https://humzakt.github.io/blog/reviewer-ux-click-reduction-feedback-navigat
 
 ## From Fixed Levels to L(n): Building an Extensible Taxonomy System
 
-URL: https://humzakt.github.io/blog/extensible-taxonomy-system-yaml-seeding.html
+URL: https://humzatareen.com/blog/extensible-taxonomy-system-yaml-seeding.html
 
 Replaced a rigid 2-level sector/occupation taxonomy with a dynamic L(n) extensible system supporting arbitrary depth. Core is a flat adjacency list of TaxonomyNode objects stored in GCS, reconstructed into trees by pure functions. Zod validates structural integrity (no orphans, no cycles, consistent level labels). Ships with 4-level default (Sector > Sub Vertical > Function > Role) seeded from bundled YAML with version-gated deployment that prevents overwriting admin edits. GCS storage with CAS (conditional generation) writes for concurrent admin safety. Full admin CRUD UI (1,117 lines) with audit history. Bidirectional compat layer maps legacy sector/occupation to new taxonomy map — all existing API consumers work without changes. Cascading UI controls with dynamic filtering and multi-select chips. Agent prompts enriched with full taxonomy context. 7,026 lines, 61 files, 45 commits, 50 tests.
 
@@ -620,7 +620,7 @@ Replaced a rigid 2-level sector/occupation taxonomy with a dynamic L(n) extensib
 
 ## When RAG Says Duplicate but the LLM Disagrees: Building an Adjudication Layer
 
-URL: https://humzakt.github.io/blog/llm-adjudication-dedup-false-positives.html
+URL: https://humzatareen.com/blog/llm-adjudication-dedup-false-positives.html
 
 Added LLM second-opinion layer to RAG dedup gate to fix false-positive duplicates where tasks share persona/type but differ in subdomain context. Two-threshold band: below 0.75 auto-clears, 0.75-0.80 requires LLM review, above 0.80 RAG says duplicate but LLM gets override opportunity. LLM adjudicator submits candidate + top-K matches to auto-rater service (POST /api/v1/review with custom_evaluation_prompt), polls for structured judgment (isDuplicate, reason, confidence, durationMs). Fail-closed safety: LLM unavailability treats task as duplicate. Feature-flagged with 4 env vars, K8s configmap per environment. Runs in async Cloud Tasks workers, not user request path. 1,309 lines, 109 tests across 6 files.
 
@@ -628,7 +628,7 @@ Added LLM second-opinion layer to RAG dedup gate to fix false-positive duplicate
 
 ## Building an Events Table for Pipeline Observability
 
-URL: https://humzakt.github.io/blog/events-table-pipeline-observability.html
+URL: https://humzatareen.com/blog/events-table-pipeline-observability.html
 
 Built a unified events table for a multi-step pipeline platform, aggregating events from four different sources into one diagnostic timeline. Events come from GCS manifest statusHistory (status transitions with actor/reason metadata), manifest actionHistory (admin actions like pause/cancel/reject), step trace files (execution data with QC results, dedup verdicts, agent metrics, error details), and database assignment lifecycle (created/claimed/closed). Instrumented 30 call sites across user routes, workers, batch services, and rework flows to record statusHistory transitions inside GCS CAS windows. Built causal event ordering with EVENT_TYPE_PRIORITY map for deterministic same-timestamp sort. Rich UI with context-specific error previews, QC breakdown panels, dedup detail panels, and client-side pagination after consolidation. Parallelized GCS reads from 13 serial round-trips to 3 parallel stages. 7,326 lines, 73 files, 64 commits.
 
@@ -636,7 +636,7 @@ Built a unified events table for a multi-step pipeline platform, aggregating eve
 
 ## Redesigning Bulk Intake: Cascading Dropdowns, Taxonomy Validation, and a Week of Polish
 
-URL: https://humzakt.github.io/blog/bulk-intake-redesign-taxonomy-validation.html
+URL: https://humzatareen.com/blog/bulk-intake-redesign-taxonomy-validation.html
 
 Replaced a checkbox taxonomy grid with a row-entry table featuring cascading sector/occupation dropdowns, per-row scenario textarea, and add/remove/duplicate row controls. All fields now required with Zod schema enforcement. Server-side validates every slug against a vendored taxonomy registry before creating runs. Scenario threading passes operator context through batch service to AI agent prompts. Dedup compatibility maintained with inline types for nullable-occupation callers. Same sprint: consolidated filter controls into single panel, fixed stale client cache, corrected step filter mapping, replaced internal labels with user-friendly text, fixed sector column truncation, and upgraded GitHub Actions to Node.js 24.
 
@@ -644,7 +644,7 @@ Replaced a checkbox taxonomy grid with a row-entry table featuring cascading sec
 
 ## Dead Letter Queues for Pipeline Reliability
 
-URL: https://humzakt.github.io/blog/dead-letter-queue-pipeline-reliability.html
+URL: https://humzatareen.com/blog/dead-letter-queue-pipeline-reliability.html
 
 Implementing DLQ escalation for a multi-step pipeline engine. Two detection paths: inline (worker catches retries exhausted) and sweep (cron job detects stuck/orphaned runs past configurable thresholds). A dead letter registry defines reason codes (RETRIES_EXHAUSTED, STUCK_IN_PROGRESS, UNRECOVERED_ERROR) with env-overridable thresholds. DeadLetterService writes deadLettered/deadLetteredAt/deadLetterReason to GCS manifests and emits analytics events. Dead-lettered runs show red skull badges in the UI with a dedicated overlay in the status registry. Runs can be filtered via API parameter. Design philosophy: dead-lettering is a permanent, explicit signal that acknowledges the problem is unfixable at the system level and escalates to a human. The run stays visible but is clearly terminal.
 
@@ -652,7 +652,7 @@ Implementing DLQ escalation for a multi-step pipeline engine. Two detection path
 
 ## When Two Cache Layers Serve Stale Data
 
-URL: https://humzakt.github.io/blog/two-cache-layers-stale-data.html
+URL: https://humzatareen.com/blog/two-cache-layers-stale-data.html
 
 Completed tasks showed stale "In Progress" state when reopened. Two independent cache layers both served old data. Root cause 1: Next.js unstable_cache on the detail API route had a 15s TTL, but the worker pipeline never called revalidateTag during step progression — adding it would create tight coupling, so the fix was removing the server cache entirely. Root cause 2: React Query's default gcTime of 5 minutes cached the response from the user's first visit; navigating away and back served the stale cached response before fetching fresh data. Fix: gcTime: 0 so cached data is discarded on navigation. Both fixes were needed — removing only one layer still served stale data from the other. The listing page worked correctly because it used a different data path, making the bug harder to diagnose.
 
@@ -660,7 +660,7 @@ Completed tasks showed stale "In Progress" state when reopened. Two independent 
 
 ## A UX Polish Sprint: 8 PRs in 48 Hours
 
-URL: https://humzakt.github.io/blog/ux-polish-sprint-filter-registry-consolidated-controls.html
+URL: https://humzatareen.com/blog/ux-polish-sprint-filter-registry-consolidated-controls.html
 
 Eight focused PRs shipped in 48 hours to polish an admin dashboard. (1) LISTING_FILTER_REGISTRY replacing hardcoded arrays — each filter entry declares key, label, icon, color, and matches() predicate; added Completed and virtual Duplicate filters. (2) MIN_SEARCH_QUERY_LENGTH = 3 with inline hint. (3) Consolidated 5 inline filter dropdowns into a single Filters DropdownMenu with active-count badge; toolbar went from 8 dense controls to [Filters (N)] [Sort] [Order] [Clear]. (4) Conditional task state filter that auto-hides when no paused/cancelled tasks exist. (5) Back button for batch detail. (6) Replaced internal jargon "Open A1" with "Assign Trainer". (7) Removed redundant arrow column. (8) Stale cache fix. No single PR is impressive; the compounding transforms the experience.
 
@@ -668,7 +668,7 @@ Eight focused PRs shipped in 48 hours to polish an admin dashboard. (1) LISTING_
 
 ## GCS Race Conditions and Generation-Fenced Leases
 
-URL: https://humzakt.github.io/blog/gcs-race-conditions-generation-fenced-leases.html
+URL: https://humzatareen.com/blog/gcs-race-conditions-generation-fenced-leases.html
 
 Two race conditions in a distributed step-leasing system where stale workers could delete fresh locks. Race 1 (release path): Worker A's lease expires, Worker B acquires a fresh lease, Worker A finishes and calls release — the read-then-delete was non-atomic, so the token check passed against stale data and the delete removed Worker B's valid lease. Race 2 (reclaim path): when acquiring a lease over an expired one, the unconditional delete could remove another worker's freshly acquired lease between the read and delete. Fix: GCS generation-based fencing. Every lease read captures the GCS object generation number. Every delete passes `ifGenerationMatch`. If another worker overwrote the lease, GCS returns 412 Precondition Failed and the delete is a no-op. Same principle as database row versioning or HTTP ETags — optimistic concurrency control applied to cloud object storage with zero additional infrastructure.
 
@@ -676,7 +676,7 @@ Two race conditions in a distributed step-leasing system where stale workers cou
 
 ## Multi-Layer Caching for Dashboard Latency
 
-URL: https://humzakt.github.io/blog/multi-layer-cache-dashboard-latency.html
+URL: https://humzatareen.com/blog/multi-layer-cache-dashboard-latency.html
 
 Four-layer caching strategy to reduce an admin dashboard from multi-second loads to sub-second. Layer 1: HTTP Cache-Control headers matched to data volatility — taxonomy data at 1h public cache, pool availability at 5s private, run listings with short TTL. Layer 2: Next.js unstable_cache wrapping GCS fan-out with 30s TTL and tag-based invalidation — every mutation calls revalidateTag to bust the cache. Layer 3: React Query migration with staleTime: Infinity for stable data, parallel queries via useQueries, and a centralized hierarchical query key registry (autoSeedKeys) for type-safe invalidation cascading. Layer 4: dynamic imports for 8 step viewers reducing initial JS bundle. Plus: useAutoSeedUrlState hook storing tab/batch/filters/sort in URL search params for shareable dashboard state, and batch drill-down optimization filtering from already-loaded task lists instead of new GCS round-trips.
 
@@ -684,7 +684,7 @@ Four-layer caching strategy to reduce an admin dashboard from multi-second loads
 
 ## Pipeline Hardening: Timeouts, Traceability, and Graceful Shutdown
 
-URL: https://humzakt.github.io/blog/pipeline-hardening-timeouts-traceability-graceful-shutdown.html
+URL: https://humzatareen.com/blog/pipeline-hardening-timeouts-traceability-graceful-shutdown.html
 
 Three production issues in a pipeline engine. Problem 1: uniform 1800s dispatch deadline meant 10-minute steps held queue slots for 30 minutes. Fix: dispatch registry — frozen array + Map index defining per-step agent timeout, dispatch deadline, and env var override keys. Problem 2: Cloud Tasks dispatch deadline kills left tasks stuck in_progress with no error — silent container termination. Fix: SIGTERM handler with in-flight lease registry that releases all held leases and writes trace events before exit. Also fixed Zod validation errors being swallowed (only err.message logged, not err.code/err.details) and QC gate failures missing remediation text. Problem 3: static 1-hour lease TTL regardless of step duration. Fix: dynamic TTL derived from dispatch deadline + 5-minute buffer. Plus three long-horizon handoff fixes: skip manifest reset on duplicate replays, gate author-slot opening on fully successful output, reapply task.toml rewrite on crash recovery.
 
@@ -692,7 +692,7 @@ Three production issues in a pipeline engine. Problem 1: uniform 1800s dispatch 
 
 ## Building a GCS-Backed Auto-Seeder Platform
 
-URL: https://humzakt.github.io/blog/gcs-backed-auto-seeder-platform.html
+URL: https://humzatareen.com/blog/gcs-backed-auto-seeder-platform.html
 
 Replacing a desktop tool with a web-based task seeding platform while avoiding throwaway code. Humza Tareen built a three-layer provider-service-route architecture where services depend on a provider interface, not a concrete storage backend. The GcsProvider stores run metadata as .manifest.json files in GCS. When Prisma is ready, a PrismaProvider implements the same interface with zero changes to services or routes. A client-side V1 adapter transforms between GCS API types and frontend types, isolating the UI from backend changes. An artifact kind registry infers file types from extension, MIME, and path patterns. A step registry handles step ID disambiguation. The pipeline was expanded from 11 flat steps to 13 nodes (10 steps + 3 gates) with a centralized status registry as single source of truth for all status definitions, labels, icons, colors, and sort order. The task detail page was unified to a single API call (from 3 parallel fetches), with model output and golden data viewers matching desktop terminology for zero user retraining.
 
@@ -700,7 +700,7 @@ Replacing a desktop tool with a web-based task seeding platform while avoiding t
 
 ## When 57K Lines Get Rolled Back
 
-URL: https://humzakt.github.io/blog/57k-line-merge-rollback-reconsolidation.html
+URL: https://humzatareen.com/blog/57k-line-merge-rollback-reconsolidation.html
 
 A 57,000-line auto-seeder feature across 334 files was split into 11 stacked PRs (schema, Zod schemas, DB layer, API routes, agent engine, pipeline steps, services, lib layer, UI, dashboard, K8s infrastructure). Each got reviewed independently (2-4 approvals). But cross-dependencies meant individual PRs couldn't merge cleanly — test failures cascaded. All 11 merged into an integration branch and shipped as a single squashed commit. The next day it was rolled back — too large to confidently debug in production. The reconsolidation used the rollback as an opportunity: merged two overlapping directories (auto-seed/ and auto-seeder/) into a single src/lib/v1/ with strict provider → service → route layering. A single GcsRepository class became the only GCS touchpoint. Pure domain logic separated into domain/. Business logic into services/. Worker engine into pipeline/. Net result: -9,685 lines from the original. Database migrations were split to a separate PR. Lesson: split PRs are great for review but terrible for integration with cross-dependencies; the rollback forced a better architecture than the original.
 
@@ -708,7 +708,7 @@ A 57,000-line auto-seeder feature across 334 files was split into 11 stacked PRs
 
 ## Invisible Bugs: File Type Bypass and Missing Worker Runs
 
-URL: https://humzakt.github.io/blog/invisible-bugs-file-type-bypass-missing-worker-runs.html
+URL: https://humzatareen.com/blog/invisible-bugs-file-type-bypass-missing-worker-runs.html
 
 Two production bugs invisible during development. Bug 1: Expert review file uploads validated against a global extension allowlist (.docx, .xlsx, .pdf), but a reviewer could upload a .pdf to replace a .docx — the allowlist accepted PDFs even though the downstream pipeline expected matching types. Fixed with two-layer validation: server-side validateFileTypeMatch() rejects extension mismatches, client-side dropzone restricts accept to the original file's extension. 10 unit tests. Bug 2: Admin bulk-approve changed task status to COMPLETED but never created the EXPERT_QUALITY_CHECK worker run record. The Delivery Completed tab query requires both the stage and the worker run. Normal expert review creates it automatically; the admin bypass skipped it. Fixed with upsert (empty update to avoid overwriting existing runs), non-blocking so status changes succeed even if worker run creation fails. 11 new test cases, 83 total. Both bugs share a root cause: bypass paths that skip steps the normal flow performs automatically.
 
@@ -716,7 +716,7 @@ Two production bugs invisible during development. Bug 1: Expert review file uplo
 
 ## Designing a Task Lifecycle V1 from Scratch
 
-URL: https://humzakt.github.io/blog/task-lifecycle-v1-schema-api-design.html
+URL: https://humzatareen.com/blog/task-lifecycle-v1-schema-api-design.html
 
 The existing system tracked tasks with a flat status column and scattered metadata — no version history, no step tracking, no structured audit trail. Humza Tareen designed and implemented a complete task lifecycle system: 10 Prisma tables with composite keys and immutable versioning. TaskV1 with status derived from a currentStepId FK pointer (no separate status column). TaskVersionV1 as immutable snapshots updated first in transactions. StepV1 with a 13-status state machine. Separate event tables for task pipeline (linear) and eval pipeline (parallel trials) to prevent cross-contamination. PromptV1 and DataV1 with model/agent/provider as dedicated columns for search. EvalV1/TrialV1 with composite unique constraints. Transactional write order: insert event, update version pointer, update task pointer — all in one Prisma transaction. The API layer was delivered in 6 stacked PRs: pipeline infrastructure with registries (119 tests), tasks/versions CRUD (7 routes, 19 tests), steps/events with transition validation returning 409 on invalid moves (6 routes, 14 tests), prompts/data CRUD (4 routes, 9 tests), evals/trials/insights (10 routes, 15 tests), and auto-seed API with GCS stubs. Total: 40+ routes, 176+ tests.
 
@@ -724,7 +724,7 @@ The existing system tracked tasks with a flat status column and scattered metada
 
 ## Building an SFT Recording Pipeline
 
-URL: https://humzakt.github.io/blog/sft-recording-pipeline-docker-sandboxes.html
+URL: https://humzatareen.com/blog/sft-recording-pipeline-docker-sandboxes.html
 
 End-to-end SFT (Supervised Fine-Tuning) recording pipeline for capturing human demonstration data. Docker-based desktop environments with VNC access, auto-retry on container failures, lifecycle management, optional snapshot before termination. Client-side trajectory capture (mouse, keyboard, scroll, paste, copy, resize, visibility events) with chunked upload to prevent data loss on disconnection. Video recording via canvas captureStream and MediaRecorder. 18 API routes covering worker task queue, sandbox provisioning/termination, recording lifecycle (start/pause/resume/complete/rework), trajectory ingestion, and file upload. Rubric-based review with approve/reject/changes-requested outcomes, rework flow with reviewer feedback, worker notifications via Firestore and FCM. 12 admin pages: worker queue, task detail with embedded VNC sandbox viewer, sandbox management, review queue, bulk CSV import, stats dashboards. Structured JSON logging with AsyncLocalStorage tracing and client-server trace correlation. 1,096 tests across 56 Vitest files plus 8 Playwright E2E specs.
 
@@ -732,7 +732,7 @@ End-to-end SFT (Supervised Fine-Tuning) recording pipeline for capturing human d
 
 ## When Display Labels Break Sorting
 
-URL: https://humzakt.github.io/blog/unified-status-sort-display-labels.html
+URL: https://humzatareen.com/blog/unified-status-sort-display-labels.html
 
 The admin submissions page had a Status column that looked correct but sorted wrong. Three interacting bugs: (1) computeUnifiedRank took (stage, status, failureReason) but the same database stage/status mapped to different display labels depending on review results and worker runs — PRE_QA:ACTIVE could be "Checking Quality", "Quality Check Failed", or "Quality Check Passed", all with the same rank. Fixed by adding reviewPassed and workerRuns parameters, assigning unique ranks 0-13 for all 14 pipeline statuses. (2) Tiebreaker within same rank was CUID string comparison with no date correlation — rows appeared in random order within a status group. Fixed with date (newest first) as secondary key plus task ID as stable tiebreaker. (3) The 5,000-row window query had no orderBy clause, returning arbitrary rows when total exceeded the cap. Fixed with deterministic ordering. The Prisma select had to expand to include reviews and workerRuns for accurate rank computation. 78 new tests covering rank splits, backward compatibility, uniqueness, sort direction, date sub-sort, and null handling.
 
@@ -740,7 +740,7 @@ The admin submissions page had a Status column that looked correct but sorted wr
 
 ## Taming a State Machine: Bulk Admin Ops
 
-URL: https://humzakt.github.io/blog/enterprise-state-machine-bulk-admin-ops.html
+URL: https://humzatareen.com/blog/enterprise-state-machine-bulk-admin-ops.html
 
 The initial bulk status change API was clean in theory — atomic transactions, event sourcing, preview mode. Then it hit real users and QA. The state machine had 13+ source statuses with different valid transition targets. Humza Tareen spent 13 commits over 4 days hardening it: building a transition rule matrix (13x6 grid) to prevent invalid admin moves, fixing a subtle where-clause bug in "Quality Check Failed" that matched any failed review even when a later review passed, decoupling workflow dispatch to default-OFF so admins don't accidentally trigger expensive pipelines, fixing unified status resolution bugs where output generation and expert quality check worker types were filtered out of the query (extracted STATUS_RELEVANT_WORKER_TYPES as a shared constant), adding JSON file upload with persistent row selection across filter/sort/pagination changes, capping unified sort at 5,000 rows with a truncation header, and adding an isTerminalStatus() guard to prevent analytics inflation from non-terminal status changes.
 
@@ -748,7 +748,7 @@ The initial bulk status change API was clean in theory — atomic transactions, 
 
 ## Decoupling Claim Timeouts from Feature Flags
 
-URL: https://humzakt.github.io/blog/claim-timeout-decoupling-expert-review-ux.html
+URL: https://humzatareen.com/blog/claim-timeout-decoupling-expert-review-ux.html
 
 The expert review pool had a feature toggle. Disabling it to stop new claims also killed the countdown timer for already-claimed tasks, giving reviewers infinite time. Humza Tareen decoupled the timeout configuration from the pool toggle so admins can set claim timeouts even when the pool is disabled. The cron job releasing stale claims was gated by expertPoolEnabled — widened to also fire when expert review is active. Redesigned the countdown into three phases: normal display, urgent amber warning below 15 minutes, and expired red state with pulsing animation. After expiry, upload and submit buttons are disabled with contextual reason text. A hidden 5-minute grace period in the cron job was documented in admin UI hints. New tests cover pool enabled + timeout, pool disabled + timeout, expired claims with pending uploads, and the grace period boundary.
 
@@ -756,7 +756,7 @@ The expert review pool had a feature toggle. Disabling it to stop new claims als
 
 ## Engineering Standards on a Legacy Codebase
 
-URL: https://humzakt.github.io/blog/bootstrapping-engineering-standards-legacy-codebase.html
+URL: https://humzatareen.com/blog/bootstrapping-engineering-standards-legacy-codebase.html
 
 Joining an active codebase with no PR templates, no testing requirements, no AI tool configurations, inconsistent date formatting, a half-built payments feature, and CI actions about to hit Node.js deprecation. Humza Tareen layered in standards incrementally: Cursor IDE rules, Claude Code rules, and Copilot instructions teaching AI tools the stack and testing mandate. A PR template enforcing unit tests, vitest output, and manual validation checklists. Issue templates for bugs, incidents, and infrastructure. Three shared date formatters (formatDateShort, formatDateFull, formatDateCsv) replacing inconsistent formats across all tables and exports. A feature lockdown pattern for the payments feature — backend guard forcing enabled:false, config page with amber banner and greyed controls, payments page replaced with lockdown page, sidebar link preserved. GitHub Actions bumped to Node.js 24-compatible versions across 5 workflow files. Each change was a single reviewable PR.
 
@@ -764,7 +764,7 @@ Joining an active codebase with no PR templates, no testing requirements, no AI 
 
 ## Production-Ready Multi-Turn Evaluation
 
-URL: https://humzakt.github.io/blog/production-ready-multi-turn-evaluation.html
+URL: https://humzatareen.com/blog/production-ready-multi-turn-evaluation.html
 
 The basic multi-turn runner worked but wasn't production-ready. Humza Tareen hardened it with per-turn harness evaluation (invoking the test suite against the agent's patch inside Docker after each turn to determine if a fix is valid, not just that a patch exists), codebase snapshots (capturing tar.gz via base64 transfer from Docker containers for post-hoc debugging), artifact validation with retry (checking .traj, .patch, and snapshot files exist and are non-empty, retrying on transient Docker failures), resume state management (tracking completed tasks in .resume_state.json for crash recovery without re-running everything), completeness reports (per-task/per-turn completion stats and error details), and resolution summaries (identifying the first turn where a test started passing). Each turn writes incremental JSONL files matching the deliverable structure expected by downstream tools.
 
@@ -772,7 +772,7 @@ The basic multi-turn runner worked but wasn't production-ready. Humza Tareen har
 
 ## Reverse-Engineering a Codebase Into Architecture Docs
 
-URL: https://humzakt.github.io/blog/reverse-engineering-codebase-architecture-docs.html
+URL: https://humzatareen.com/blog/reverse-engineering-codebase-architecture-docs.html
 
 When joining an enterprise project with no architecture documentation, Humza Tareen reverse-engineered the full system by auditing source code line-by-line. The methodology: extract data flows, build Mermaid diagrams, create conditional logic tables, compile file inventories, and write behavioral notes — module by module across 14 areas: system overview and state machine, authentication, submit/upload, pre-QA quality gates, pipeline/output generation, expert review, post-QA scoring, recovery and self-healing, admin panel, dashboard, notifications, payments and exports, database schema, and shared platform utilities. Three verification passes cross-checked every claim against source code. The result: new team members can understand the full system in hours instead of weeks.
 
@@ -780,7 +780,7 @@ When joining an enterprise project with no architecture documentation, Humza Tar
 
 ## Audit-Safe Admin Tools with Event Sourcing
 
-URL: https://humzakt.github.io/blog/audit-safe-admin-bulk-operations.html
+URL: https://humzatareen.com/blog/audit-safe-admin-bulk-operations.html
 
 The delivery team needed to change task statuses in bulk, but this required engineers to run ad-hoc SQL scripts against production — no audit trail, no validation, no rollback context. Humza Tareen built a single API endpoint with preview and execute modes: preview validates all inputs and shows what would happen; execute performs the changes. Each task update is wrapped in a Prisma $transaction — status update and event creation happen atomically. Event sourcing creates task_events records with source, previous/new state, actor identity from Firebase auth, reason text, and merged metadata from previous events. The endpoint is wrapped with withAudit middleware requiring Firebase admin claims. Input validation caps batches at 50 tasks, enum-checks statuses, and limits reason text to 4096 characters. A slide-over UI component provides status selection, live preview, and persistent row selection across data refreshes.
 
@@ -788,7 +788,7 @@ The delivery team needed to change task statuses in bulk, but this required engi
 
 ## I Built a Starter Repo That Turns AI Coding Tools Into Senior Engineers
 
-URL: https://humzakt.github.io/blog/dev-starter-kit-ai-coding-tools.html
+URL: https://humzatareen.com/blog/dev-starter-kit-ai-coding-tools.html
 
 Every new project starts the same way: no CI, no linting, no test enforcement, no issue templates. Humza Tareen extracted development practices from multiple production projects — a multi-cluster AI evaluation platform on GCP and Python evaluation pipelines — into a single, clone-and-go open-source starter repo.
 
@@ -804,7 +804,7 @@ Repo: https://github.com/humzakt/dev-starter-kit — MIT licensed.
 
 ## Building an AI Evaluation Platform on GCP: Architecture of a Multi-Cluster System
 
-URL: https://humzakt.github.io/blog/building-ai-evaluation-platform-gcp.html
+URL: https://humzatareen.com/blog/building-ai-evaluation-platform-gcp.html
 
 How do you evaluate whether an AI coding agent is actually good at writing code? Over the past 6 months, Humza Tareen built a production AI evaluation platform on GCP. The architecture includes multiple Cloud Run services with auto-scaling (0-100 instances per service), multiple GKE clusters (up to 39 nodes, n2-standard-8 + n2-highmem-4), Cloud SQL PostgreSQL instances with Regional HA, dozens of Pub/Sub topics with dead-letter queues, multiple Firestore databases, GCS storage buckets, and Cloud Tasks for reliable async execution.
 
@@ -820,7 +820,7 @@ Tech stack: Python (FastAPI, SQLAlchemy, Pydantic), TypeScript (React), GCP (Clo
 
 ## Event-Driven Architecture on GCP: Pub/Sub, Cloud Tasks, and Cloud Scheduler
 
-URL: https://humzakt.github.io/blog/event-driven-architecture-gcp-pubsub.html
+URL: https://humzatareen.com/blog/event-driven-architecture-gcp-pubsub.html
 
 I learned the hard way that synchronous HTTP calls don't work when your pipeline takes 30 minutes and touches 6 different services. Timeouts, retry nightmares, and cascading failures — I'd been there. That's when I rebuilt everything around events, and it changed how I think about distributed systems. Each service now subscribes independently, retries from its own checkpoint, and doesn't care if another service is down. The pipeline flows through six phases: Task Creation → Preprocessing → Agent Execution → Output Collection → Judging & Scoring → Aggregation & Learning, all orchestrated via Pub/Sub topics. I discovered patterns that saved me countless hours: fan-out subscriptions that let me add new consumers without touching publishers, dead-letter queues that caught 6 production issues before they became outages, and Cloud Scheduler automating everything. But the real win was learning when to use Pub/Sub (events) versus Cloud Tasks (commands), and why acknowledging after commit — not before — prevents data loss. Here's how event-driven architecture transformed a fragile system into something that actually works in production.
 
@@ -828,7 +828,7 @@ I learned the hard way that synchronous HTTP calls don't work when your pipeline
 
 ## Debugging AlloyDB SSL Connection Drops
 
-URL: https://humzakt.github.io/blog/debugging-alloydb-ssl-connection-drops.html
+URL: https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html
 
 For two weeks, 5% of our evaluation tasks were failing with cryptic SSL errors. No pattern, no logs, just random failures that made debugging feel impossible. I checked connection pools, retry logic, network timeouts — nothing made sense. Then I discovered the culprit: AlloyDB was silently dropping idle SSL connections after 10 minutes, but SQLAlchemy's connection pool was configured to recycle after 15 minutes. Dead connections were being handed out to new requests, and they'd fail the moment they tried to execute a query. The fix was just 3 lines — setting pool_recycle to 180 seconds and enabling pool_pre_ping — but finding it took two weeks of detective work. Combined with idempotent writes for Cloud Tasks retry safety, we went from a 5% failure rate to 0.01%. This is the story of how a silent connection drop turned into a production incident, and what I learned about debugging distributed systems when nothing makes sense.
 
@@ -836,7 +836,7 @@ For two weeks, 5% of our evaluation tasks were failing with cryptic SSL errors. 
 
 ## Idempotent Cloud Tasks Handlers in Python
 
-URL: https://humzakt.github.io/blog/idempotent-cloud-tasks-handlers-python.html
+URL: https://humzatareen.com/blog/idempotent-cloud-tasks-handlers-python.html
 
 Cloud Tasks promises at-least-once delivery, which sounds great until you realize "at least once" means "maybe twice, or three times, or more." I learned this the hard way when duplicate records started appearing in our database — same task, executed multiple times, creating the same data over and over. That's when I built a simple 3-step pattern that made Cloud Tasks retries safe: generate deterministic IDs from payloads using SHA-256 hashing, use PostgreSQL's INSERT ... ON CONFLICT DO NOTHING to silently ignore duplicates, and always return HTTP 200 (returning 409 causes infinite retry loops). I also learned to cap Cloud Run's containerConcurrency to 10-20 instead of the default 80, preventing database connection exhaustion under load. This pattern now handles thousands of tasks per day with zero duplicates, and it's saved me from countless production bugs. Here's how to make Cloud Tasks idempotent, and why it matters more than you think.
 
@@ -844,7 +844,7 @@ Cloud Tasks promises at-least-once delivery, which sounds great until you realiz
 
 ## Zero-Downtime Embedding Migration in Production RAG System
 
-URL: https://humzakt.github.io/blog/rag-embedding-migration-zero-downtime.html
+URL: https://humzatareen.com/blog/rag-embedding-migration-zero-downtime.html
 
 The email came on a Friday afternoon: our embedding model was being deprecated in 48 hours. No warning, no migration path, just "you have two days to replace everything." Our RAG system depended on those embeddings for every search query, and we had millions of vectors stored in pgvector. I couldn't take the system down — production workloads were running 24/7. So I built a migration plan that would let us switch models without a single second of downtime: make the model configurable via environment variables, add new vector columns alongside the old ones (never replace — ALTER TABLE ADD COLUMN with CREATE INDEX CONCURRENTLY), run batch re-embedding with progress tracking, flip a feature flag to switch traffic, and validate by comparing search results (82% average overlap between old and new). Forty-eight hours later, we'd migrated everything with zero downtime and zero data loss. This is how I learned that the best migrations are the ones users never notice.
 
@@ -852,7 +852,7 @@ The email came on a Friday afternoon: our embedding model was being deprecated i
 
 ## RL Training Arena for AI Code Agents
 
-URL: https://humzakt.github.io/blog/rl-training-arena-code-agents.html
+URL: https://humzatareen.com/blog/rl-training-arena-code-agents.html
 
 I wanted to train AI coding agents using reinforcement learning, but I needed a safe way to execute untrusted code at scale. That's how I ended up building a Gym-style RL environment on GKE, where agents learn to write code by actually running it — and failing safely. The Executor Service creates episodes, executes steps, and computes rewards, but the real challenge was sandboxing: how do you run arbitrary code from AI agents without compromising your infrastructure? Cloud Build became the answer — it gave me isolated, ephemeral execution environments that could scale to hundreds of concurrent episodes. I built Redis-based episode state management, Firestore trajectory logging, and a Preprocessor Service that generates dynamic verifiers and analyzes repositories. Using hexagonal architecture made everything portable, and multiple GKE auto-scaling clusters handle the load. This is how I learned that training AI agents requires infrastructure that can fail safely, and why Cloud Build's sandboxing was the key to making it work.
 
@@ -860,7 +860,7 @@ I wanted to train AI coding agents using reinforcement learning, but I needed a 
 
 ## Security Audit: Critical Security Gaps Found
 
-URL: https://humzakt.github.io/blog/security-audit-ai-platform-25-critical-issues.html
+URL: https://humzatareen.com/blog/security-audit-ai-platform-25-critical-issues.html
 
 I decided to audit my own production platform, thinking I'd find a few minor issues. Instead, I discovered 25 critical security vulnerabilities that could have compromised everything. SQL injection through BigQuery f-strings, hardcoded credentials in alembic.ini, secrets leaking in CI/CD logs, missing authentication on internal endpoints, PII stored in plaintext logs — the list went on. But the architecture issues were just as bad: a monolithic God Class that violated every principle of clean code, V1/V2 dependency leakage causing unpredictable behavior, in-memory rate limiting that didn't work across Cloud Run instances, and CPU-bound algorithms blocking the async event loop. I spent weeks fixing everything: moving all secrets to GCP Secret Manager, switching to parameterized queries, implementing structured logging with PII stripping, adding authentication middleware to every endpoint, and setting up pre-commit hooks for security scanning. I broke the God Class into 5 focused services, built an LLM Gateway abstraction, moved rate limiting to Redis, and filed hundreds of GitHub issues to track it all. This is what happens when you audit your own code — and why it's the most important thing you can do.
 
@@ -868,7 +868,7 @@ I decided to audit my own production platform, thinking I'd find a few minor iss
 
 ## Building the Core AI Evaluation Engine: AlloyDB Fixes, Autoscaling, and a Headless API
 
-URL: https://humzakt.github.io/blog/atlas-evaluations-core-engine.html
+URL: https://humzatareen.com/blog/atlas-evaluations-core-engine.html
 
 The evaluation engine is the heart of the platform — it's what makes everything else possible. But building it meant solving problems I didn't see coming: AlloyDB SSL connection pools that silently failed, Firestore default database misrouting that broke queries, and autoscaling that didn't scale when we needed it most. I fixed the AlloyDB connection pool issues that were causing 5% task failures, implemented KEDA autoscaling on GKE so we could handle traffic spikes, and debugged Firestore routing to ensure queries hit the right database. Along the way, I built a continuous learning pipeline that improves over time and a headless REST API that lets external systems integrate seamlessly. This is the story of building the service that orchestrates everything, and why getting the foundation right matters more than you think.
 
@@ -876,7 +876,7 @@ The evaluation engine is the heart of the platform — it's what makes everythin
 
 ## Building an Automated LLM Scoring Service: From Prototype to Production
 
-URL: https://humzakt.github.io/blog/auto-rater-service-llm-scoring.html
+URL: https://humzatareen.com/blog/auto-rater-service-llm-scoring.html
 
 I needed a service that could score AI outputs automatically, but building it meant solving problems I didn't expect. The prototype worked fine, but production revealed everything that was wrong: print statements instead of structured logging, non-idempotent Cloud Tasks that created duplicate scores, and VPC networking that mysteriously failed when I switched from Direct Egress to Serverless VPC Connector. I rebuilt everything with idempotent Cloud Tasks handlers, overhauled logging to use structured JSON with correlation IDs, integrated LiteLLM proxy for model-agnostic evaluation, and debugged the VPC networking conflict that was breaking API calls. I added Redis state management for real-time tracking so we could monitor scoring progress. This is how a prototype became a production service, and why the gap between "it works" and "it works in production" is bigger than you think.
 
@@ -884,7 +884,7 @@ I needed a service that could score AI outputs automatically, but building it me
 
 ## Building an Auth Gateway with Admin Dashboard: JWT, OIDC, and Notifications Admin
 
-URL: https://humzakt.github.io/blog/guard-service-auth-gateway.html
+URL: https://humzatareen.com/blog/guard-service-auth-gateway.html
 
 Every platform needs authentication, but building it right means more than just checking tokens. I built Guard Service as the single entry point for all authentication — Google OIDC for user login, JWT validation for API requests, Kong integration for API gateway functionality. But the real challenge was building an admin dashboard that let us manage notifications, invalidate route caches, and monitor authentication flows. I built a React frontend that integrated seamlessly with the backend, implemented route cache invalidation so changes took effect immediately, and ran a security audit that found critical vulnerabilities we fixed before they became incidents. This is the story of building the service that protects everything else, and why authentication is infrastructure, not a feature.
 
@@ -892,7 +892,7 @@ Every platform needs authentication, but building it right means more than just 
 
 ## Building a Notification Service: Cloud Tasks Delivery, Circuit Breakers, and Webhook Dispatch
 
-URL: https://humzakt.github.io/blog/notification-service-event-delivery.html
+URL: https://humzatareen.com/blog/notification-service-event-delivery.html
 
 Notifications seem simple until you try to build them at scale. I needed a service that could deliver notifications reliably, handle webhook failures gracefully, and scale to thousands of deliveries per day. I built Cloud Tasks delivery pipelines that retry automatically, implemented circuit breakers that prevent cascading failures when webhook endpoints go down, added dead-letter queues so we could debug failed deliveries, and created subscription management that lets users control what they receive. Webhook dispatch was the hardest part — external APIs fail unpredictably, and I needed exponential backoff, retry logic, and proper error handling. I also built Alembic database migrations from scratch, learning how to version schemas properly. This is how I learned that reliable notification delivery requires thinking about failure modes from day one, and why circuit breakers are essential for production systems.
 
@@ -900,7 +900,7 @@ Notifications seem simple until you try to build them at scale. I needed a servi
 
 ## Building a RAG Retrieval Service: pgvector, Embedding Migrations, and Provenance Tracking
 
-URL: https://humzakt.github.io/blog/rag-service-embedding-search.html
+URL: https://humzatareen.com/blog/rag-service-embedding-search.html
 
 RAG systems live and die by their retrieval — get it wrong, and your AI answers are useless. I built a retrieval service using pgvector for similarity search, but the real challenge came when our embedding model got deprecated overnight. I executed an emergency migration with zero downtime, learning how to add new vector columns, re-embed millions of documents, and switch traffic without breaking production. Along the way, I added provenance tracking so we could calibrate evaluations and understand why certain documents were retrieved. This is the story of building a service that finds the right context for AI answers, and why embedding migrations are harder than they look — but possible if you plan for them.
 
@@ -908,7 +908,7 @@ RAG systems live and die by their retrieval — get it wrong, and your AI answer
 
 ## Building an RL Training Arena: Gym-Style API and Cloud Build Sandboxing
 
-URL: https://humzakt.github.io/blog/rl-arena-executor-preprocessor.html
+URL: https://humzatareen.com/blog/rl-arena-executor-preprocessor.html
 
 Training AI coding agents with reinforcement learning means letting them write code — and that code needs to run somewhere safe. I built a Gym-style RL arena where agents learn by executing code in isolated environments, but the challenge was sandboxing: how do you run untrusted code from AI agents without compromising your infrastructure? Cloud Build became the answer — it gave me ephemeral execution environments that could scale to hundreds of concurrent episodes. I built Redis-based episode management for state tracking, a multi-step preprocessor pipeline that generates dynamic verifiers and analyzes repositories, and used hexagonal architecture to keep everything portable. This is how I learned that training AI agents requires infrastructure that can fail safely, and why Cloud Build's sandboxing was the key to making it work at scale.
 
@@ -916,14 +916,14 @@ Training AI coding agents with reinforcement learning means letting them write c
 
 ## The Connective Tissue of an AI Platform: Workflow, Taxonomy, Auth, and Memory
 
-URL: https://humzakt.github.io/blog/workflow-taxonomy-platform-services.html
+URL: https://humzatareen.com/blog/workflow-taxonomy-platform-services.html
 
 A collection of microservices isn't a platform — it's just a bunch of services. I learned this when I realized we needed services that connected everything together, turning isolated functionality into something cohesive. I built a HITL workflow orchestrator with state machine-based DAG execution, WebSocket real-time updates via Redis Pub/Sub, and human approval gates that let users intervene when needed. The taxonomy workflow engine classifies and routes tasks intelligently, with bulk CSV/JSON upload to GCS for batch operations. The core platform service handles JWT authentication (including a UTC normalization bug that broke everything), user deletion with GDPR-compliant anonymization, and Pub/Sub event propagation. I also built a memory evaluation suite for testing LLM context retention with position-aware scoring. But the real win was establishing engineering patterns that spread platform-wide: structured JSON logging with correlation IDs, pre-commit hooks with Ruff, custom exception hierarchies, Alembic migrations, and per-service security audits. This is the story of how I turned microservices into a platform, and why the connective tissue matters more than the individual services.
 
 ---
 
 ### Article 16: Incident Response & CLI Agent Debugging
-URL: https://humzakt.github.io/blog/incident-response-iflow-debugging.html
+URL: https://humzatareen.com/blog/incident-response-iflow-debugging.html
 Published: 2026-02-12
 
 When you're running an AI evaluation platform that orchestrates agent execution across GKE clusters, "something broke" isn't useful. This week I built incident response infrastructure — a runbook with 70+ diagnostic commands — and debugged a chain of silent failures. CLI tools that exit code 0 on API errors. Shallow git clones breaking PR diff analysis. Case-sensitive agent keys in PostgreSQL causing config changes to silently target the wrong row. Each fix was small; diagnosing each required tracing through three layers. The lesson: invest in observability before you need it.
@@ -931,7 +931,7 @@ When you're running an AI evaluation platform that orchestrates agent execution 
 ---
 
 ### Article 17: Systematic Service Hardening
-URL: https://humzakt.github.io/blog/systematic-service-hardening-guard-notification.html
+URL: https://humzatareen.com/blog/systematic-service-hardening-guard-notification.html
 Published: 2026-02-12
 
 One week, three production services, zero downtime. I hardened the auth gateway (N+1 queries turning 50-team listings into 100+ DB calls, non-atomic counter increments losing data, SSRF via route URL injection, tokens in localStorage), the notification service (race conditions in 4 subsystems, in-memory-only DLQ, fire-and-forget event publishing), and the auto-rater (no mathematical correctness tests for scoring algorithms, missing database indexes). Plus 124 unit tests where there were zero, Trivy scanning, rate limiting, and enum validation at the database level. Not glamorous, but production systems that don't get hardened become production incidents.
@@ -939,7 +939,7 @@ One week, three production services, zero downtime. I hardened the auth gateway 
 ---
 
 ### Article 18: How I Find Bugs in Production Code
-URL: https://humzakt.github.io/blog/production-bug-hunting-33-issues.html
+URL: https://humzatareen.com/blog/production-bug-hunting-33-issues.html
 Published: 2026-02-12
 
 I filed 33 issues in one week across four production services using a 5-layer audit methodology. Layer 1 (API Surface): limit=-1 returning entire datasets. Layer 2 (Auth): any authenticated user reading any other user's tasks. Layer 3 (Data Integrity): same PR URL creating unlimited concurrent tasks. Layer 4 (Error Handling): analytics loading unbounded result sets. Layer 5 (Security): path traversal in file content endpoints, CORS reflecting any origin with credentials, 128 API paths exposed publicly. The bugs that surprised me: 145 uses of deprecated datetime.utcnow(), OpenAPI docs exposing internal endpoints, webhook secrets not enforced in dev. 11 of 33 issues closed within 3 days.
@@ -947,7 +947,7 @@ I filed 33 issues in one week across four production services using a 5-layer au
 ---
 
 ### Article 19: Building CI/CD Quality Gates That Actually Catch Bugs
-URL: https://humzakt.github.io/blog/ci-cd-quality-gates-test-infrastructure.html
+URL: https://humzatareen.com/blog/ci-cd-quality-gates-test-infrastructure.html
 Published: 2026-02-20
 
 How I built test coverage enforcement, dynamic test discovery, and CI gates that actually catch bugs before they reach production. The gates caught invisible test files that weren't being run and prevented broken code from shipping. Covers GitHub Actions, Python, FastAPI, and practical patterns for making CI/CD quality gates effective rather than ceremonial.
@@ -955,7 +955,7 @@ How I built test coverage enforcement, dynamic test discovery, and CI gates that
 ---
 
 ### Article 20: When Your Logging Framework Crashes Production
-URL: https://humzakt.github.io/blog/production-logging-safe-debugging.html
+URL: https://humzatareen.com/blog/production-logging-safe-debugging.html
 Published: 2026-02-20
 
 A logging adapter collision was crashing agent sessions in production. Here's how I built crash-proof logging infrastructure with safe_log_extra helpers and structured error recovery. The lesson: your observability stack can become a single point of failure if it isn't designed to fail gracefully.
@@ -963,7 +963,7 @@ A logging adapter collision was crashing agent sessions in production. Here's ho
 ---
 
 ### Article 21: Hardening a Headless API for Production CI/CD Integration
-URL: https://humzakt.github.io/blog/headless-api-hardening-production-stability.html
+URL: https://humzatareen.com/blog/headless-api-hardening-production-stability.html
 Published: 2026-02-20
 
 Migrating FastAPI lifecycle hooks, fixing Langfuse integration, enforcing Firestore security rules, and stabilizing a headless API used by external CI/CD pipelines. Covers the full hardening journey from prototype to production-ready API that external systems can depend on.
@@ -971,19 +971,19 @@ Migrating FastAPI lifecycle hooks, fixing Langfuse integration, enforcing Firest
 ---
 
 ### Multi-Turn Agent Evaluation at Scale
-URL: https://humzakt.github.io/blog/multi-turn-agent-evaluation-persistent-state.html
+URL: https://humzatareen.com/blog/multi-turn-agent-evaluation-persistent-state.html
 Published: 2026-03-13
 Tags: AI Agents, Docker, Python, Evaluation, Multi-Turn
 Summary: Single-turn AI agent evaluation runs each attempt independently — no conversation memory, fresh Docker containers, hints concatenated into growing prompts. The result: zero successful patches. This post covers building a multi-turn runner that maintains persistent Docker environments, preserves conversation history and code edits across turns, and injects progressive hints naturally. It also covers the config discovery where a call limit of 60 caused 100% budget exhaustion, and how raising it to 300 (validated in production) produced successful patches across multiple programming languages.
 
 ### Docker Image Hardening for AI Benchmarks
-URL: https://humzakt.github.io/blog/docker-image-hardening-ai-benchmarks.html
+URL: https://humzatareen.com/blog/docker-image-hardening-ai-benchmarks.html
 Published: 2026-03-13
 Tags: Docker, Infrastructure, Python, CI/CD, AI Benchmarks
 Summary: Multi-language AI coding benchmarks use Docker images with repo snapshots for each task. Many images lack Python, have broken git repos, or missing dependencies — causing agents to explore indefinitely and exhaust budgets. This post covers injecting miniconda + agent runtime layers into arbitrary language images, pre-flight validation that checks Docker images before expensive evaluations run, skip lists for known-broken images, and completion detection to avoid repeating work on reruns.
 
 ### Adding Responses API Support to an Agent Framework
-URL: https://humzakt.github.io/blog/responses-api-support-agent-framework.html
+URL: https://humzatareen.com/blog/responses-api-support-agent-framework.html
 Published: 2026-03-13
 Tags: OpenAI, Responses API, Python, LLM, Agent Framework
 Summary: When codex-family models required the Responses API instead of Chat Completions, the agent framework needed a new code path. This post covers auto-detecting which API to use, converting Chat Completions messages (system → developer role, content blocks), flattening nested tool schemas to the Responses API format, and normalizing polymorphic response output back to the standard format. All without touching the existing Chat Completions path — validated by 64 unit tests.
@@ -995,4 +995,4 @@ Summary: When codex-family models required the Responses API instead of Chat Com
 - GitHub: https://github.com/humzakt
 - Medium: https://medium.com/@humzakt
 - DEV Community: https://dev.to/humzakt
-- Website: https://humzakt.github.io
+- Website: https://humzatareen.com

@@ -8,13 +8,13 @@
   <meta name="description" content="How we diagnosed and fixed random SSL connection failures in AlloyDB that were causing 5% of our evaluation tasks to fail.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="AlloyDB, PostgreSQL, SQLAlchemy, Connection Pooling, GCP, Cloud Run, Debugging">
-  <link rel="canonical" href="https://humzakt.github.io/blog/debugging-alloydb-ssl-connection-drops.html">
-  <link rel="author" href="https://humzakt.github.io/">
+  <link rel="canonical" href="https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html">
+  <link rel="author" href="https://humzatareen.com/">
   <meta property="og:title" content="Debugging AlloyDB SSL Connection Drops">
   <meta property="og:description" content="How we diagnosed and fixed random SSL connection failures in AlloyDB that were causing 5% of our evaluation tasks to fail.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://humzakt.github.io/blog/debugging-alloydb-ssl-connection-drops.html">
-  <meta property="og:image" content="https://humzakt.github.io/blog/og/debugging-alloydb-ssl-connection-drops.jpg">
+  <meta property="og:url" content="https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/debugging-alloydb-ssl-connection-drops.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Debugging AlloyDB SSL Connection Drops">
@@ -29,19 +29,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Debugging AlloyDB SSL Connection Drops">
   <meta name="twitter:description" content="How we diagnosed and fixed random SSL connection failures in AlloyDB that were causing 5% of our evaluation tasks to fail.">
-  <meta name="twitter:image" content="https://humzakt.github.io/blog/og/debugging-alloydb-ssl-connection-drops.jpg">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/debugging-alloydb-ssl-connection-drops.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Debugging AlloyDB SSL Connection Drops",
     "description": "How we diagnosed and fixed random SSL connection failures in AlloyDB that were causing 5% of our evaluation tasks to fail.",
-    "image": "https://humzakt.github.io/blog/og/debugging-alloydb-ssl-connection-drops.jpg",
-    "author": { "@id": "https://humzakt.github.io/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzakt.github.io" },
+    "image": "https://humzatareen.com/blog/og/debugging-alloydb-ssl-connection-drops.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
     "publisher": { "@type": "Person", "name": "Humza Tareen" },
     "datePublished": "2026-02-08",
     "dateModified": "2026-02-08",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzakt.github.io/blog/debugging-alloydb-ssl-connection-drops.html" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html" },
     "keywords": ["PostgreSQL", "AlloyDB", "GCP", "Python", "Debugging"],
     "articleSection": "Database Engineering"
   }
@@ -51,7 +51,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzakt.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
   <style>
     .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
     .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
@@ -92,9 +92,9 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://humzakt.github.io/" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://humzakt.github.io/blog.html" },
-      { "@type": "ListItem", "position": 3, "name": "The Database Bug That Took Down Our AI Pipeline: Debugging AlloyDB SSL Connection Drops", "item": "https://humzakt.github.io/blog/debugging-alloydb-ssl-connection-drops.html" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://humzatareen.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://humzatareen.com/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "The Database Bug That Took Down Our AI Pipeline: Debugging AlloyDB SSL Connection Drops", "item": "https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html" }
     ]
   }
   </script>

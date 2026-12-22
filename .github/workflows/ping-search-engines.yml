@@ -19,10 +19,10 @@ jobs:
       - name: Submit changed URLs to IndexNow (Bing, Yandex, Seznam, Naver)
         run: |
           KEY=$(cat indexnow-key.txt)
-          SITEMAP_URLS=$(grep -oP 'https://humzakt\.github\.io[^<]+' sitemap.xml)
+          SITEMAP_URLS=$(grep -oP 'https://humzatareen.com[^<]+' sitemap.xml)
           if [ "${{ github.event_name }}" = "push" ] && git rev-parse HEAD~1 >/dev/null 2>&1; then
             # Only pages that changed in this push and are listed in the sitemap
-            CHANGED=$(git diff --name-only HEAD~1 HEAD -- '*.html' | sed -e 's#^index\.html$##' -e 's#^#https://humzakt.github.io/#')
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- '*.html' | sed -e 's#^index\.html$##' -e 's#^#https://humzatareen.com/#')
             URLS=$(printf '%s\n' "$CHANGED" | grep -Fxf <(printf '%s\n' "$SITEMAP_URLS") || true)
           else
             URLS="$SITEMAP_URLS"
@@ -36,5 +36,5 @@ jobs:
           HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
             -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "{\"host\":\"humzakt.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://humzakt.github.io/indexnow-key.txt\",\"urlList\":$URL_JSON}")
+            -d "{\"host\":\"humzatareen.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://humzatareen.com/indexnow-key.txt\",\"urlList\":$URL_JSON}")
           echo "IndexNow response: HTTP $HTTP_CODE"

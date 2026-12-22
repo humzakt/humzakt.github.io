@@ -1,8 +1,8 @@
-# humzakt.github.io
+# humzatareen.com
 
 Personal portfolio website for **Humza Tareen** — AI Engineer & Researcher.
 
-**Live:** [humzakt.github.io](https://humzakt.github.io)
+**Live:** [humzatareen.com](https://humzatareen.com)
 
 ## Overview
 
@@ -81,7 +81,7 @@ npx serve .
 
 ## Deployment
 
-The site deploys automatically to [humzakt.github.io](https://humzakt.github.io) via GitHub Pages from the `gh-pages` branch.
+The site deploys automatically to [humzatareen.com](https://humzatareen.com) via GitHub Pages from the `gh-pages` branch.
 
 ```bash
 git push origin gh-pages
