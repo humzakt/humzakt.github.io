@@ -5,7 +5,7 @@ on:
   push:
     branches: [gh-pages]
     paths:
-      - 'blog/**'
+      - '**.html'
       - 'sitemap.xml'
 
 jobs:
@@ -13,24 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Submit URLs to IndexNow (Bing, Yandex, Seznam, Naver)
+      - name: Submit changed URLs to IndexNow (Bing, Yandex, Seznam, Naver)
         run: |
           KEY=$(cat indexnow-key.txt)
-          URLS=$(grep -oP 'https://humzakt\.github\.io[^<]+' sitemap.xml)
+          SITEMAP_URLS=$(grep -oP 'https://humzakt\.github\.io[^<]+' sitemap.xml)
+          if [ "${{ github.event_name }}" = "push" ] && git rev-parse HEAD~1 >/dev/null 2>&1; then
+            # Only pages that changed in this push and are listed in the sitemap
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- '*.html' | sed -e 's#^index\.html$##' -e 's#^#https://humzakt.github.io/#')
+            URLS=$(printf '%s\n' "$CHANGED" | grep -Fxf <(printf '%s\n' "$SITEMAP_URLS") || true)
+          else
+            URLS="$SITEMAP_URLS"
+          fi
           if [ -z "$URLS" ]; then
-            echo "No URLs found in sitemap.xml, skipping."
+            echo "No sitemap URLs changed, skipping."
             exit 0
           fi
-          URL_JSON=$(echo "$URLS" | python3 -c "
-          import sys, json
-          lines = [l for l in sys.stdin.read().strip().split('\n') if l]
-          print(json.dumps(lines))
-          ")
-          COUNT=$(echo "$URLS" | wc -l | tr -d ' ')
-          echo "Submitting $COUNT URLs to IndexNow..."
-          HTTP_CODE=$(curl -sf -o /dev/null -w "%{http_code}" \
+          URL_JSON=$(printf '%s\n' "$URLS" | python3 -c "import sys, json; print(json.dumps([l for l in sys.stdin.read().split() if l]))")
+          echo "Submitting $(printf '%s\n' "$URLS" | wc -l | tr -d ' ') URLs to IndexNow..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
             -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json" \
-            -d "{\"host\":\"humzakt.github.io\",\"key\":\"$KEY\",\"urlList\":$URL_JSON}")
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"humzakt.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://humzakt.github.io/indexnow-key.txt\",\"urlList\":$URL_JSON}")
           echo "IndexNow response: HTTP $HTTP_CODE"
