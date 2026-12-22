@@ -2,3 +2,9 @@
 job-search/
 graphify-out/
 .env
+
+# private, kept outside the public site
+Profile.pdf
+MFM_2026_Essay_Draft.md
+HumzaTareen_Resume/
+.cursor/
