@@ -1,66 +1,27 @@
-# Humza Tareen Portfolio — robots.txt
+# Humza Tareen portfolio: robots.txt
 # Last updated: 2026-12-22
+# RFC 9309: a crawler follows only the most specific group naming it, so every group repeats the same
+# rules. Search, AI-search and user-triggered fetchers are named; training crawlers fall under * (allowed).
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /HumzaTareen_Resume/
 
 User-agent: *
 Allow: /
 Disallow: /HumzaTareen_Resume/
 
-# Sitemap
 Sitemap: https://humzakt.github.io/sitemap.xml
 
-# RSS Feed
 # Feed: https://humzakt.github.io/blog/feed.xml
-
-# LLMs.txt (AI discovery)
-# LLMs: https://humzakt.github.io/llms.txt
-# LLMs-full: https://humzakt.github.io/llms-full.txt
-
-# Major search engine crawlers — explicitly allowed
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-# AI Search Crawlers — explicitly allowed
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Cohere-ai
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
+# llms.txt: https://humzakt.github.io/llms.txt (full text: /llms-full.txt)
