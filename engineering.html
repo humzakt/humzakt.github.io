@@ -127,19 +127,20 @@
     .intro-video-play { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--accent-muted, rgba(100,255,218,.15)); color:var(--accent, #64ffda); }
     .intro-video-title { display:block; font-weight:600; color:var(--heading, #e6f1ff); }
     .intro-video-meta { display:block; font-size:.85em; color:var(--text, #8892b0); }
-    .intro-video-frame { position:relative; aspect-ratio:4/3; border-radius:10px; overflow:hidden; border:1px solid var(--card-border, rgba(100,255,218,.1)); }
+    .intro-video-frame { position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; border:1px solid var(--card-border, rgba(100,255,218,.1)); }
     .intro-video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    "name": "Humza Tareen: 2-minute intro (AI Engineer)",
+    "name": "AI Engineer Intro: Humza Tareen | LLMs, RAG, RL Environments & GCP",
     "description": "Humza Tareen, an AI engineer, on building RL environments and AI infrastructure on GCP, delivering GenAI solutions for Fortune 500 clients, and shipping end-to-end client projects with AI coding tools.",
-    "thumbnailUrl": "https://humzatareen.com/og-default.jpg",
+    "thumbnailUrl": "https://i.ytimg.com/vi/6pfwm-Ej6xA/maxresdefault.jpg",
     "uploadDate": "2026-12-23",
-    "duration": "PT1M51S",
-    "embedUrl": "https://www.loom.com/embed/17aa9922f9c24c55b7a1cef656d63b88",
+    "duration": "PT1M57S",
+    "embedUrl": "https://www.youtube.com/embed/6pfwm-Ej6xA",
+    "contentUrl": "https://www.youtube.com/watch?v=6pfwm-Ej6xA",
     "url": "https://humzatareen.com/engineering.html",
     "author": { "@id": "https://humzatareen.com/#person" }
   }
@@ -222,9 +223,9 @@
       </div>
 
     <div class="intro-video fade-in" id="intro-video">
-      <button type="button" class="intro-video-btn" data-embed="https://www.loom.com/embed/17aa9922f9c24c55b7a1cef656d63b88?hideEmbedTopBar=true&hide_share=true&hide_owner=true" aria-label="Play Humza's 2-minute video intro">
+      <button type="button" class="intro-video-btn" data-embed="https://www.youtube-nocookie.com/embed/6pfwm-Ej6xA?rel=0&amp;modestbranding=1" aria-label="Play Humza's 2-minute video intro">
         <span class="intro-video-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
-        <span><span class="intro-video-title">Watch my 2-minute intro</span><span class="intro-video-meta">What I build and how I work &middot; 1:51</span></span>
+        <span><span class="intro-video-title">Watch my 2-minute intro</span><span class="intro-video-meta">What I build and how I work &middot; 1:57</span></span>
       </button>
     </div>
       <div class="trust-strip fade-in">
@@ -1162,7 +1163,7 @@
         const iframe = document.createElement('iframe');
         iframe.src = btn.dataset.embed + '&autoplay=1';
         iframe.title = 'Humza Tareen: 2-minute video intro';
-        iframe.allow = 'autoplay; fullscreen';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
         btn.replaceWith(frame);
