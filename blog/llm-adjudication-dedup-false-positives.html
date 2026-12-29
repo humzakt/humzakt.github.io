@@ -201,7 +201,7 @@ async function checkForDuplicate(
 
       <h2>The LLM adjudicator module</h2>
 
-      <p>Rather than build a new inference endpoint, I integrated with an already-deployed auto-rater service. That service exposes <code>POST /api/v1/review</code> with support for a <code>custom_evaluation_prompt</code>, which is exactly what structured dedup judgment needs. The adjudicator submits the candidate task plus the top-K RAG matches, then polls for the result — submit-and-poll, not synchronous blocking.</p>
+      <p>Rather than build a new inference endpoint, I integrated with an already-deployed <a href="auto-rater-service-llm-scoring.html">auto-rater service</a>. That service exposes <code>POST /api/v1/review</code> with support for a <code>custom_evaluation_prompt</code>, which is exactly what structured dedup judgment needs. The adjudicator submits the candidate task plus the top-K RAG matches, then polls for the result — submit-and-poll, not synchronous blocking.</p>
 
 <pre><code class="language-typescript">interface LlmAdjudication {
   isDuplicate: boolean;

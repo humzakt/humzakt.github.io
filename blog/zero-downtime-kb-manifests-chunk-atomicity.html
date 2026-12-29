@@ -120,7 +120,7 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
-      <p>Most RAG tutorials focus on retrieval quality: embeddings, chunk size, cosine similarity, rerankers. On a live customer-support pipeline whose policy templates and troubleshooting docs change every week, the harder failures had nothing to do with vector similarity. Over about a week of hardening, from November 27th to December 3rd, I ran into three production failure modes inside the knowledge base itself: split sections arriving with missing middle paragraphs, re-indexing wiping live chunks mid-flight, and a Google Docs export silently breaking seven code-to-KB bindings at once.</p>
+      <p>Most RAG tutorials focus on retrieval quality: embeddings, chunk size, cosine similarity, rerankers. On a live <a href="action-engine-closed-policy-shadow-replay.html">customer-support pipeline</a> whose policy templates and troubleshooting docs change every week, the harder failures had nothing to do with vector similarity. Over about a week of hardening, from November 27th to December 3rd, I ran into three production failure modes inside the knowledge base itself: split sections arriving with missing middle paragraphs, re-indexing wiping live chunks mid-flight, and a Google Docs export silently breaking seven code-to-KB bindings at once.</p>
 
       <blockquote>
         A knowledge base that binds policy code to document headings isn't just text for semantic search. It's production configuration, and uploading a new document version is a schema migration.
@@ -134,7 +134,7 @@
 
       <h2>Staging embeddings so live chunks never vanish on write</h2>
 
-      <p>Every KB write path (manual route edits, automated proposals, diagnostics, seed scripts and style rules) originally overwrote or cleared chunks before the new embedding batch completed. While a replacement was re-embedding, or if an embedding call failed partway through, live runs either read empty documents or dropped into fail-closed holds.</p>
+      <p>Every KB write path (manual route edits, automated proposals, diagnostics, seed scripts and style rules) originally overwrote or cleared chunks before the new embedding batch completed. While a replacement was <a href="rag-embedding-migration-zero-downtime.html">re-embedding</a>, or if an embedding call failed partway through, live runs either read empty documents or dropped into fail-closed holds.</p>
 
       <p>PR #90 changed every KB write path to stage new chunks separately and swap them live only after 100% of the new set has embedded cleanly:</p>
 

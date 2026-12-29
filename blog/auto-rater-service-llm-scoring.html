@@ -126,7 +126,7 @@
         <p>v1 was a proof of concept. v2 needed to be production-ready.</p>
         
         <h2>Making Cloud Tasks Idempotent</h2>
-        <p>The most impactful change. Cloud Tasks delivers at-least-once, meaning your handler <em>will</em> get called multiple times. Without idempotency, every retry creates a duplicate evaluation.</p>
+        <p>The most impactful change. <a href="idempotent-cloud-tasks-handlers-python.html">Cloud Tasks delivers at-least-once</a>, meaning your handler <em>will</em> get called multiple times. Without idempotency, every retry creates a duplicate evaluation.</p>
         <p>The fix: deterministic UUIDs generated from the payload hash, with <code>INSERT ... ON CONFLICT DO NOTHING</code>:</p>
         <pre><code>import hashlib
 import uuid

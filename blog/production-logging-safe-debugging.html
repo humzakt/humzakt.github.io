@@ -159,7 +159,7 @@
         <p>While investigating the logging crash, I also added SSL connection retry wrappers around database methods used during agent runs. These long-running operations (5–30 minutes) were hitting the AlloyDB SSL drop issue in a code path that didn't have the retry protection yet.</p>
 
         <h2>Diagnostic Log Cleanup</h2>
-        <p>I cleaned up diagnostic logging across the codebase — removed debug-level prints that were logging at INFO, assigned proper log levels (DEBUG for internal state, INFO for lifecycle events, WARNING for recoverable errors, ERROR for failures).</p>
+        <p>I cleaned up diagnostic logging across the codebase — removed debug-level prints that were logging at INFO, assigned proper <a href="log-levels-that-lie-week-overview-access.html">log levels</a> (DEBUG for internal state, INFO for lifecycle events, WARNING for recoverable errors, ERROR for failures).</p>
 
         <p>Production logging infrastructure needs the same engineering rigor as any other production system. If your logging can crash your application, your logging is a liability.</p>
 

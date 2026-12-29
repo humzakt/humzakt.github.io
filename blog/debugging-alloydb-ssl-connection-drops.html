@@ -163,7 +163,7 @@ DB_POOL_RECYCLE = 180  # 3 min</code></pre>
         <p>Plus two critical additions:</p>
         <ol>
           <li><strong>Connection validation on checkout</strong> (<code>pool_pre_ping=True</code>)</li>
-          <li><strong>Idempotent writes for Cloud Tasks</strong> — because when a connection drops mid-transaction, Cloud Tasks retries the whole thing</li>
+          <li><strong><a href="idempotent-cloud-tasks-handlers-python.html">Idempotent writes for Cloud Tasks</a></strong> — because when a connection drops mid-transaction, Cloud Tasks retries the whole thing</li>
         </ol>
 
         <h2>The Deeper Lesson</h2>
