@@ -90,7 +90,7 @@ Personal site of Humza Tareen: engineering and research profiles, and a technica
 
 ## Optional
 
-- [Full text of every post](https://humzatareen.com/llms-full.txt): plain-text copy of all 131 posts
+- [Full text of every post](https://humzatareen.com/llms-full.txt): plain-text copy of all 130 posts
 - [RSS feed](https://humzatareen.com/blog/feed.xml): new posts
 - [Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions](https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html) (2026-12-27)
 - [Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks](https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html) (2026-12-27)
@@ -186,5 +186,4 @@ Personal site of Humza Tareen: engineering and research profiles, and a technica
 - [Incident Response & CLI Agent Debugging: Runbooks, Silent Failures, and Sandbox Fixes](https://humzatareen.com/blog/incident-response-iflow-debugging.html) (2026-02-12)
 - [Systematic Service Hardening: Security, Performance, and Reliability](https://humzatareen.com/blog/systematic-service-hardening-guard-notification.html) (2026-02-12)
 - [Building a Notification Service: Cloud Tasks Delivery, Circuit Breakers, and Webhook Dispatch](https://humzatareen.com/blog/notification-service-event-delivery.html) (2026-02-08)
-- [Building an RL Training Arena: Gym-Style API and Cloud Build Sandboxing](https://humzatareen.com/blog/rl-arena-executor-preprocessor.html) (2026-02-08)
 - [The Connective Tissue of an AI Platform: Workflow, Taxonomy, Auth, and Memory](https://humzatareen.com/blog/workflow-taxonomy-platform-services.html) (2026-02-08)

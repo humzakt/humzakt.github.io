@@ -2507,27 +2507,6 @@
     }
   },
   {
-    "id": "rl-arena-executor-preprocessor",
-    "title": "Building an RL Training Arena: Gym-Style API and Cloud Build Sandboxing",
-    "summary": "Reinforcement learning arena for AI coding agents. Gym-style API, Cloud Build sandboxing, Redis episode management, and a multi-step preprocessor pipeline built from the ground up.",
-    "date": "2026-02-08",
-    "themes": [
-      "ml-ai",
-      "infrastructure"
-    ],
-    "topic": "llm",
-    "components": [
-      "Reinforcement Learning",
-      "GKE",
-      "Cloud Build",
-      "Redis",
-      "Python"
-    ],
-    "platforms": {
-      "linkedin": "https://humzatareen.com/blog/rl-arena-executor-preprocessor.html"
-    }
-  },
-  {
     "id": "workflow-taxonomy-platform-services",
     "title": "The Connective Tissue of an AI Platform: Workflow, Taxonomy, Auth, and Memory",
     "summary": "The services that turned a collection of microservices into a platform: HITL workflow orchestration with WebSocket, taxonomy-based task routing, JWT auth fixes, and LLM memory evaluation.",

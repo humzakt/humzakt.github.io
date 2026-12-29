@@ -1377,18 +1377,6 @@
     </item>
 
     <item>
-      <title>Building an RL Training Arena: Gym-Style API and Cloud Build Sandboxing</title>
-      <link>https://humzatareen.com/blog/rl-arena-executor-preprocessor.html</link>
-      <guid isPermaLink="true">https://humzatareen.com/blog/rl-arena-executor-preprocessor.html</guid>
-      <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Humza Tareen</dc:creator>
-      <category>ML Infrastructure</category>
-      <category>Reinforcement Learning</category>
-      <category>GKE</category>
-      <description>RL training arena for AI coding agents. Gym-style API, Cloud Build sandboxing, 15-step preprocessor. Built from scratch.</description>
-    </item>
-
-    <item>
       <title>The Connective Tissue of an AI Platform: Workflow, Taxonomy, Auth, and Memory</title>
       <link>https://humzatareen.com/blog/workflow-taxonomy-platform-services.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/workflow-taxonomy-platform-services.html</guid>

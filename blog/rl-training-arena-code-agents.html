@@ -19,6 +19,7 @@
   <meta property="og:image:alt" content="RL Training Arena for AI Code Agents">
   <meta property="og:site_name" content="Humza Tareen">
   <meta property="article:published_time" content="2026-02-08T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00Z">
   <meta property="article:author" content="Humza Tareen">
   <meta property="article:tag" content="Reinforcement Learning">
   <meta property="article:tag" content="AI">
@@ -39,7 +40,7 @@
     "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-02-08",
-    "dateModified": "2026-02-08",
+    "dateModified": "2026-12-29",
     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/rl-training-arena-code-agents.html"},
     "url": "https://humzatareen.com/blog/rl-training-arena-code-agents.html",
     "keywords": ["Reinforcement Learning", "AI", "GKE", "Cloud Build", "Python"],
@@ -119,7 +120,7 @@
         <div class="blog-meta">
           <time datetime="2026-02-08">Feb 8, 2026</time>
           <span>&middot;</span>
-          <span>7 min read</span>
+          <span>8 min read</span>
           <span>&middot;</span>
           <span>Humza Tareen</span>
         </div>
@@ -163,13 +164,21 @@ GET /episodes/{episode_id}/reward
         <h2>Sandboxing Untrusted Code</h2>
         <p>Agents execute arbitrary code. You need isolation. Cloud Build provides containers with no network, hard timeouts, resource limits, and read-only filesystems. The trade-off: roughly 10 seconds of startup latency per execution. Worth it for guaranteed isolation. Each agent execution happens in an isolated Cloud Build step. No cross-contamination between evaluations, no way for one agent's code to affect another's environment.</p>
 
+        <p>Inside the sandbox, a network request fails, a read outside the agent's workspace fails, and a run that goes past its timeout is killed by Cloud Build. Every execution starts in a fresh container. Without that isolation, one buggy or malicious agent could corrupt the whole training environment.</p>
+
         <h2>State Management Tiers</h2>
         <p>We use three storage tiers, each chosen for its access pattern. Redis holds ephemeral episode state—fast read/write, perfect for the active episode that needs sub-second updates. Episodes are short-lived, but they need to be fast. Firestore stores persistent trajectories—training data that needs to persist long-term and be queryable. Researchers need to analyze agent behavior over time, compare trajectories, and extract patterns. Cloud SQL holds task configuration—relational data that needs JOINs and complex queries. Task definitions, verifiers, baseline results—all structured data that belongs in a relational database.</p>
+
+        <p>Episodes last minutes to hours, and reward computation needs sub-second lookups, which is why episode state sits in Redis. On the trajectory side, researchers ask questions like "all episodes where reward &gt; 0.8" or "episodes from agent X in the last week", and Firestore's query engine answers them. Tasks have relationships (dependencies, prerequisites, difficulty tiers), and the relational model makes those queries natural.</p>
 
         <p>Don't just list them—understand WHY each tier exists. Redis isn't just "fast"—it's for data that doesn't need to survive a restart. Firestore isn't just "persistent"—it's for data that needs real-time listeners and flexible schemas. Cloud SQL isn't just "relational"—it's for data that needs ACID guarantees and complex queries.</p>
 
         <h2>The Preprocessor Pipeline</h2>
         <p>Think of it as the task chef. Raw ingredients go in—a GitHub repository, a task description, maybe some baseline tests. A fully prepared training environment comes out. The 15-step preprocessing workflow analyzes repositories, generates verifiers, establishes baselines, creates test harnesses, and configures reward functions. Dynamic verifier and reward configuration generation means each task gets a custom evaluation setup. Repository analysis extracts dependencies, identifies test patterns, and builds execution contexts. Baseline test execution establishes ground truth—what should pass before the agent even starts.</p>
+
+        <p>The flow: clone the repo → detect the primary language → resolve dependencies → discover all tests → run baseline to establish ground truth → generate verifiers → configure rewards → estimate difficulty → set resource limits → generate sandbox config → create prompts → define validation rules → package artifacts → upload to GCS.</p>
+
+        <p>Without the preprocessor, setting up one training task would take hours. With it, a researcher points at a GitHub repo and gets a fully configured task in minutes. It also handles the edge cases that would otherwise need manual work: missing dependencies, flaky tests and unclear success criteria.</p>
 
         <h2>Reward Shaping</h2>
         <p>Here's the reward formula:</p>
@@ -181,14 +190,17 @@ GET /episodes/{episode_id}/reward
 
         <p>Getting the reward shaping right took three iterations. Too sparse—agents don't learn because they rarely get positive feedback. Too dense—agents game the metric, optimizing for the reward function instead of solving the task. Just right—balances test passage, style, time, and errors in a way that encourages genuine problem-solving.</p>
 
+        <p>The iterations followed what the agents did. Early versions rewarded test passage only, and agents learned to write code that passed tests but was unreadable, so a style bonus was added. Then agents learned to finish instantly with trivial solutions, and the time penalty was added to encourage exploration. The error penalty discourages random code generation.</p>
+
         <h2>Architecture Choice: Hexagonal</h2>
         <p>Domain logic is decoupled from GCP infrastructure. Switching Cloud Build for local Docker? Change the adapter, not the domain. This isn't academic—it made testing actually possible. We can run the entire RL loop locally without spinning up Cloud Build containers. The domain doesn't know about GCP. It knows about code execution, state management, and reward computation. The infrastructure adapters handle the details.</p>
+
+        <p>The executor defines interfaces: <code>SandboxExecutor</code>, <code>StateStore</code>, <code>RewardComputer</code>. The concrete implementations (<code>CloudBuildExecutor</code>, <code>RedisStateStore</code>, <code>FirestoreTrajectoryStore</code>) live in adapter layers. Tests mock the adapters, development runs locally with Docker, and Cloud Build could be swapped for another sandbox without touching domain code.</p>
         
       </div>
       <section style="margin-top:48px;padding-top:32px;border-top:1px solid #233554;">
         <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
         <ul style="list-style:none;padding:0;">
-          <li style="margin-bottom:12px;"><a href="rl-arena-executor-preprocessor.html" style="color:#64ffda;text-decoration:none;font-size:15px;">RL Arena Executor and Preprocessor</a><br><span style="color:#8892b0;font-size:13px;">The executor component of this arena</span></li>
           <li style="margin-bottom:12px;"><a href="multi-turn-agent-evaluation-persistent-state.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Multi-Turn Agent Evaluation: Persistent State</a><br><span style="color:#8892b0;font-size:13px;">Evaluating the agents trained in this arena</span></li>
           <li style="margin-bottom:12px;"><a href="docker-image-hardening-ai-benchmarks.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Docker Image Hardening for AI Benchmarks</a><br><span style="color:#8892b0;font-size:13px;">Hardening the containers these agents run in</span></li>
         </ul>
