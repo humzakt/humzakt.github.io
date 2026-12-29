@@ -6,6 +6,7 @@ Personal site of Humza Tareen: engineering and research profiles, and a technica
 
 ## About
 
+- AI Engineer at Nebroo (remote, June 2026 to present): AI video tools (an AI video ad generator, Hook Machine for 3-second ad openers, Variant Multiplier, a 9:16-to-16:9 reframing tool) and an AI customer-support pipeline for an e-commerce client, including an Action Engine that can cancel orders.
 - Software Engineer at Turing (remote, July 2025 to present): built 10 production microservices on GCP (Cloud Run, GKE, AlloyDB, Pub/Sub, Cloud Tasks) for an AI agent evaluation platform, including the evaluation engine, an LLM-as-judge scoring service, a pgvector RAG retrieval service and an RL training arena.
 - Earlier at Turing: Pod Lead (March to July 2025) for a team of 10+ engineers across 3 continents, and LLM Python Developer (September 2024 to March 2025): developed domain-specific LLMs for Apple, Meta and Bytedance (RLHF, prompt engineering, reasoning) and built evaluation harnesses.
 - Royal Cyber (February 2024 to July 2025): GenAI solutions for Fortune 500 clients on MuleSoft, Salesforce, IBM iPaaS and Apache Kafka; co-built RC AI OPS, an agentic error-resolution system that improved backend efficiency by 50%.

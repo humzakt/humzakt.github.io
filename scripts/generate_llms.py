@@ -20,6 +20,7 @@ ONE_LINE = ("Humza Tareen is an AI engineer and researcher based in Islamabad, P
             "and co-authored an IEEE EMBC 2025 paper on explainable glaucoma detection.")
 
 ABOUT = [
+    "AI Engineer at Nebroo (remote, June 2026 to present): AI video tools (an AI video ad generator, Hook Machine for 3-second ad openers, Variant Multiplier, a 9:16-to-16:9 reframing tool) and an AI customer-support pipeline for an e-commerce client, including an Action Engine that can cancel orders.",
     "Software Engineer at Turing (remote, July 2025 to present): built 10 production microservices on GCP "
     "(Cloud Run, GKE, AlloyDB, Pub/Sub, Cloud Tasks) for an AI agent evaluation platform, including the evaluation "
     "engine, an LLM-as-judge scoring service, a pgvector RAG retrieval service and an RL training arena.",

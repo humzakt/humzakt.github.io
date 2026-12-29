@@ -43,7 +43,7 @@
         {"@type": "EducationalOccupationalCredential", "name": "Mulesoft Certified Developer - Level 1"},
         {"@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Power Platform Fundamentals (PL-900)", "url": "https://learn.microsoft.com/api/credentials/share/en-us/humzakt/143BD8A14E744D37"}
       ],
-      "worksFor": {"@type": "Organization", "name": "Turing", "url": "https://www.turing.com"},
+      "worksFor": [{"@type": "Organization", "name": "Nebroo", "url": "https://nebroo.com"}, {"@type": "Organization", "name": "Turing", "url": "https://www.turing.com"}],
       "sameAs": ["https://www.linkedin.com/in/humzakt", "https://github.com/humzakt", "https://medium.com/@humzakt", "https://dev.to/humzakt", "https://orcid.org/0009-0002-8206-2856"]
     }
   }
@@ -312,7 +312,8 @@
     </div>
 
     <div class="exp-tabs fade-in" role="tablist" aria-label="Company tabs">
-      <button class="exp-tab active" data-tab="turing" role="tab" aria-selected="true" aria-controls="panel-turing" id="tab-turing">Turing</button>
+      <button class="exp-tab active" data-tab="nebroo" role="tab" aria-selected="true" aria-controls="panel-nebroo" id="tab-nebroo">Nebroo</button>
+      <button class="exp-tab" data-tab="turing" role="tab" aria-selected="false" aria-controls="panel-turing" id="tab-turing">Turing</button>
       <button class="exp-tab" data-tab="oirrc" role="tab" aria-selected="false" aria-controls="panel-oirrc" id="tab-oirrc">OIRRC</button>
       <button class="exp-tab" data-tab="royalcyber" role="tab" aria-selected="false" aria-controls="panel-royalcyber" id="tab-royalcyber">Royal Cyber</button>
       <button class="exp-tab" data-tab="ncai" role="tab" aria-selected="false" aria-controls="panel-ncai" id="tab-ncai">NCAI</button>
@@ -321,8 +322,22 @@
       <button class="exp-tab" data-tab="more" role="tab" aria-selected="false" aria-controls="panel-more" id="tab-more">More</button>
     </div>
 
+    <!-- Nebroo -->
+    <div class="exp-panel active" id="panel-nebroo" role="tabpanel" aria-labelledby="tab-nebroo">
+      <div class="exp-entry fade-in">
+        <h3 class="exp-role">AI Engineer <span class="company">@ <a href="https://nebroo.com" target="_blank" rel="noopener noreferrer">Nebroo</a></span></h3>
+        <p class="exp-meta">June 2026 &mdash; Present &middot; Remote</p>
+        <ul class="exp-bullets">
+          <li>Built the first version of an AI video ad generator in three days (20 pull requests, about 7,000 lines of TypeScript): five stages (analyzer, Claude planner, Kling clip generation, FFmpeg stitch, cross-scene QA), each idempotent and checkpointed, so a failed job resumes instead of starting over.</li>
+          <li>Built Hook Machine (21 merged PRs), which scores and ranks generated 3-second ad openers, and Variant Multiplier (23 merged PRs), which swaps one section of a winning ad and re-stitches it into a fresh variant.</li>
+          <li>Hardened a reframing tool that outpaints 9:16 clips into 16:9, so editors' paid renders survive redeploys and vendor flakiness.</li>
+          <li>On an AI customer-support pipeline for an e-commerce client, built an Action Engine in two days that lets the pipeline cancel orders, behind a closed action policy, a durable ledger and shadow replay; it was in production on day two.</li>
+        </ul>
+      </div>
+    </div>
+
     <!-- Turing -->
-    <div class="exp-panel active" id="panel-turing" role="tabpanel" aria-labelledby="tab-turing">
+    <div class="exp-panel" id="panel-turing" role="tabpanel" aria-labelledby="tab-turing">
       <div class="exp-entry fade-in">
         <h3 class="exp-role">Software Engineer <span class="company">@ <a href="https://www.turing.com" target="_blank" rel="noopener noreferrer">Turing</a></span></h3>
         <p class="exp-meta">July 2025 &mdash; Present &middot; Palo Alto, CA (Remote)</p>
