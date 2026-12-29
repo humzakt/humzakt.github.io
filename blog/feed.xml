@@ -789,7 +789,7 @@
     </item>
 
     <item>
-      <title>Dual Aspect-Ratio Rendering: Synchronizing 16:9 Widescreen and 9:16 Portrait AI Ads</title>
+      <title>Multi-Aspect-Ratio Rendering for AI Ads: 9:16 and 16:9 From One Voiceover Track</title>
       <link>https://humzatareen.com/blog/dual-aspect-ratio-rendering-ai-video.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/dual-aspect-ratio-rendering-ai-video.html</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate>
@@ -1072,7 +1072,7 @@
     </item>
 
     <item>
-      <title>Building an AI Video Generation Pipeline from Scratch</title>
+      <title>AI Video Generation Pipeline Architecture: Building One from Scratch</title>
       <link>https://humzatareen.com/blog/ai-video-generation-pipeline-architecture.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/ai-video-generation-pipeline-architecture.html</guid>
       <pubDate>Sun, 28 Jun 2026 00:00:00 +0000</pubDate>
@@ -1215,7 +1215,7 @@
     </item>
 
     <item>
-      <title>I Built a Starter Repo That Turns AI Coding Tools Into Senior Engineers</title>
+      <title>An AI Coding Starter Kit for Claude Code, Cursor, Codex and Copilot</title>
       <link>https://humzatareen.com/blog/dev-starter-kit-ai-coding-tools.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/dev-starter-kit-ai-coding-tools.html</guid>
       <pubDate>Wed, 04 Mar 2026 00:00:00 +0000</pubDate>
@@ -1255,7 +1255,7 @@
     </item>
 
     <item>
-      <title>The Database Bug That Took Down Our AI Pipeline: Debugging AlloyDB SSL Drops</title>
+      <title>Debugging AlloyDB SSL Connection Drops in a SQLAlchemy Connection Pool</title>
       <link>https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html</guid>
       <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
@@ -1268,7 +1268,7 @@
     </item>
 
     <item>
-      <title>How to Build Idempotent Cloud Tasks Handlers in Python</title>
+      <title>How to Build Idempotent Cloud Tasks Handlers in Python with FastAPI</title>
       <link>https://humzatareen.com/blog/idempotent-cloud-tasks-handlers-python.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/idempotent-cloud-tasks-handlers-python.html</guid>
       <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
@@ -1281,7 +1281,7 @@
     </item>
 
     <item>
-      <title>Zero-Downtime Embedding Migration: Switching Models in a Production RAG System</title>
+      <title>How to Re-embed Content When Your Embedding Model Changes, Without Downtime</title>
       <link>https://humzatareen.com/blog/rag-embedding-migration-zero-downtime.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/rag-embedding-migration-zero-downtime.html</guid>
       <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
@@ -1331,7 +1331,7 @@
     </item>
 
     <item>
-      <title>Building an Automated LLM Scoring Service: From Prototype to Production</title>
+      <title>Automating LLM Output Scoring: From Prototype to Production Service</title>
       <link>https://humzatareen.com/blog/auto-rater-service-llm-scoring.html</link>
       <guid isPermaLink="true">https://humzatareen.com/blog/auto-rater-service-llm-scoring.html</guid>
       <pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate>
