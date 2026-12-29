@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Models in Shadow | AI Customer Support — Humza Tareen</title>
+  <meta name="description" content="Three hashed-feature logistic regressions trained on about 3,000 LLM reviewer verdicts now score every settled support reply in shadow (backtest AUC 0.85.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="AI Customer Support, Shadow Mode, Logistic Regression, MLOps">
+  <link rel="canonical" href="https://humzatareen.com/blog/shadow-models-champion-challenger-retrain.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain">
+  <meta property="og:description" content="Three hashed-feature logistic regressions trained on about 3,000 LLM reviewer verdicts now score every settled support reply in shadow (backtest AUC 0.85, 0.79, 0.76), behind a circuit breaker, with a weekly retrain that must beat the deployed models on unseen data.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/shadow-models-champion-challenger-retrain.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/shadow-models-champion-challenger-retrain.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="AI Customer Support">
+  <meta property="article:tag" content="Shadow Mode">
+  <meta property="article:tag" content="Logistic Regression">
+  <meta property="article:tag" content="MLOps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain">
+  <meta name="twitter:description" content="Three hashed-feature logistic regressions trained on about 3,000 LLM reviewer verdicts now score every settled support reply in shadow (backtest AUC 0.85, 0.79, 0.76), behind a circuit breaker, with a weekly retrain that must beat the deployed models on unseen data.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/shadow-models-champion-challenger-retrain.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain",
+    "description": "Three hashed-feature logistic regressions trained on about 3,000 LLM reviewer verdicts now score every settled support reply in shadow (backtest AUC 0.85, 0.79, 0.76), behind a circuit breaker, with a weekly retrain that must beat the deployed models on unseen data.",
+    "image": "https://humzatareen.com/blog/og/shadow-models-champion-challenger-retrain.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/shadow-models-champion-challenger-retrain.html" },
+    "keywords": ["AI Customer Support", "Shadow Mode", "Logistic Regression", "MLOps"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Small Models in Shadow"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-26" itemprop="datePublished">December 26, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">AI Customer Support</span>
+        <span class="blog-tag">Shadow Mode</span>
+        <span class="blog-tag">Logistic Regression</span>
+        <span class="blog-tag">MLOps</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>An AI customer-support pipeline for an e-commerce client already has an LLM reviewer looking over its work. After a draft or an auto-send settles, that reviewer (internally, "AI QA") reads the customer's message and the reply and records a verdict: send as written or not, plus reason codes such as "a person should handle this" or "the reply contradicts the knowledge base." By 25 December there were about 3,000 of those reviews in the database.</p>
+
+      <p>That is a labelled dataset, and it was sitting unused. Between 25 and 26 December I shipped three small in-house models trained on it, a sweep that scores every settled run with them, a card that shows the scores to the support team, and a weekly retrain that has to beat the deployed models before it replaces them. In a backtest that held out the newest 599 reviews (from 21 December), their ranking AUCs were 0.846, 0.790 and 0.763. They run in shadow only. No score changes what happens to a reply.</p>
+
+      <blockquote>
+        The ask was small models that improve themselves, tested on past data and deployed in shadow, with one hard condition: they must not be able to crash production. Most of the design follows from that condition.
+      </blockquote>
+
+      <h2>What the models predict</h2>
+
+      <p>Each model estimates what the LLM reviewer would say about a settled reply:</p>
+
+      <ul>
+        <li><strong><code>send_confidence</code></strong>: the chance the reviewer marks the reply "send as written." Label: <code>verdict == "send"</code>. Base rate 39.9%.</li>
+        <li><strong><code>should_be_person</code></strong>: the chance the reviewer says a person should handle the ticket. Label: <code>should_be_person</code> appears in the reason codes. Base rate 35.7%.</li>
+        <li><strong><code>kb_contradiction</code></strong>: the chance the reviewer finds the reply contradicts the knowledge base. Label: <code>kb_contradiction</code> in the reason codes. Base rate 13.9%.</li>
+      </ul>
+
+      <p>"Settled" has a precise meaning in the sweep's query: the run's routing decision is <code>draft</code> or <code>auto_send</code>, and it was decided more than 10 minutes and less than 6 hours ago. Each run is scored once per model version.</p>
+
+      <p>These models predict an LLM reviewer, not ground truth. A high <code>send_confidence</code> means "this looks like replies the reviewer has passed." That is a cheap second signal, and it inherits whatever the reviewer gets wrong.</p>
+
+      <h2>Deliberately boring models</h2>
+
+      <p>All three are logistic regressions over hashed text features. Every run becomes three text blocks: the customer's subject and message, the reply, and a metadata string like <code>dec_auto_send cat_order_status</code> built from the routing decision and the classifier's category. HTML and quoted email history are stripped first.</p>
+
+      <p>Each block goes through a <code>HashingVectorizer</code> with 262,144 buckets over unigrams and bigrams, then sublinear tf-idf and L2 normalisation per block. The blocks sit side by side, so a word in the customer's message is a different feature from the same word in the reply. Training uses <code>class_weight="balanced"</code> so the 13.9% base-rate model doesn't learn to say "no" to everything.</p>
+
+      <p>Feature hashing was chosen for privacy as much as for size. A hashed model has no vocabulary: the exported weights are float32 coefficient vectors and an idf array, with no customer words in them. Each model file is about 420 KB.</p>
+
+      <h2>A separate service, a timer, and a breaker</h2>
+
+      <p>The models are served by a small FastAPI service in its own CPU container. <code>POST /score</code> takes up to 100 items and returns a probability per model plus the model version.</p>
+
+      <p>The caller is a background-worker timer built like the existing AI QA sweeper. Every 5 minutes it loads up to 40 settled, unscored runs and makes one HTTP call. It reads only the database, and the same fields the models were trained on.</p>
+
+      <p>The "can't crash production" part is a list of things it doesn't do:</p>
+
+      <ul>
+        <li>It isn't in the pipeline or the send path. Nothing under the pipeline code imports it, and nothing reads a score to send, hold or route.</li>
+        <li>The HTTP client never throws. A missing URL, a timeout (5 seconds), a non-2xx, or a body that fails schema validation all come back as <code>{ ok: false }</code>. After 3 failures in a row a circuit breaker opens for 5 minutes and calls return without touching the network.</li>
+        <li>The sweep never throws either. Any failure is logged and nothing is written.</li>
+        <li>It does nothing until the service URL is configured, and a <code>model_shadow_scoring_enabled</code> setting turns it off.</li>
+        <li>The migration is one additive table, <code>model_shadow_scores</code>, with a unique index per run and model version, a check that the score is between 0 and 1, and no foreign key. A score is disposable evidence, and the sweep must never block on a run row.</li>
+      </ul>
+
+      <h2>Training and serving can't drift</h2>
+
+      <p>Small models usually go wrong in production when training featurises text one way and serving another. Here both import the same <code>features.py</code>, and its docstring says that changing anything in it means retraining and re-exporting in the same commit.</p>
+
+      <p>That rule is enforced by a parity test. The exporter scores three synthetic fixtures with the training pipeline and writes the expected probabilities into the manifest. The service test loads the exported weights, scores the same fixtures through the serving code, and fails if any score differs by more than 1e-4. Training also installs the service's pinned versions (scikit-learn 1.6.1, numpy 2.2.1, scipy 1.15.1), so the exported weights score the same in both places.</p>
+
+      <h2>Showing the scores, display only</h2>
+
+      <p>The next day the scores went into the UI. The run page gets a "Shadow models" card under the AI QA section, each score with a one-line note on what it estimates, the model version and when it was scored. The header says it measures only. In the queue, each row shows "Model N% send" beside the AI decision.</p>
+
+      <p>Two details matter here. A failed read shows a section error on the run page and no score in the queue, never a wrong or silently empty one. And once retraining starts, a run can carry scores from several versions, so the read takes the newest version scored for that run and never mixes versions within a run. The display sits behind its own <code>model_shadow_display_enabled</code> setting, default on.</p>
+
+      <h2>Champion against challenger, every week</h2>
+
+      <p>"Self-improving" was the riskiest part of the request. A retrain that blindly replaces the deployed models can make them worse and nobody would notice. So <code>retrain.py</code> runs a champion-versus-challenger comparison and keeps the deployed models unless the candidate clearly wins:</p>
+
+      <ol>
+        <li><strong>Fair holdout.</strong> Take the reviews that arrived after the deployed models' training cutoff. The newest half of those is the holdout. The deployed models have never seen it, and the candidate is trained only on rows before it.</li>
+        <li><strong>Recipe search.</strong> The candidate picks its regularisation (C from 0.25, 0.5, 1.0) per model on a time-split validation slice: the newest 20% of its training window. So a retrain can improve the recipe as well as the data.</li>
+        <li><strong>Promotion rule.</strong> <code>send_confidence</code> must be at least as good, no model may lose more than 0.01 AUC, and the sum of the changes must be positive. Otherwise exit code 10: keep the deployed models.</li>
+        <li><strong>Minimum data.</strong> Fewer than 300 new labels, or fewer than 20 "send" verdicts in the holdout, also means keep.</li>
+      </ol>
+
+      <p>Only on a promotion is the candidate refit on every row and exported with fresh parity fixtures. The training directory isn't in the image: the Dockerfile copies only the service, the features module and the artifacts. The weekly runner (read-only label export, this script, parity tests, deploy only on a promotion, one-command rollback) lives on my machine. The service container isn't linked to the repository, so a merge never redeploys the models.</p>
+
+      <p>The first dry run on production labels, read-only with deploy off, found 3,027 labelled rows, only 33 newer than the deployed version. Result: keep. Nothing deployed.</p>
+
+      <h2>The label supply problem</h2>
+
+      <p>Those 33 rows point at the real constraint. On 25 December, after a cost cut, the LLM reviewer switched to reviewing every auto-send and a 25% sample of drafts. That dropped it from about 500 reviews a day to 38 to 97. At that rate a promotion needs one to two weeks of new labels. I'd rather the weekly step say "keep" for a while than promote a model judged on a few dozen rows.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Three logistic regressions, about 1.4 MB of artifacts, and a sweep that can fail in every way without touching a customer reply. CI was blocked by Actions billing when the first release went out on 25 December, and the 26 December release gate also ran locally: type-check and lint clean, 892 vitest files passed (20,989 tests), and 7 Python tests passed (4 for the service, 3 for the retrain step).</p>
+
+      <p>None of this is wired into routing, and it shouldn't be yet. Before a score can influence a send, it needs a stretch of shadow data compared against what actually happened to those replies, and more reviewer labels than the current sampling rate produces. For now the models are a cheap second opinion that sits on the run page, gets measured, and has to win a fair holdout before it changes.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The same support pipeline's earlier shadow-first rollout, for order actions</span></li>
+        <li style="margin-bottom:12px;"><a href="thinking-models-safety-judge-schemas.html" style="color:#64ffda;text-decoration:none;font-size:15px;">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</a><br><span style="color:#8892b0;font-size:13px;">The LLM judging layer whose verdicts these small models learn from</span></li>
+        <li style="margin-bottom:12px;"><a href="auto-rater-service-llm-scoring.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Building an Automated LLM Scoring Service: From Prototype to Production</a><br><span style="color:#8892b0;font-size:13px;">Another scoring service built as a separate, failure-isolated component</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

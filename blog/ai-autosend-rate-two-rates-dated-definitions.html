@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measuring AI Auto-Send Honestly — Humza Tareen</title>
+  <meta name="description" content="How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="AI Customer Support, Metrics, LLM Pipelines, TypeScript">
+  <link rel="canonical" href="https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions">
+  <meta property="og:description" content="How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet, and seven dated definition changes that moved the number without adding a single send.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/ai-autosend-rate-two-rates-dated-definitions.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="AI Customer Support">
+  <meta property="article:tag" content="Metrics">
+  <meta property="article:tag" content="LLM Pipelines">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions">
+  <meta name="twitter:description" content="How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet, and seven dated definition changes that moved the number without adding a single send.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/ai-autosend-rate-two-rates-dated-definitions.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions",
+    "description": "How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet, and seven dated definition changes that moved the number without adding a single send.",
+    "image": "https://humzatareen.com/blog/og/ai-autosend-rate-two-rates-dated-definitions.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html" },
+    "keywords": ["AI Customer Support", "Metrics", "LLM Pipelines", "TypeScript"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Measuring AI Auto-Send Honestly"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">AI Customer Support</span>
+        <span class="blog-tag">Metrics</span>
+        <span class="blog-tag">LLM Pipelines</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Between 21 and 27 December, I changed the definition of the engine auto-send rate on an AI customer-support pipeline for an e-commerce client seven times. None of those changes sent an extra reply to a customer. The one PR that could have added sends shipped that part switched off. The week of 19 to 25 December shows why they matter: the rate moved from 41.6% (803 of 1,932) to 42.3% (803 of 1,900), with exactly the same 803 sends in both versions.</p>
+
+      <p>The client's founder asked on 21 December for a live view of the real auto-send numbers for a CEO review. That view is only honest if every change to the denominator is dated, explained and checked against the runs it moved.</p>
+
+      <blockquote>
+        A rate that only goes up when you send more replies is a number you can steer by. A rate that also goes up when someone redraws the boundary needs a version string on every chart.
+      </blockquote>
+
+      <h2>Two rates instead of one</h2>
+
+      <p>The page lives in the pipeline's internal engineering dashboard and shipped in #616, merged on 21 December and released to production in #617 the next morning. It is read-only: no migration, no setting, nothing on it changes which replies go out.</p>
+
+      <p>It splits the old single "handled rate" into two numbers with different owners:</p>
+
+      <ul>
+        <li><strong>Rate 1, the engine's actual rate:</strong> sends divided by every reply-needed run that no founder policy, CS policy, KB content gap or pending CS decision holds back. Every unsent run in that denominator is an engine miss, attributed to one stage (writer, judge, retrieval, input, data, integration, send-time hold and a few more). The target is 85%.</li>
+        <li><strong>Rate 2, limited by CS, KB and policy:</strong> runs held by a non-engine owner, divided by all reply-needed runs. The owners are founder policy (draft-only categories, identity checks, hard risk), CS policy (person states, scope rules, KB routes to a person), KB content, pending CS decisions, and a person acting during the 5-minute send delay. The page draws it as a waterfall.</li>
+      </ul>
+
+      <p>The two rates call for different fixes. A low Rate 1 is engineering work. A high Rate 2 needs KB content or a policy change, and no prompt edit will move it.</p>
+
+      <h2>The band: admitting what the evidence can't settle</h2>
+
+      <p>Some runs can't be assigned honestly. When retrieval finds no relevant KB passage, either the KB is missing the content or retrieval missed it. The logs alone don't say which. Rather than pick a side, each mapping entry carries an "unattributed" flag, and the page shows Rate 1 as a band:</p>
+
+      <pre><code>rate1     = handled / (handled + engine)
+rate1Low  = handled / (handled + engine + nonEngineBand)
+rate1High = handled / (handled + engine - engineBand)
+rate2     = nonEngine / replyNeeded</code></pre>
+
+      <p>The low edge counts every unattributed run against the engine. The high edge counts none of them. When the evidence can't settle who owns a category I move out of the engine misses, I keep it unattributed, so the low edge doesn't move. That applied to the two writer changes on 23 December. The other moves had firmer evidence behind them, and they do move the low edge.</p>
+
+      <h2>One mapping, and a test for anything it doesn't know</h2>
+
+      <p>Every run's recorded outcome (matched rule, scope blocker, failed gate, send-time hold reason) maps to its bucket through one module, <code>lib/metrics/true-autosend.ts</code>. The SQL never contains a rule name: the map is bound as a single jsonb parameter. A test fails on any observed rule the map doesn't know, and the page shows an "unmapped" count as a red badge in case one slips through.</p>
+
+      <p>Each UTC week runs against production as its own read-only transaction with a 60-second statement timeout. A cold week took 4.8 to 6.9 seconds, so a background worker keeps a shared cache warm.</p>
+
+      <h2>Every definition change gets a dated version</h2>
+
+      <p>The mapping exports <code>TRUE_AUTOSEND_DEFINITION_VERSION</code>. It is shown on the page and is part of the cache key, so bumping it recomputes every cached week. The file's header comment is a dated log of what moved and why. The version is now <code>2026-12-27.3</code>. Here is what happened in the window.</p>
+
+      <h3>2026-12-22.1: withdrawn-text holds go back to KB content</h3>
+
+      <p>A follow-up in #619 lined the page up with the root-cause probes. Holds caused by retired wording in the KB had briefly been an engine writer stage. The probe showed the device KB simply wasn't in a form the writer could deliver, so they moved to Rate 2 as KB content.</p>
+
+      <h3>2026-12-23.1: the writer's "no reply" is a KB route</h3>
+
+      <p>Rate 1 dropped from 48.9% to 38.5% week on week, and #654 is the attribution of that drop. A new writer outcome let the model decline to draft, only when a cited KB snippet says to send nothing or that only a person may answer. Those declines counted as engine abstains.</p>
+
+      <p>Two checks settled it. A replay of 78 of those runs with the outcome switched off auto-sent 0 of them, so the outcome cost no sends. A judged read of all 228 such declines from 16 to 22 December found 145 correct, 72 that cited a real rule whose condition couldn't be confirmed, and 11 false, about two a day. As engine misses, they had only inflated the denominator, by about 48 runs a day, worth roughly 4 to 6 points of Rate 1. The PR puts 3 to 5 points on a store-platform outage on 21 December and the rest on weekday mix; per unit of volume, sends fell about 2.6%.</p>
+
+      <h3>2026-12-23.2: self-flags that cite a KB person route</h3>
+
+      <p>When the writer flags its own draft for human review, the reason sometimes cites a KB rule that says a person must answer, such as a pricing or medical route. #662 moves those to Rate 2, unattributed. The matching pattern is case-sensitive on purpose: it matches the route marker the KB writes in capitals, or an explicit "route to a person" or "person only". A case-insensitive "human review" would also have caught the writer's own generic phrase, which accounted for 145 of 354 self-flags. On the last 14 days of production, Rate 1 went from 44.6% to 45.4%, and the low edge didn't change.</p>
+
+      <h3>2026-12-24.1: a customer answered on another ticket</h3>
+
+      <p>A send-time guard holds a reply when the same sender just got an answer on a different ticket. #703 counts that hold as excluded when the other ticket had the same category and got a reply within the guard's own 60-minute window. That was true for 70 of 83 holds since 25 November. I compared the held draft with the delivered reply for all 70, and every one answered the same order or question. The other 13 stay engine misses. For 14 to 20 December, Rate 1 went from 45.5% to 46.1%.</p>
+
+      <p>It also carries the one change that could add sends: re-reading a ticket that was unreadable at send time, after 20 and 60 seconds. On 20 held drafts it graded 17 send, 2 needs-edit and 1 wrong, so it shipped default OFF.</p>
+
+      <h3>2026-12-27.1: data conflicts that were correct holds</h3>
+
+      <p>#722 splits the data-conflict hold. A linked record with a different owner email is an identity question stored data can't answer, so it moves to Rate 2 identity. A conflict only the classifier raised, from a discrepancy the customer reported, moves to CS person state. The store platform's stale order-hold lag stays an engine integration miss. Integration misses for 19 to 25 December went from 199 to 167 (25 ownership, 7 classifier-only). No sends were added.</p><h3>2026-12-27.2 and .3: correct holds beside an engine miss</h3><p>#732, a founder decision, moves an engine miss that also carries a hold that is correct whatever the engine does (a failed identity, hard-risk or person-state gate) into that Rate 2 layer. For 19 to 25 December, Rate 1 went from 42.3% (803 of 1,900) to 43.2% (803 of 1,857), with sends unchanged. #733 then mapped a rule the new source-level unmapped guard found (2 runs on 26 December).</p>
+
+      <h2>The same rule applied to an alert</h2>
+
+      <p>A team-chat alert claimed a KB policy-authority gap was "holding sends" about 20 times a day. Most of those runs would have been held by something else anyway. #634 counts a gap run toward the alert only when the gap's hold decided the route, using the same <code>no_relevant_kb</code> constant as the decision engine. A read-only replay of the real 5-minute scan over 5 days, matching production's old alerts exactly:</p>
+
+      <ul>
+        <li>The busiest gap: 92 alert-hours down to 12.</li>
+        <li>The help-centre pointer gap: 16 to 1.</li>
+        <li>An onboarding gap: 2 to 0.</li>
+        <li>Total: 110 to 13.</li>
+      </ul>
+
+      <p>It sits behind a switch that is on by default; off restores the old behaviour exactly.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>The page went live on 22 December, and the definition changed six more times in five days. That works because every change is versioned and recomputes the cache, the band's low edge stays pessimistic wherever ownership is uncertain, and each PR states before and after on a fixed week with the runs that moved.</p>
+
+      <p>The honest headline is less flattering than the early numbers suggested. For 19 to 25 December, Rate 1 sits at 43.2% against an 85% target. Most of what moved this week was the measurement getting more accurate, not the pipeline improving. The gap now has owners and stage counts attached, and that list drives the next round of work.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="analytics-rewrite-closed-pipeline-metrics.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pipeline Metrics in 0.3 Seconds: Retiring 2,700 Lines and Fixing the Numbers a Dashboard Got Wrong</a><br><span style="color:#8892b0;font-size:13px;">Another dashboard rebuilt around numbers that were quietly wrong</span></li>
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The same support pipeline, and the same habit of replaying before switching anything on</span></li>
+        <li style="margin-bottom:12px;"><a href="zero-downtime-kb-manifests-chunk-atomicity.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests</a><br><span style="color:#8892b0;font-size:13px;">The knowledge base whose gaps now show up as their own line in Rate 2</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

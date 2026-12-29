@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A New LLM Writer, Safely | Customer Support AI — Humza Tareen</title>
+  <meta name="description" content="How a staged plan, judge and rewrite LLM writer replaced a support pipeline&#x27;s one-step writer.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Customer Support AI, LLM Agents, Shadow Testing, Prompt Caching">
+  <link rel="canonical" href="https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks">
+  <meta property="og:description" content="How a staged plan, judge and rewrite LLM writer replaced a support pipeline&#x27;s one-step writer: a byte-identical shadow, a live share defaulting to 0%, fallbacks for every failure, hold-only checks from QA, and a cached prompt layout that cut replay cost 44% with 0 worse.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/staged-llm-writer-shadow-to-live-hold-only.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Customer Support AI">
+  <meta property="article:tag" content="LLM Agents">
+  <meta property="article:tag" content="Shadow Testing">
+  <meta property="article:tag" content="Prompt Caching">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks">
+  <meta name="twitter:description" content="How a staged plan, judge and rewrite LLM writer replaced a support pipeline&#x27;s one-step writer: a byte-identical shadow, a live share defaulting to 0%, fallbacks for every failure, hold-only checks from QA, and a cached prompt layout that cut replay cost 44% with 0 worse.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/staged-llm-writer-shadow-to-live-hold-only.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks",
+    "description": "How a staged plan, judge and rewrite LLM writer replaced a support pipeline's one-step writer: a byte-identical shadow, a live share defaulting to 0%, fallbacks for every failure, hold-only checks from QA, and a cached prompt layout that cut replay cost 44% with 0 worse.",
+    "image": "https://humzatareen.com/blog/og/staged-llm-writer-shadow-to-live-hold-only.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html" },
+    "keywords": ["Customer Support AI", "LLM Agents", "Shadow Testing", "Prompt Caching"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"A New LLM Writer, Safely"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Customer Support AI</span>
+        <span class="blog-tag">LLM Agents</span>
+        <span class="blog-tag">Shadow Testing</span>
+        <span class="blog-tag">Prompt Caching</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>On 23 December I brought a new LLM writer into an AI customer-support pipeline for an e-commerce client. It splits drafting into stages: it plans the reply, has a judge check the plan, gathers evidence, then writes each section and has it judged and rewritten, before a final whole-reply judge and the existing safety gate. On a blind-graded replay of 39 runs, it needed edits on 21.7% of the drafts it did not hold for a person, against 24.1% for matched controls. The old writer needed edits on 41% across all 39 runs. By 27 December a cost pass had cut its spend 44% on a replay with 0 cases worse.</p>
+
+      <p>The part worth writing about is how a writer that averages 13.6 model calls per reply got in front of customers without opening any new path to a bad send.</p>
+
+      <blockquote>
+        The new writer never got a way out of its own. Its drafts went through the same safety gate, decision step and pre-send recheck as the old writer's, and every check added after launch could only hold a reply, never release one.
+      </blockquote>
+
+      <h2>Step one: a shadow that cannot touch the run</h2>
+
+      <p>The first PR put the staged writer in shadow on an in-process worker queue: concurrency 1, at most 25 queued, a 900-second timeout. A job is queued only after the live run is saved, with its decision, its draft and its helpdesk actions, and its failures are recorded, never raised. A broken shadow can at worst write an error row.</p>
+
+      <p>A deterministic hash of the run id picks a 15% sample, and a $150 daily cap stops it for the day, with an audit event for every skipped run. The test I care about most: with the shadow on and off, the live decision, route, reply text and helpdesk actions are byte-identical.</p>
+
+      <p>It nearly went in switched off. A 66-case blind replay graded its would-send drafts 16 send, 6 needs-edit, 1 wrong. The live auto-sends on the same cases had 0 wrong (15 send, 7 needs-edit). The project's rule is relative: a switch with a wrong would-send ships off. So I switched it OFF before merging. The wrong case had misread the customer's main point, so the next commit added an independent comprehension check to target it, and the plan judge now compares the plan with that separate reading. About half an hour later the shadow went back on, now with the 15% sample and the $150 daily cap. The PR merged a minute later, so nothing was released with it off, and a re-replay of the fix was still running.</p>
+
+      <h2>Step two: a live share that starts at zero</h2>
+
+      <p>The second PR, merged 33 minutes later, added <code>writer_staged_live_pct</code>. For that hash share of eligible runs, the staged draft replaces the old writer's draft before the safety gate and the decision step. Every gate, the fire-time recheck and the kill switch are unchanged.</p>
+
+      <p>The code default is 0, and its test is strict. At 0% or unset, a run is byte-identical to one where the module was never consulted: writer input, judge prompts, LLM call counts, decision, route rows, reply, helpdesk actions, audit events and database reads. The only difference is one extra settings read.</p>
+
+      <p>Every staged failure falls back to the old writer. A per-run budget or the $300 daily cap hands drafting back. The founder asked for no latency limit, so there is no deadline by default, but a fixed 20-minute hang guard sits under the worker's 30-minute reaper so a stuck call cannot orphan a run. A test pins that a 12-minute staged draft still gets the 5-minute auto-send delay, counted after drafting.</p>
+
+      <p>Production went to 100% the same day. That fast ramp was safe because of the gates every draft still passed, not a long shadow record.</p>
+
+      <h2>Fixing failure shapes, not cases</h2>
+
+      <p>A few hours in I had 76 staged traces, 64 from replay and 12 from production. I sorted the 30 non-drafts and 14 needs-edit or wrong outcomes by cause:</p>
+
+      <ul>
+        <li><strong>F1: "a person must act" was read as "write nothing".</strong> 15 whole-reply handoffs were decided in one planner step with no judge. Now each ask that needs a person gets a written acknowledgement section, and the draft is flagged for a person, so it can never auto-send.</li>
+        <li><strong>F2: template assembly was all-or-nothing.</strong> 5 runs were handed off whole because code could not fill a template. Now the reply is written from the template instead.</li>
+        <li><strong>F3: coverage was checked on the plan only.</strong> 6 order-status replies stated the facts and skipped the customer's concern. Code now checks the final reply covers each point; a point still missing after the rewrite holds the draft.</li>
+        <li><strong>F4:</strong> the per-run bound went from $2 to $2.50.</li>
+      </ul>
+
+      <p>Of the 9 new structural tests, 8 fail on the old code. A fifth shape followed: the writer's in-loop delivery-estimate check flagged the knowledge base's standard timeframe sentence, which the production gate passes, and the blocked section was dropped. That check is now advice; the production gate decides.</p>
+
+      <h2>Quality first, then a real budget bug</h2>
+
+      <p>The first live staged run fell back at the 24-call cap after spending $1.85, nowhere near the dollar cap. The no-reply plan's judge loop and the main judge loop each took their own plan rewrites, 11 plan-phase calls in total. Plan rewrites are now one shared budget. The founder's direction was "first thing is quality", so the same release made 100 calls and $25 runaway backstops only, leaving the hang guard as the real stop. It also made held acknowledgements say who handles the request and what happens next, and holds any follow-up promise made without a handed-off ask.</p>
+
+      <p>The next replay graded 28 pairs from a fresh 40 runs: staged 19 send, 8 needs-edit, 1 wrong; old writer 15, 11, 2. On 4 pairs only the staged writer would send, on 0 only the old one would, and its would-sends had 0 wrong.</p>
+
+      <h2>A switch that stays off</h2>
+
+      <p>On 24 December I gave the staged writer the safety gates' rules up front, one short rule per writer-stage gate, keyed by the gate's name constant. Offline it covered 57 of 57 deterministic writer-stage holds, and on 14 held runs it cleared 11 holds. It still ships <strong>off</strong>: graded sends across two replays were 3 send, 2 needs-edit, 0 wrong, which misses the 24% needs-edit bar. Clearing holds only helps if what gets through is good. It needs a larger replay with a same-commit OFF control first.</p>
+
+      <h2>Hold-only checks from QA</h2>
+
+      <p>Of 254 staged sends reviewed since 24 December, 10 were genuinely wrong. On 27 December each cause got its own switch, six in all, and each can only add a hold or record. Four of them; the first, second and fourth are measured against the 3,766 sends since 1 December, the claim gate against the 59 staged sends that still carried it:</p>
+
+      <ul>
+        <li>Another troubleshooting step after the customer said the steps failed: 9 holds, about 3 of them QA "send". ON.</li>
+        <li>Re-asking for an identifier the run already verified: 1 hold, 0 of them QA "send". ON.</li>
+        <li>The claim gate on every staged draft: it failed 11 of 59 staged sends, and QA said send on 10. OFF.</li>
+        <li>An earlier message in a burst that nothing checked: 109 holds, 26 of them QA "send". OFF.</li>
+      </ul>
+
+      <p>Two OFF defaults are the trade-off in plain view: a check that holds good replies that often costs more than it saves. The same PR fixed a quiet bug where the switch reader treated a missing row as ON whatever the registered default said.</p>
+
+      <h2>Then the cost</h2>
+
+      <p>Over 1,322 live runs the staged writer averaged $1.41 and 13.6 calls a run. The third gate round produced 4 passing drafts and 0 sends for $38, and 76% of gate-round spend went on drafts headed to a person anyway. Gate rounds went from 3 to 2, and 1 for a draft a person must finish. Each stage got its own effort setting; the Opus stages had been inheriting the old writer's Sonnet settings by accident. The plan, thread state and evidence packs moved into cached system blocks, with repeated text named by reference, and a layout check proves every old line is kept.</p>
+
+      <p>Paid validation had a $50 cap and stopped at 16 of 30 cases: 14 same, 2 better, 0 worse, and $30.45 down to $17.08. Those were round-heavy cases, so an average run should save nearer 20 to 25%. Blind grading of 11 drafts had the new config correct on 7, production on 3.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>The new writer was live within a day, and it never had a send path of its own. At 0% it was proven byte-identical to its absence, each failure fell back to the old writer, and every check added after launch could only hold. Fixes were grouped by shape, each with a test that fails on the old code, and a switch that missed its bar shipped off. Still open: the burst-message fix and a larger replay for the gate rules, both waiting on paid replays.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The same support pipeline's earlier shadow-first rollout of automated actions</span></li>
+        <li style="margin-bottom:12px;"><a href="thinking-models-safety-judge-schemas.html" style="color:#64ffda;text-decoration:none;font-size:15px;">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</a><br><span style="color:#8892b0;font-size:13px;">The safety judge every staged draft still has to pass</span></li>
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">The same idea of proving a new path is byte-identical when switched off</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KB Text Out of Code | RAG — Humza Tareen</title>
+  <meta name="description" content="A CI test that fails when runtime code copies knowledge-base wording, using 515,479 hashed 9-word runs and no KB text, plus the work that made it possible.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="RAG, Knowledge Base, CI Guards, TypeScript">
+  <link rel="canonical" href="https://humzatareen.com/blog/kb-text-out-of-code-shingle-guard.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role">
+  <meta property="og:description" content="A CI test that fails when runtime code copies knowledge-base wording, using 515,479 hashed 9-word runs and no KB text, plus the work that made it possible: reads by role, no version pins on device KBs, self-explaining saves, and a publisher proven identical to the editor&#x27;s save.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/kb-text-out-of-code-shingle-guard.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/kb-text-out-of-code-shingle-guard.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-23T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="Knowledge Base">
+  <meta property="article:tag" content="CI Guards">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role">
+  <meta name="twitter:description" content="A CI test that fails when runtime code copies knowledge-base wording, using 515,479 hashed 9-word runs and no KB text, plus the work that made it possible: reads by role, no version pins on device KBs, self-explaining saves, and a publisher proven identical to the editor&#x27;s save.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/kb-text-out-of-code-shingle-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role",
+    "description": "A CI test that fails when runtime code copies knowledge-base wording, using 515,479 hashed 9-word runs and no KB text, plus the work that made it possible: reads by role, no version pins on device KBs, self-explaining saves, and a publisher proven identical to the editor's save.",
+    "image": "https://humzatareen.com/blog/og/kb-text-out-of-code-shingle-guard.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/kb-text-out-of-code-shingle-guard.html" },
+    "keywords": ["RAG", "Knowledge Base", "CI Guards", "TypeScript"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"KB Text Out of Code"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-23" itemprop="datePublished">December 23, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">RAG</span>
+        <span class="blog-tag">Knowledge Base</span>
+        <span class="blog-tag">CI Guards</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>On 23 December I added a test that fails the build when code contains text from the knowledge base. The first run against main found 44 spans of KB wording sitting in runtime code across 14 files. Five of them were added after the client's founder asked, on 7 December, that this stop. Nothing in CI could see them.</p>
+
+      <p>The system is an AI customer-support pipeline for an e-commerce client. The client's support team owns a knowledge base of about 190 approved documents: policies, procedures and exact reply templates. The pipeline reads that KB to write replies and decide whether a reply can go out without a person. Every time code holds its own copy of a KB sentence, the support team loses the ability to change that sentence, and an edit they make can quietly break a send path.</p>
+
+      <blockquote>
+        If the business owns the words, the code should only know where to find them. And the only way to keep it that way is a check that fails when it isn't true.
+      </blockquote>
+
+      <h2>Why copies in code hurt</h2>
+
+      <p>In early December the code still held about 70 bindings to the KB: section paths, sha256 pins, and exact copies of templates. One KB import on 1 December broke 7 of them. The next bundle from the support team needed 27 re-pins. A broken binding didn't raise an error. It held auto-send until an engineer noticed and re-pinned.</p>
+
+      <p>The work in this window had two halves. First, move the text the pipeline needs into KB reads by role, so the code asks for "the closing lines of the return composition" instead of carrying them. Second, make it impossible to add a new copy without someone deciding to.</p>
+
+      <h2>Reading by role instead of by copy</h2>
+
+      <p>A role is a stable name that a section of a KB document declares in its contract, for example <code>return.template.troubleshooting_composition</code>. The code asks for the role; which document fills it is the KB's business.</p>
+
+      <p>The first migrations came from real holds. Seven days of production to 7 December showed 15 returns held as a "partial approved template": each time, the writer had typed out a model-request template found through retrieval, whose first sentence matches a different template. The judge also flagged a missing closing or hold line on 120 runs. The fix reads both by role: the writer places a marker, the pipeline writes the KB text, and a copy the writer typed itself is dropped.</p>
+
+      <p>On 8 December a cancellation run failed because retrieval reached a playbook's pointer to an education template, never the template itself, so the writer improvised. Two new roles let the pipeline read that section when the customer's words show the concern. Both roles are optional: until the KB placements are seeded, behaviour is identical.</p>
+
+      <h2>Pins that blocked good edits</h2>
+
+      <p>On 10 December a KB publish bumped the versions of five device KBs, and return troubleshooting from all five was held, because a registry in code pinned each one to an exact version. That hold reason had fired 141 times between 30 November and 4 December.</p>
+
+      <p>The fix removed the version from the registry. A document now counts as current through any approved version, as long as it carries its document code, its chunks equal its body, and every named block is present. Each hold records its cause, such as <code>block_missing</code> with the missing block names. Fire-time checks still bind the send to exact section hashes, so a republish with unchanged sections is fine and a changed section still holds.</p>
+
+      <p>A day later return replies started carrying the current troubleshooting steps straight from those device KBs. The routing from a customer's concern to a KB block lives in a manifest inside the return master document. The code has no routing table. A missing or malformed manifest fails closed. In a 46-case replay, each of two candidate runs produced 7 new sends from owner-KB products, every one read by hand, none wrong.</p>
+
+      <h2>Letting the support team own approval</h2>
+
+      <p>Moving text into the KB only helps if its owners can change it safely without engineering. Two changes on 14 December did that.</p>
+
+      <ul>
+        <li><strong>Saves explain themselves.</strong> A blocked save now lists each issue with its heading, line and a plain fix. A new check, using the template reader itself, blocks a save that leaves a template unreadable, a placeholder in customer text, or rule text in the sign-off. Applied to all 191 live approved documents, it blocks none of them. A negative control on a live template is caught.</li>
+        <li><strong>Approval moved into the app.</strong> If an edit leaves a template's rendered email identical, its approval carries over and the carry is logged. Otherwise the support team approves it in the app, after the server re-checks that it reads, has no leftover placeholders, and that the template pack builds.</li>
+      </ul>
+
+      <h2>The guard: hashes, not text</h2>
+
+      <p>All of that removes copies. None of it stops new ones. Comparing code against the KB has a problem: CI has no database, and committing the KB so a test can read it would itself be a copy.</p>
+
+      <p>So the guard compares hashes. A read-only script takes every approved document, strips the contract markers, normalises the text, and hashes every 9-word run:</p>
+
+      <pre><code>words  = lowercase runs of [a-z0-9] with an optional apostrophe suffix ('s, 't, 'll)
+shingle = 9 consecutive words joined by spaces
+hash    = sha256(shingle), first 12 hex characters</code></pre>
+
+      <p>That gives 515,479 distinct hashes from 191 documents, committed as a sorted JSON list with one hash per line so a refresh diffs cleanly. It holds no KB text. It does add about 8 MB to the repo.</p>
+
+      <p>The test parses every file under <code>lib/</code>, <code>app/</code>, <code>components/</code> and <code>workers/</code> with the TypeScript parser and collects string literals, template literal pieces, joined arrays of literals, and regex sources. It never reads comments, because dated rationale that quotes the KB is useful and harmless. Each string goes through the same normalisation, and any 9-word run whose hash is in the index is a hit.</p>
+
+      <p>Normalising both sides the same way matters more than the hash: curly quotes become straight, markdown and line breaks disappear, case is folded. A copy someone reflowed or bolded still matches.</p>
+
+      <h3>An allowlist that can only shrink</h3>
+
+      <p>Some copies can't move yet: a few need the support team to add a template first, others are prompt text that needs a replay before it changes. Those went on an allowlist of 13 entries, each with a reason and what it waits for. The test fails on any hit not on the list, and also on any listed hash that no longer matches its file. A migration has to delete its entry in the same change, so the list can't grow quietly or go stale.</p>
+
+      <p>Negative controls built from a synthetic KB sentence show it catching a literal, a template piece, an array join and a regex, and ignoring comments and runs under nine words.</p>
+
+      <h2>Finishing the loop</h2>
+
+      <p>The same release migrated the first sites. The return hold line is now read from its KB role. On production's KB it is byte-identical, and the rendered writer and judge rules have the same sha256 as before. Gate and report reasons that restated support hours now cite the KB instead. The release gate passed 20,174 tests.</p>
+
+      <p>A follow-up placed three more read roles for the next migrations. Nothing reads them yet: those changes touch prompts and wait for a replay. The republished document's diff was anchor and contract lines only, every chunk and template body byte-identical.</p>
+
+      <p>The last piece was a way for engineering to publish prepared KB documents without a second write path. I moved the editor's save transaction, unchanged, out of the API route into a shared module. The route went from 759 to 350 lines. A guarded CLI calls the same function and requires the current document sha, the expected manifest sha and a confirm phrase. To prove the move changed nothing, a test runs 13 saves through a frozen copy of the old transaction and through the new one on two fresh Postgres databases. All 12 touched tables match apart from generated ids and timestamps, and changing one branch makes it fail. Its dry run reports which template approvals would carry and which would be lost. It published five documents to production the day it merged.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Most of this work was moving sentences from one place to another. The useful part was what made each move safe: optional roles that change nothing until placed, holds that name what's missing, and byte-identical checks before and after.</p>
+
+      <p>The guard is the part I'd reuse anywhere. If a non-engineering team owns some text, hash it at the source, scan your string literals for its 9-word runs, and keep an allowlist that fails when it's out of date. As of that merge, 12 entries are still pending, and they are a list in the repo rather than something the next audit would find.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="zero-downtime-kb-manifests-chunk-atomicity.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Zero-Downtime Knowledge Bases: Staged Embeddings, Split Chunks, and Anchored Manifests</a><br><span style="color:#8892b0;font-size:13px;">The anchored manifests and KB contracts this work builds on</span></li>
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">The same idea of moving text out of code with byte-identical proofs, on another platform</span></li>
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The replay-before-release discipline the pending prompt migrations wait on</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

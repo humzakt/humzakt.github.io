@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Deploy That Went Green | GitHub Actions — Humza Tareen</title>
+  <meta name="description" content="Operating three Cloudflare Workers static sites deployed by GitHub Actions and an 8-hour launchd pipeline.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="GitHub Actions, Cloudflare Workers, launchd, Static Sites">
+  <link rel="canonical" href="https://humzatareen.com/blog/green-deploy-old-commit-static-sites-launchd.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline">
+  <meta property="og:description" content="Operating three Cloudflare Workers static sites deployed by GitHub Actions and an 8-hour launchd pipeline: an out-of-order deploy that left an older build live, a nightly macOS TCC never let run, a Gemini call stuck in SSL_read, and Bing/IndexNow wiring.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/green-deploy-old-commit-static-sites-launchd.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/green-deploy-old-commit-static-sites-launchd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="GitHub Actions">
+  <meta property="article:tag" content="Cloudflare Workers">
+  <meta property="article:tag" content="launchd">
+  <meta property="article:tag" content="Static Sites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline">
+  <meta name="twitter:description" content="Operating three Cloudflare Workers static sites deployed by GitHub Actions and an 8-hour launchd pipeline: an out-of-order deploy that left an older build live, a nightly macOS TCC never let run, a Gemini call stuck in SSL_read, and Bing/IndexNow wiring.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/green-deploy-old-commit-static-sites-launchd.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline",
+    "description": "Operating three Cloudflare Workers static sites deployed by GitHub Actions and an 8-hour launchd pipeline: an out-of-order deploy that left an older build live, a nightly macOS TCC never let run, a Gemini call stuck in SSL_read, and Bing/IndexNow wiring.",
+    "image": "https://humzatareen.com/blog/og/green-deploy-old-commit-static-sites-launchd.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/green-deploy-old-commit-static-sites-launchd.html" },
+    "keywords": ["GitHub Actions", "Cloudflare Workers", "launchd", "Static Sites"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"The Deploy That Went Green"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">GitHub Actions</span>
+        <span class="blog-tag">Cloudflare Workers</span>
+        <span class="blog-tag">launchd</span>
+        <span class="blog-tag">Static Sites</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Three static sites are live on their own domains: pramscope.com (baby gear), spotternotes.com (home gym gear) and outagespecs.com (portable power stations). Between them they list 74 URLs in their sitemaps today. Since 21 December the deploy workflow has run 85 times: 80 green, 3 cancelled, 2 failed. Since the 18:30 slot on 23 December the content pipeline has run on schedule 12 times in a row, three times a day, on a laptop.</p>
+
+      <p>The numbers look calm. Getting there took one deploy that reported success and shipped the previous commit, and a scheduled job that had never run at all.</p>
+
+      <blockquote>
+        A green deploy tells you a build was uploaded. It does not tell you which commit is live. The only check that answers that is fetching the page.
+      </blockquote>
+
+      <h2>How a push becomes a page</h2>
+
+      <p>Each site is an Astro build served as static assets from a Cloudflare Worker. The Worker config routes only the apex domain as a custom domain and sets <code>workers_dev: false</code>, so there is no second copy on a workers.dev hostname for a search engine to index.</p>
+
+      <p>One GitHub Actions workflow, <code>deploy-sites.yml</code>, deploys all three. A push to <code>main</code> that touches <code>sites/</code> starts a small plan job. It diffs the push's before and after commits and picks the sites whose folders changed. A change to the shared theme or the lockfile redeploys all of them. The deploy job then runs one site at a time (<code>max-parallel: 1</code>) under a per-site concurrency group, <code>deploy-baby</code>, <code>deploy-fitness</code> or <code>deploy-power</code>, with <code>cancel-in-progress: false</code>.</p>
+
+      <p>After the build, the workflow compares a hash of every page in the sitemap with the copy on the live site, and pings IndexNow with only the URLs whose HTML changed. The nightly scheduled rebuild that refreshes the recalls pages pings nothing when no recall changed. The IndexNow key files come from CI secrets at build time, not from git.</p>
+
+      <p>outagespecs.com was the test of how much of this is reusable. The domain was bought on 25 December and the site was serving that evening: a wrangler config, a matrix entry, one fix so the workflow derives the URL from <code>domain:</code> when <code>site.yaml</code> has no <code>url:</code>, a Search Console file verification and a submitted sitemap index.</p>
+
+      <h2>The deploy that went green and shipped the old commit</h2>
+
+      <p>On 27 December I pushed to <code>main</code> 23 times in 18 minutes: a backlog of approved articles plus a few SEO edits. One of them, <code>56cf708</code>, shortened the outagespecs.com tagline so the home page <code>&lt;title&gt;</code> would stop getting cut off in search results. Its run went green. The live title did not change.</p>
+
+      <p>The run logs show the order of events. Twenty seconds before the tagline commit I had pushed <code>39e8f24</code>, an internal-link change that touched both the baby site and the power site. Its run started with the baby deploy, and because of <code>max-parallel: 1</code> its power job waited. Meanwhile the newer run for <code>56cf708</code> started, found the <code>deploy-power</code> group free, and deployed the new tagline at 07:47:42 UTC. The older run's power job started eight seconds later. It checked out <code>39e8f24</code>, the commit its run was started for, built the site without the new tagline, and deployed it at 07:48:17. Both runs were green, and the older build was the one left live.</p>
+
+      <p>A concurrency group makes deploys of the same site run one at a time. It says nothing about the order. In the same burst two queued runs were cancelled outright when newer runs replaced them, harmless only because the next run deployed the same site from a later commit.</p>
+
+      <p>The fix that day was a manual <code>gh workflow run deploy-sites -f site=power</code>, which redeployed from the head of <code>main</code>. The change to how I work is procedural:</p>
+
+      <ul>
+        <li>Batch work goes on an integration branch and reaches <code>main</code> as one push.</li>
+        <li>Separate pushes to <code>main</code> are at least five minutes apart, longer than a deploy takes.</li>
+        <li>After each push, check <code>gh run list --workflow deploy-sites</code>, then curl every changed page with a cache-busting query string and look for the change itself.</li>
+      </ul>
+
+      <p>The workflow file did not change, so the race is still there if those rules are skipped. The proper fix is a step before <code>wrangler deploy</code> that exits when the run's commit is no longer the head of <code>main</code>. That is not written yet.</p>
+
+      <h2>The nightly that had never run</h2>
+
+      <p>The content pipeline runs on my Mac, not in CI. It drafts, claim-checks, pushes drafts to a review sheet for a human reviewer, and publishes what was approved. A launchd agent starts <code>ops/nightly.sh</code> at 02:30, 10:30 and 18:30. The 02:30 run is the full one, with daily and weekly steps like rankings, the SEO report and Bing submission. A lock directory stops runs from overlapping, and a lock older than 420 minutes is treated as stale and removed. So far no run has had to skip.</p>
+
+      <p>The agent was installed on 22 December, and for its first day it did nothing. The project lived under <code>~/Desktop</code>. macOS privacy controls (TCC) block a launchd job from reading the Desktop, so <code>zsh</code> could not even open the script. The launchd log holds a single line:</p>
+
+      <pre><code>/bin/zsh: can't open input file: /Users/.../Desktop/content_biz/ops/nightly.sh</code></pre>
+
+      <p>Nothing else showed it. The script writes its own dated log, and a script that never opens writes no log. The fix came in four parts on 23 December: Full Disk Access for <code>/bin/zsh</code>, the repo moved to <code>~/content_biz</code> with a symlink left on the Desktop, launchd stdout sent to <code>~/Library/Logs</code> where it can be read, and a <code>CLAUDE_CODE_OAUTH_TOKEN</code> passed from <code>.env</code>, because a scheduled <code>claude -p</code> cannot refresh an interactive login.</p>
+
+      <p>The Desktop came back once more. On 26 December a check step was still reading the AI-writing-markers checker from <code>~/Desktop</code>. That step now falls back to a copy under <code>~/.local/share</code>, kept in sync by <code>ops/sync_markers.sh</code> run from a terminal.</p>
+
+      <h2>A request with no timeout</h2>
+
+      <p>On 26 December a nightly claim check sat in <code>SSL_read</code> for more than 15 minutes. It was a Gemini call made during a period of free-tier 429s, and the client had no timeout, so a stalled connection waited forever and the run waited with it. Commit <code>ceb0b28</code> gives the client a 180-second timeout (<code>GEMINI_TIMEOUT_MS</code>), treats a timeout like a 503 so it goes through the existing retry path, and caps backoff at 120 seconds. A follow-up, <code>8345728</code>, retries <code>504 DEADLINE_EXCEEDED</code> the same way. Both have tests.</p>
+
+      <p>It was the week's second dropped-connection fix, after a Sheets sync broke on <code>SSL UNEXPECTED_EOF</code> on 23 December.</p>
+
+      <h2>Telling search engines the pages exist</h2>
+
+      <p>Publishing is half the job. Search Console properties are verified by file for all three sites, with sitemap indexes submitted. IndexNow is pinged from the deploy, as above. On 26 December Bing still had one page indexed per content site, and ChatGPT search leans on Bing's index, so the full nightly run now reads each verified site's sitemap and sends URLs not sent before through Bing Webmaster's <code>SubmitUrlBatch</code>, within Bing's quota of 100 per site per day. A state file records what was sent. So far that is 21 URLs each for pramscope.com and spotternotes.com and 15 for outagespecs.com.</p>
+
+      <p>A daily rankings report reads Search Console, Bing query stats and Cloudflare's GraphQL analytics for AI-assistant referrals and crawler hits. Its first run, before any article was published, already showed GPTBot at 14 to 15 requests a day. The theme has a Cloudflare Web Analytics beacon that renders only when a site token is set. None of the three content sites has one set yet, so it is wired but off.</p>
+
+      <h2>The portfolio got the same treatment</h2>
+
+      <p>This blog moved from a github.io address to humzatareen.com on 22 December. It is still GitHub Pages on the <code>gh-pages</code> branch, with a <code>CNAME</code> file and DNS at Cloudflare. GitHub redirects the old URLs with a 301. The move commit rewrote canonicals, the sitemap, feeds, JSON-LD, <code>llms.txt</code> and the IndexNow host. The new Search Console property read the sitemap on the first try; the old github.io sitemap had never been fetched. The same evening every page got the cookieless Cloudflare Web Analytics beacon and a Bing verification file, and this week an old account's verification meta tag came out.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Three domains are serving pages, the scheduler runs on time, and every new URL reaches IndexNow and Bing without a manual step. Two of the week's problems reported success while nothing useful happened: a green deploy that shipped the older commit, and a scheduled job that failed before it could write its own log. So the checks I trust now sit outside the system that reports success: curl the live page, read launchd's own log, and set a timeout on every request.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="ci-gate-seven-flips-runaway-costs.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Seven Flips: A CI Gate That Could Never Go Green, and What a Dark Month Cost</a><br><span style="color:#8892b0;font-size:13px;">Another CI pipeline whose green and red status didn't match reality</span></li>
+        <li style="margin-bottom:12px;"><a href="pipeline-hardening-timeouts-traceability-graceful-shutdown.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pipeline Hardening: Timeouts, Traceability, and Graceful Shutdown</a><br><span style="color:#8892b0;font-size:13px;">Earlier work on putting timeouts on every pipeline step</span></li>
+        <li style="margin-bottom:12px;"><a href="ai-writing-markers-huggingface-dataset.html" style="color:#64ffda;text-decoration:none;font-size:15px;">AI Writing Markers: Building an Open Dataset and Checker on Hugging Face</a><br><span style="color:#8892b0;font-size:13px;">The checker the nightly pipeline runs, and the one launchd couldn't read from the Desktop</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

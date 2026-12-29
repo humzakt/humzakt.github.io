@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cutting LLM Cost Without Touching Quality — Humza Tareen</title>
+  <meta name="description" content="About $145 a day of estimated LLM spend removed from an AI customer-support pipeline in two releases and their settings changes.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="AI Customer Support, LLM Cost, Prompt Caching, Anthropic API">
+  <link rel="canonical" href="https://humzatareen.com/blog/cut-llm-cost-zero-quality-risk-levers.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read">
+  <meta property="og:description" content="About $145 a day of estimated LLM spend removed from an AI customer-support pipeline in two releases and their settings changes: prompt-cache levers and a half-price batch reviewer that only change billing, paid shadows defaulted off, a record-only verifier skipped, and a retry fix for an empty credit balance.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/cut-llm-cost-zero-quality-risk-levers.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/cut-llm-cost-zero-quality-risk-levers.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-24T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="AI Customer Support">
+  <meta property="article:tag" content="LLM Cost">
+  <meta property="article:tag" content="Prompt Caching">
+  <meta property="article:tag" content="Anthropic API">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read">
+  <meta name="twitter:description" content="About $145 a day of estimated LLM spend removed from an AI customer-support pipeline in two releases and their settings changes: prompt-cache levers and a half-price batch reviewer that only change billing, paid shadows defaulted off, a record-only verifier skipped, and a retry fix for an empty credit balance.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/cut-llm-cost-zero-quality-risk-levers.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read",
+    "description": "About $145 a day of estimated LLM spend removed from an AI customer-support pipeline in two releases and their settings changes: prompt-cache levers and a half-price batch reviewer that only change billing, paid shadows defaulted off, a record-only verifier skipped, and a retry fix for an empty credit balance.",
+    "image": "https://humzatareen.com/blog/og/cut-llm-cost-zero-quality-risk-levers.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/cut-llm-cost-zero-quality-risk-levers.html" },
+    "keywords": ["AI Customer Support", "LLM Cost", "Prompt Caching", "Anthropic API"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Cutting LLM Cost Without Touching Quality"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-24" itemprop="datePublished">December 24, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">AI Customer Support</span>
+        <span class="blog-tag">LLM Cost</span>
+        <span class="blog-tag">Prompt Caching</span>
+        <span class="blog-tag">Anthropic API</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Two releases on 24 December, plus the settings changes that went with them, took roughly $145 a day of estimated LLM spend out of an AI customer-support pipeline I work on for an e-commerce client. No model, prompt or routing rule that decides a customer's reply changed, apart from one narrow exception covered below. About $31 came from moving an offline reviewer to a half-price API. The other $114 came from switching off calls whose answers nobody used, $46 of it through settings rows that the second release then made the default in code. Earlier that day, the Anthropic account ran out of credit for about a minute, and that minute exposed a retry bug.</p>
+
+      <p>The dollar figures are the per-day estimates written in the pull requests, not a month of invoices.</p>
+
+      <blockquote>
+        Before you touch a prompt or a model to save money, find the calls that change how a request is billed but not what it says, and the calls whose answers nobody reads. Both are cheaper to remove than anything that touches quality.
+      </blockquote>
+
+      <h2>Rule one: only the bill changes</h2>
+
+      <p>The request was "go with the biggest levers." I split the candidates in two. One group changes how requests are billed and nothing else. The other changes output, like skipping a rewrite round. Only the first group went into #702; the rest was listed as "not done" for the client to decide.</p>
+
+      <p>Every lever is a default-on switch with an off position. A missing settings row means on. An explicit false, a malformed value or a failed database read means off, and off sends exactly the request the code sent before. The rollback is a settings row, not a deploy.</p>
+
+      <h2>The five zero-risk levers</h2>
+
+      <ul>
+        <li><strong>A cache breakpoint per stage.</strong> The staged writer runs several stages, and each one starts with fixed instructions. A second <code>cache_control</code> marker after those instructions means repeated calls of a stage read them from cache.</li>
+        <li><strong>A lower caching threshold.</strong> System prompts used to be marked for caching only from 8,000 characters. The 5.x models cache from 512 tokens, so the gate dropped to 2,048 characters.</li>
+        <li><strong>A cache pre-warm.</strong> The staged writer fires its section calls in parallel. If the cache is cold, every one of them pays to write the same shared case context. Now a model that has not cached it yet in this run gets one <code>max_tokens: 0</code> request first, and the parallel calls read instead of each writing.</li>
+        <li><strong>A re-judge memo.</strong> Within one run, a judge request that is byte-identical to one already answered (same stage, model, instructions and section text) reuses the answer. The trace records it as a step with no model call.</li>
+        <li><strong>The AI QA reviewer through the Message Batches API.</strong> This reviewer grades finished runs and is never on the send path, so a late answer changes nothing a customer sees. Batches bill at half price: about $31 a day.</li>
+      </ul>
+
+      <h3>Batches without silent success</h3>
+
+      <p>The batch path was the only lever with new failure modes. It sends the byte-identical request body and runs the answer through the same checks. While a batch runs, the review row stays <code>in_progress</code> with the batch id attached, and a poll job backs off from one minute to 15. A request that errored, expired, was canceled or is missing from the results finishes the row as <em>failed</em>, never as reviewed. Anything still open after 25 hours is failed, a sweeper closes rows whose poll job was lost, and a batch that cannot be submitted falls back to a direct call.</p>
+
+      <p>A live smoke test sent one synthetic review both ways and got the same verdict at half the price.</p>
+
+      <h3>A pricing table that was wrong in both directions</h3>
+
+      <p>Re-reading the price page against our cost table, Sonnet 5.5 cache reads were recorded at 0.1x input when the real rate is 0.05x, so they were costed at double. The fix lowers recorded spend by about $6.4 a day: a reporting correction, not a saving. In the other direction, some selectable model ids had no exact row. Fable 5.2 was costed at Fable 5's rates, and Haiku 5.5 and the Mythos ids recorded $0. Every callable id now has its own row.</p>
+
+      <h3>How I checked "zero risk"</h3>
+
+      <p>I replayed 31 held runs on the branch and on main. The request bytes matched apart from the cache markers. 29 of 31 reached the same decision. The other two moved from draft to auto-send. I read those as writer variance, but the PR says "unproven" because I could not show it. The new tests for the levers, pricing and batch path fail on the old code.</p>
+
+      <h2>The minute the credit ran out</h2>
+
+      <p>At 13:44 UTC that day the account's credit balance hit zero. Calls succeeded again within about a minute, but two runs failed in that window and were never retried.</p>
+
+      <p>The API reports an empty balance as a 400 <code>invalid_request_error</code>, "Your credit balance is too low". Our failure classifier treats that error type as permanent, which is right for a malformed request and wrong for an account state that recovers. The fix (#700) matches the message before the permanent patterns, so it takes the existing bounded retry.</p>
+
+<pre><code>if (/credit balance is too low/i.test(message))
+  return { kind: "transient", reason: "anthropic_credit_exhausted" };</code></pre>
+
+      <p>A second test pins the boundary: an unrelated <code>invalid_request_error</code> such as "roles must alternate" stays permanent. The fix merged about 15 minutes after the outage.</p>
+
+      <h2>Cutting what nobody reads</h2>
+
+      <p>After the outage the client's direction was blunt: only the new writer runs, the old one is a backup, no redundant costs, experiments capped at $50 a day combined. A read-only cost audit of 20 to 24 December found the spend below. That became #708, released as #709.</p>
+
+      <h3>Paid shadows default off</h3>
+
+      <p>The pipeline had grown shadow experiments: a second judge per draft, a shadow repair, a re-roll shadow, a listwise retrieval shadow and two shadow writers. Each paid for real calls to record what an alternative would have done. Four had already been switched off in production through settings rows, about $46 a day. But under the default-on convention a lost row turns an experiment back on, so the PR adds a <code>defaultOff()</code> reader for paid shadows: a missing row is off, only an explicit true is on, and a bad value or failed read is off. Six shadow switches now default off in code.</p>
+
+      <h3>A verifier whose verdict held nothing</h3>
+
+      <p>The safety gate ran a claim-ledger verifier, one Sonnet call per gate run, about $40 a day. Enforcement was off, so its verdict held nothing, and the repair it could trigger ran zero times from 20 to 24 December. The call is now skipped while enforcement is off. The cost is visibility: the run page no longer shows claim grades.</p>
+
+      <h3>Sampling the reviewer</h3>
+
+      <p>The AI QA reviewer now reviews every auto-send and 25% of drafts, about $28 a day. Drafts always go to a person before anything is sent, and the reviewer never acts on a run, so sampling them loses measurement, not safety.</p>
+
+      <h3>No old-writer rewrite of a staged draft</h3>
+
+      <p>When a staged draft failed a wording or restricted-return check, the old writer re-wrote it, even though the staged writer had already run its own judge and gate rounds. Now the staged draft is kept. The old writer stays the fallback for staged failures, budget stops and judged handoffs.</p>
+
+      <p>This is the one change in #708 that can alter a reply a customer receives: a staged draft held for one of those failures is no longer re-rolled. The new pipeline test fails on the old code. There was no replay for this PR: replays cost money and spend was frozen.</p>
+
+      <h2>What it adds up to</h2>
+
+      <ul>
+        <li>About $31 a day from batching an offline reviewer, plus caching changes that alter only billing. A 31-run replay gave 29 identical decisions and 2 unexplained flips.</li>
+        <li>About $114 a day ($46 + $40 + $28) from calls nobody read: shadows (switched off by settings rows, now default off in code), a record-only verifier and unsampled draft reviews. These are audit estimates, not invoices.</li>
+        <li>A five-line classifier fix, so a brief credit outage now costs a retry instead of two lost runs.</li>
+        <li>A cost table that no longer records $0 for some models or double for others.</li>
+      </ul>
+
+      <p>The output-changing levers came later. A later staged-writer change (#729: per-stage effort, fewer low-yield rounds, a cached prompt layout) measured -44% on a 16-case replay of round-heavy runs, about -20 to -25% expected for an average run, with no case worse, and that one had to prove its quality. These two releases were built so the reply could not change, apart from one documented exception.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="billing-what-the-vendor-billed.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Billing What the Vendor Billed: A Cost Audit That Found a Tracker Recording $0 for Its Entire Life</a><br><span style="color:#8892b0;font-size:13px;">An earlier cost audit that also found a pricing table recording $0</span></li>
+        <li style="margin-bottom:12px;"><a href="caching-correctly-cost-experiments.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Caching Correctly: Keys, Experiments, and a Decision Overturned</a><br><span style="color:#8892b0;font-size:13px;">Prompt caching and cost experiments from another pipeline</span></li>
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The same support pipeline's shadow-replay approach, whose paid shadows this post turns off by default</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

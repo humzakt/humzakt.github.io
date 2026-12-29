@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Healing Ticket Intake | AI Customer Support — Humza Tareen</title>
+  <meta name="description" content="A lost database network path silenced a support pipeline&#x27;s webhook for 5h45m and got it disabled.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="AI Customer Support, Incident Response, Webhooks, TypeScript">
+  <link rel="canonical" href="https://humzatareen.com/blog/webhook-outage-self-healing-ticket-intake.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage">
+  <meta property="og:description" content="A lost database network path silenced a support pipeline&#x27;s webhook for 5h45m and got it disabled. The fixes: a 3-second bounded ack, a web service that restarts itself, engineering alerts, a poller that finally sees customer replies, a backfill that fails loudly, and retries for held runs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/webhook-outage-self-healing-ticket-intake.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/webhook-outage-self-healing-ticket-intake.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="AI Customer Support">
+  <meta property="article:tag" content="Incident Response">
+  <meta property="article:tag" content="Webhooks">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage">
+  <meta name="twitter:description" content="A lost database network path silenced a support pipeline&#x27;s webhook for 5h45m and got it disabled. The fixes: a 3-second bounded ack, a web service that restarts itself, engineering alerts, a poller that finally sees customer replies, a backfill that fails loudly, and retries for held runs.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/webhook-outage-self-healing-ticket-intake.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage",
+    "description": "A lost database network path silenced a support pipeline's webhook for 5h45m and got it disabled. The fixes: a 3-second bounded ack, a web service that restarts itself, engineering alerts, a poller that finally sees customer replies, a backfill that fails loudly, and retries for held runs.",
+    "image": "https://humzatareen.com/blog/og/webhook-outage-self-healing-ticket-intake.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/webhook-outage-self-healing-ticket-intake.html" },
+    "keywords": ["AI Customer Support", "Incident Response", "Webhooks", "TypeScript"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Self-Healing Ticket Intake"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">AI Customer Support</span>
+        <span class="blog-tag">Incident Response</span>
+        <span class="blog-tag">Webhooks</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>On the night of 22 December, the webhook that feeds new tickets and customer replies into an AI customer-support pipeline for an e-commerce client went quiet for 5 hours and 45 minutes. The database was healthy. The web service that receives the webhook had lost its private network path to Postgres and Redis, and every request it got just hung.</p>
+
+      <p>The helpdesk gives a webhook 5 seconds to answer. Ours answered nothing, so the helpdesk counted failures and, at 00:07 UTC, disabled the webhook. The network path came back at 01:49. The webhook stayed off until someone re-enabled it by hand at 05:17. Only the background poller fed the pipeline: 126 runs between 00:00 and 05:00, against 557 the night before, with almost no customer replies. No wrong sends were found, but customers waited.</p>
+
+      <blockquote>
+        The network fault wasn't ours to fix. The outage was: a hang instead of a fast answer, no restart, no alert, and a fallback that only caught new tickets.
+      </blockquote>
+
+      <p>Over the next four days I merged six fix PRs that turned the lessons into code, each shipped to production through a release merge (the last one on 27 December). Most changes sit behind a default-on switch that can be turned off without a deploy.</p>
+
+      <h2>What the incident review found</h2>
+
+      <p>The root-cause write-up split the night in two. The hosting platform's side: one container lost private networking for about 2 hours 17 minutes while the worker, on the same database, kept polling normally. That is being raised with the platform's support team.</p>
+
+      <p>Our side was the more useful list:</p>
+
+      <ol>
+        <li><strong>No time bound.</strong> The webhook route read the database with no short timeout, so a dead database looked like a hang, not a quick answer.</li>
+        <li><strong>No self-healing.</strong> The web service kept running with a dead network path. Nothing restarted it.</li>
+        <li><strong>No engineering alert.</strong> The only signal was a poll-volume alert in the support team's channel. Nothing said "webhook down".</li>
+        <li><strong>No recovery after reconnect.</strong> Re-enabling the webhook is manual, and nobody knew it was off.</li>
+        <li><strong>The poller caught only about 25% of the gap.</strong></li>
+      </ol>
+
+      <h2>Answer fast, even when you can't store anything</h2>
+
+      <p>The first fix (#635) puts a hard bound on the webhook: it answers within 3 seconds, and its database check is capped at 1.5 seconds. If an event can't be stored, the route still returns 200 with <code>{ok: false, stored: false}</code> and logs an error with only the ticket id and event type.</p>
+
+      <p>Returning 200 for an event you dropped feels wrong. But the helpdesk counts any non-200, or no answer within 5 seconds, as a failure, enough failures disable the webhook, and redelivery isn't documented. A 503 doesn't buy a retry. It buys a disabled webhook and a manual re-enable at 5 a.m. The poller recovers new tickets and replies later; status changes are the one thing it can't.</p>
+
+      <h2>Restart yourself when the database is gone</h2>
+
+      <p>The second piece is a liveness loop in the web service. It checks the database every 15 seconds. After 6 failures in a row spanning at least 90 seconds, it sends an alert and exits with code 1, so the platform restarts the container with a fresh network. The health endpoint is capped at 2 seconds and now answers 503 when the database is unreachable. Before, it answered 200 with <code>db: false</code>, which no health check would act on.</p>
+
+      <p>I tested it end to end against an unreachable database: the health endpoint answered 503 in 2.0 seconds, the webhook answered 200 in 2.0 seconds, and the process exited at about 110 seconds.</p>
+
+      <h2>Alerts that go to engineering</h2>
+
+      <p>Two new alerts go to an engineering channel instead of support: "web can't reach the database", and "webhook silent". The second runs on the worker and fires when no webhook event has arrived for 15 minutes while the poller still sees new events. I replayed it over 14 days of production data. It fires once, for this outage, at about 23:50, seventeen minutes before the helpdesk disabled the webhook.</p>
+
+      <h2>The poller had never seen a reply</h2>
+
+      <p>The 25% coverage number led to the most surprising bug of the week (#639). The helpdesk's ticket list leaves out <code>modifiedTime</code> unless you ask for it with a <code>fields=</code> parameter. Without it, the poller could only spot new tickets. So the fallback had never covered replies at all.</p>
+
+      <p>The fix asks for 10 named fields, inside the documented limits of 30 fields and 100 characters. Catching replies means reading each changed ticket's threads, and that could burn API quota, so there is a per-ticket memo of the last <code>modifiedTime</code> seen (an in-process LRU of 2,000 entries). The threads call only runs when a ticket actually changed. In an 8-hour simulation with 360 tickets and 3 changes each:</p>
+
+      <ul>
+        <li>Off (the old behaviour): 907 threads calls an hour, 0 of 180 replies caught.</li>
+        <li>On without the memo: about 5,600 calls an hour, 180 of 180 caught.</li>
+        <li>On with the memo: 131 calls an hour, 180 of 180 caught.</li>
+      </ul>
+
+      <p>The <code>fields=</code> request is slower (2 of 10 live probes hit the 10-second timeout), so on failure the poller retries once with the old plain request. It went out in release #640.</p>
+
+      <h2>A fix that made an alert noisy</h2>
+
+      <p>Right after that release, the poll-volume alert started firing every hour. Its 7-day baseline was built from new tickets only (median 0), so 16 poll events at 07:00, almost all of them replies, looked like a spike.</p>
+
+      <p>#641 counts only poll events that aren't reply triggers, which is what the poller could see before, so the baseline stays comparable. Measured on production: the outage hours still count 36, 34, 21 and 15, unchanged; the post-release hours drop from 16 to 1 and from 11 to 0.</p>
+
+      <h2>A backfill that reported success after one page</h2>
+
+      <p>The gap still needed backfilling, and my first three backfill runs each stopped after one page and reported success: scanned 100, enqueued 0. The <code>fields=</code> request timed out, the code fell back to the plain list, which has no <code>modifiedTime</code>, and the backfill's time window then fell back to <code>createdTime</code>. Old tickets with new replies looked out of range, and the page break ended the run.</p>
+
+      <p>That was a defect in my own fallback from #639. A fourth run got through before the fix: it scanned 1,100 tickets in 11 pages, enqueued 26, and deduplicated 923 that were already in. Then #653 made the backfill retry the <code>fields=</code> page up to 3 times, waiting 2 seconds and then 5. If all three fail it counts a failure and logs an error instead of windowing on the wrong timestamp.</p>
+
+      <h2>The other outage that week</h2>
+
+      <p>Earlier that week, on 20 and 21 December, the commerce lookup provider went down. Runs that couldn't look up the customer's order were correctly held for a human. Then nothing ever retried them: 126 runs sat in a held state after the provider recovered.</p>
+
+      <p>#689 adds a sweep every 5 minutes over held runs under 24 hours old. It re-queues one only when every provider it waited on has had at least 3 successful lookups since its last failure, with at most 2 attempts per run. It stands down if a person has replied, the ticket was closed or assigned, or a newer customer message arrived, and it releases only the hold tag it applied itself, never a human's lock.</p>
+
+      <p>Sized against the 20 to 21 December outage, 105 of the 126 would have been re-queued. In a replay of 30, the original outcome was 28 human-only and 2 urgent; with recovered lookups it became 2 auto-sends, 10 drafts, 16 human-only and 2 urgent. Both auto-sends were blind-graded as correct. That's thin evidence: two sends.</p>
+
+      <p>Verifying it end to end found two more problems (#720). The candidate query took the oldest 500 holds <em>before</em> dropping runs that had used their two attempts, so a bigger outage could fill the window with exhausted runs and starve newer ones. The filter now runs inside the query, before the ordering and limit. And two skip paths only wrote a log line; they now write an audit event. The new end-to-end test fails 3 of its 5 cases on the old code.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>None of this stops the next network fault. It changes what happens during one. The webhook answers in under 3 seconds whatever the database is doing. The web service restarts itself after 90 to 110 seconds without a database, and engineering hears about a silent webhook within 15 minutes. The poller sees replies at fewer API calls than before, a broken backfill fails loudly, and held runs get re-run once the dependency recovers.</p>
+
+      <p>The pattern in most of these bugs was a fallback nobody had tested under the failure it existed for. The poller had never caught a reply. The backfill's fallback reported success on an empty run. The hold had no path back out. The fix was usually small; finding it took a real outage.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">Earlier work on the same support pipeline, on making its side effects safe</span></li>
+        <li style="margin-bottom:12px;"><a href="dead-letter-queue-pipeline-reliability.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Dead Letter Queues for Pipeline Reliability</a><br><span style="color:#8892b0;font-size:13px;">Another take on what a pipeline should do with work it can't finish</span></li>
+        <li style="margin-bottom:12px;"><a href="incident-response-iflow-debugging.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Incident Response &amp; CLI Agent Debugging: Runbooks, Silent Failures, and Sandbox Fixes</a><br><span style="color:#8892b0;font-size:13px;">Silent failures and runbooks from an earlier incident</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

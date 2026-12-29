@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardening the Step Agents Editor — Humza Tareen</title>
+  <meta name="description" content="Ten merged fixes to an LLM pipeline&#x27;s config editor, four of which make it call the same validators as the pipeline (task.toml, Dockerfile.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Enterprise Platform, LLM Agents, Validation, TypeScript">
+  <link rel="canonical" href="https://humzatareen.com/blog/step-agents-editor-shared-validators.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="A Config Editor That Can&#x27;t Save What the Pipeline Rejects: Hardening Step Agents">
+  <meta property="og:description" content="Ten merged fixes to an LLM pipeline&#x27;s config editor, four of which make it call the same validators as the pipeline (task.toml, Dockerfile, template and reserved-name checks), plus a saved time limit the run had been ignoring. 27 more PRs are in review.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/step-agents-editor-shared-validators.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/step-agents-editor-shared-validators.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Config Editor That Can&#x27;t Save What the Pipeline Rejects: Hardening Step Agents">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-25T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Enterprise Platform">
+  <meta property="article:tag" content="LLM Agents">
+  <meta property="article:tag" content="Validation">
+  <meta property="article:tag" content="TypeScript">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Config Editor That Can&#x27;t Save What the Pipeline Rejects: Hardening Step Agents">
+  <meta name="twitter:description" content="Ten merged fixes to an LLM pipeline&#x27;s config editor, four of which make it call the same validators as the pipeline (task.toml, Dockerfile, template and reserved-name checks), plus a saved time limit the run had been ignoring. 27 more PRs are in review.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/step-agents-editor-shared-validators.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Config Editor That Can't Save What the Pipeline Rejects: Hardening Step Agents",
+    "description": "Ten merged fixes to an LLM pipeline's config editor, four of which make it call the same validators as the pipeline (task.toml, Dockerfile, template and reserved-name checks), plus a saved time limit the run had been ignoring. 27 more PRs are in review.",
+    "image": "https://humzatareen.com/blog/og/step-agents-editor-shared-validators.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/step-agents-editor-shared-validators.html" },
+    "keywords": ["Enterprise Platform", "LLM Agents", "Validation", "TypeScript"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Hardening the Step Agents Editor"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">A Config Editor That Can't Save What the Pipeline Rejects: Hardening Step Agents</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-25" itemprop="datePublished">December 25, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Enterprise Platform</span>
+        <span class="blog-tag">LLM Agents</span>
+        <span class="blog-tag">Validation</span>
+        <span class="blog-tag">TypeScript</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>Between December 21 and 25, ten pull requests hardening the Step Agents editor merged into the QA branch of an enterprise workflow platform that generates RL-environment tasks. Twenty-seven more are open and in review. One more, #1974, merged on December 28 and carries the changes from #1969, #1972 and #1973. Four of the merged ten fix one kind of bug: the editor showed a green check for a setting that the pipeline would later reject or render differently.</p>
+
+      <p>Step Agents is the admin editor that lets a platform or project change the prompts, tools, limits and packaging files of the LLM agents that build each task. A QA audit of it (22 issues) came back with test cases where the editor and the pipeline disagreed. All of this is on the QA branch only. Step Agents configuration is not on the production branch yet, so none of it is in production.</p>
+
+      <blockquote>
+        A config editor's checks should be the pipeline's checks, called from the same function. If the editor runs its own lighter copy, the two will drift and the editor will let people save settings that fail later.
+      </blockquote>
+
+      <h2>Use the validator the pipeline uses</h2>
+
+      <p>The clearest case was <code>task.toml</code>, the Harbor task file on the Packaging tab. The editor parsed it with the loose parser used for imports. The task quality check runs a strict validator. So you could rename the task outside the <code>long-horizon/...</code> namespace, delete <code>artifacts</code> and <code>environment_mode</code>, set <code>timeout_sec</code> to -5, and still see a green check and an enabled Save button. #1933 points the editor check and the platform and project saves at <code>validateHarborTaskToml</code>, the same function the quality check calls. Each of those four edits now shows an error that names the problem and disables Save. The shipped template still passes.</p>
+
+      <p>The Dockerfile check had the same problem, plus one more. A wrong data path (<code>/workspace/database/</code>), an empty <code>FROM</code> line or <code>COPY nothing/</code> all passed the editor check. Harbor readiness used the same loose patterns, so nothing caught them later either. #1934 anchors the shared patterns to whole lines: the data <code>COPY</code> has to copy <code>data/</code> to <code>/workspace/data/</code>, and <code>FROM</code> needs an image on the same line, with <code>--platform</code> and multi-stage forms still allowed. The editor, the server save and Harbor readiness all use that one rule now.</p>
+
+      <p>The same idea runs through the open PRs. #1976 shows the server's Bash validator in the Tools panel, so a Bash tool with no commands, or with a forbidden one like <code>curl</code>, is flagged before you save. #1982 does the same for missing or unknown placeholders in a prompt block. #1931 handles a blank first message or helper prompt: the server schema already required at least one character, but the editor kept Save enabled.</p>
+
+      <h2>Check every situation, not a sample</h2>
+
+      <p>#1930 was a coverage bug in the template check. Before it, the Task Design check rendered a template only for rework true and rework false. A template could wrap the tool rules and output contract in <code>{% unless imported %}</code>, pass every check, and save. Then every task built from imported files would run without them.</p>
+
+      <p>The fix enumerates every combination of the situation flags the pipeline supplies. There are three intake states (new, imported, published world) and two helper states, so at most six situations, each checked with and without rework. Every required variable has to appear in every remaining situation. The error message names the situation that loses it, for example "<code>{{ tool_rules }}</code> is missing when the task is built from imported files", and the API rejects the same template. All four default templates still pass.</p>
+
+      <p>#1935 found a quieter version of the same problem in the template language itself. Variables named <code>empty</code>, <code>blank</code>, <code>nil</code>, <code>null</code>, <code>true</code>, <code>false</code>, <code>and</code> or <code>contains</code> were accepted, but LiquidJS reads those as keywords, so the prompt got no text or the literal words true and false. There is now one list of reserved names, pinned to the engine by a test that probes each word, used by the editor and both save paths. The rejection only applies at write time, so configurations already stored with a reserved name still load as before.</p>
+
+      <h2>A saved value the pipeline ignored</h2>
+
+      <p>The worst bug ran the other way: the editor saved a value and the pipeline never used it. At enqueue, the pipeline pinned the registry default as the agent timeout override, and that override won over the limit saved in Step Agents. An admin could set Prompt to 12 minutes and the run would use the default.</p>
+
+      <p>#1968 adds <code>resolveStageTimeout</code>, which reads the saved limit at enqueue and pins it in the payload and the recovery record. It reads the version's frozen snapshot first and falls back to the live config only on a version's first dispatch. If the backend can't be reached, it uses the registry default and logs that. The Cloud Tasks dispatch deadline now scales with the limit: timeout plus five minutes, capped at 30 minutes. The PR's validation checklist expects a 12-minute Prompt limit to log <code>agentTimeoutMs=720000</code> and <code>dispatchDeadlineS=1020</code>.</p>
+
+      <p>The quality judge took three rounds. The judge runs inside stages held open by the Cloud Tasks request, which has a 30-minute ceiling, so a long judge limit looked like it could outlive the queue. I first capped it at 25 minutes. Then, following the QA doc, I raised it to 240 minutes with a runtime clamp to the remaining dispatch time. After the owner's review, I removed the clamp: a queue-held step that runs past its deadline still finishes, because the lease heartbeat keeps it alive and a redelivery gets a 503. The final version keeps the 240-minute cap and has no clamp.</p>
+
+      <h2>Don't lose an unsaved edit</h2>
+
+      <p>Two merged PRs guard drafts. #1887 runs the unsaved-changes check when someone clicks a sidebar link or the logo. The same PR fixed <code>task.toml</code> showing schema version 1.2 when the shipped template uses 1.4. #1932 covers browser Back and Forward through the Navigation API. Browsers without the Navigation API keep the sidebar and <code>beforeunload</code> prompts, and the PR says so.</p>
+
+      <p>#1928 fixed a counting bug. Turning off "Blocks the stage" for a check enabled Save, but the stage header still said it was on the default and Reset stayed disabled. The stage count now reuses the tab count, so the two can't disagree. #1864 made prompt previews render with the worker's own prompt builders.</p>
+
+      <h2>What is still in review</h2>
+
+      <p>The 27 open PRs include the larger changes:</p>
+
+      <ul>
+        <li><strong>Simplification.</strong> #1979 adds an editable Required output section and retires the separate quality judge page. Rendered prompts stay byte-identical, and the existing golden test is unchanged. #1985 adds a Prisma migration that copies each project's Auto-Seeder repair-attempt setting into the per-stage limits, then removes the old field.</li>
+        <li><strong>Editor polish.</strong> #1977 removes the Advanced prompts list, the prompt-injected skills tab and Test build. #1990 polishes the helper agents form.</li>
+        <li><strong>#1964</strong> audits the admin config settings, removes the provably unused ones and adds a setting search.</li>
+        <li><strong>#1966 and #1967</strong> move deliverable bounds into Step Agents. The readers in #1967 have to deploy first, and the writer flag defaults off.</li>
+        <li><strong>#1962</strong> is the correction to strictness. The line-anchored Dockerfile and TOML checks rejected valid syntax: <code>COPY --chown</code>, <code>uv pip install</code>, a comment after a TOML header. #1962 parses the files instead of pattern-matching them.</li>
+      </ul>
+
+      <p>Two of these (#1979, #1985) are approved but not merged, so they are still in review. #1990 is waiting for review.</p>
+
+      <h2>Why 20 PRs were closed and reopened</h2>
+
+      <p>On December 24 I closed 20 PRs and opened new ones with identical content. They were stacked branches. Restacking them after the base moved left unverified, unsigned commits on the branches. The repository's rules block force-push, so rewriting those branches in place wasn't allowed. Each old PR got the same closing comment: superseded by the new number, "identical content on re-signed commits". Each new PR links back, because the earlier review is on the old one.</p>
+
+      <p>#1899 became #1968, which then merged. #1912 became #1969, whose changes merged on December 28 through #1974. The other sixteen (#1900–#1903, #1913–#1916, #1953 and #1955–#1961) became #1970 to #1985, in stack order rather than number order. #1866 and #1890, the deliverable-bounds pair, became #1966 and #1967. None of the 20 was abandoned. Three of the new PRs (#1969, #1972, #1973) were later closed after their changes merged through #1974.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Most fixes were small, and they follow one rule: the editor doesn't get its own version of a check. It calls the validator the pipeline or the quality check calls, and it runs it on every situation the pipeline can produce. Where a check was too loose, the editor let people save files that Harbor would reject. Where it went too strict, the editor blocked valid Dockerfiles, which is the bug #1962 fixes. Sharing one function puts strictness in one place, so that function needs tests with valid variants too. All of it is on the QA branch, and the larger simplification work is still in review.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">The configuration system this editor edits, and the golden tests behind it</span></li>
+        <li style="margin-bottom:12px;"><a href="frozen-settings-check-rules-harbor-trials.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice</a><br><span style="color:#8892b0;font-size:13px;">The frozen snapshots the saved time limit is now read from</span></li>
+        <li style="margin-bottom:12px;"><a href="auto-seed-admin-controls-ai-training.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Auto-Seed Admin Controls: Building Governance for an AI Training Pipeline</a><br><span style="color:#8892b0;font-size:13px;">Earlier admin controls for the same task-generation pipeline</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

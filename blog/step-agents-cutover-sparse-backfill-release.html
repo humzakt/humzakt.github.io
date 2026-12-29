@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Releasing a Config Cutover Safely — Humza Tareen</title>
+  <meta name="description" content="How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Enterprise Platform, Database Migrations, Release Engineering, PostgreSQL">
+  <link rel="canonical" href="https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance">
+  <meta property="og:description" content="How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit, a repair-rule backfill rewritten so projects keep inheriting platform defaults, a write-frozen runbook, and preview migrations moved to private TCP.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/step-agents-cutover-sparse-backfill-release.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Enterprise Platform">
+  <meta property="article:tag" content="Database Migrations">
+  <meta property="article:tag" content="Release Engineering">
+  <meta property="article:tag" content="PostgreSQL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance">
+  <meta name="twitter:description" content="How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit, a repair-rule backfill rewritten so projects keep inheriting platform defaults, a write-frozen runbook, and preview migrations moved to private TCP.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/step-agents-cutover-sparse-backfill-release.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance",
+    "description": "How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit, a repair-rule backfill rewritten so projects keep inheriting platform defaults, a write-frozen runbook, and preview migrations moved to private TCP.",
+    "image": "https://humzatareen.com/blog/og/step-agents-cutover-sparse-backfill-release.jpg",
+    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
+    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html" },
+    "keywords": ["Enterprise Platform", "Database Migrations", "Release Engineering", "PostgreSQL"],
+    "articleSection": "Infrastructure"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Releasing a Config Cutover Safely"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title" itemprop="headline">Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance</h1>
+      <div class="blog-meta">
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-12-18" itemprop="datePublished">December 18, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Enterprise Platform</span>
+        <span class="blog-tag">Database Migrations</span>
+        <span class="blog-tag">Release Engineering</span>
+        <span class="blog-tag">PostgreSQL</span>
+      </div>
+    </header>
+
+    <div class="blog-content" itemprop="articleBody">
+      <p>On December 17 the configurable Step Agents work was merged into the QA branch of an enterprise workflow platform that generates RL-environment tasks. It went out as one pull request, #1836: 332 files, about 24,700 lines added and 3,600 removed. It carried a settings API, a pipeline that freezes its settings per task version, a new admin editor, and two database migrations that moved the old repair toggles into the new configuration. Before merge, 4,253 app tests passed (and a 931-test integration run passed after the final update from the QA branch), along with 2,477 backend tests and the full migration chain on a fresh PostgreSQL.</p>
+
+      <p>This post is about the last stretch: getting a config cutover that size into a shared environment without changing what any project ran, and the bug in my own migration that would have quietly cut projects off from their platform defaults.</p>
+
+      <blockquote>
+        A config migration can preserve every value and still break the system. If it copies a value a project used to inherit, that project stops following the platform, and nothing about the row looks wrong.
+      </blockquote>
+
+      <h2>From three stacked PRs to one release commit</h2>
+
+      <p>The work was split for review into an API PR (#1751), a pipeline PR (#1752) and an editor PR (#1753), each stacked on the one before. That kept reviews readable, but it was the wrong shape for release. Jenkins deploys every push to the QA branch automatically, so merging the stack piece by piece would have deployed an API with no consumer, or a pipeline that read rules nobody could edit yet.</p>
+
+      <p>So on December 16 the pipeline and editor branches were merged down into the API branch. #1751 was replaced by #1835 with GitHub-verified commits, and #1835 was then replaced by #1836: the same tree as a single verified commit on the current QA branch, with the migration SQL unchanged. The PR body treated it as one release: merge in a maintenance window after checking the target's migration ledger and capturing rollback rows, then deploy migration, backend, app and worker together.</p>
+
+      <h2>The inheritance bug in the first migration</h2>
+
+      <p>The old system had two repair toggles on the Auto-Seeder settings: repair QC failures on trainer rework (per step) and repair on imported steps. The new system expresses the same thing as a per-stage rule, <code>steps.stepN.checks.onFail.rework</code> and <code>.imported</code>, with values like <code>record_only</code> or <code>repair_then_block</code>. Platform and project documents layer field by field, so a project document only needs to hold what differs.</p>
+
+      <p>My first migration, dated November 28, did the obvious thing. For a project whose legacy toggles differed from the platform's, it gave the project its own copy of the platform's Step Agents document with the toggles applied. Every rule came out right. The problem was everything else in that copy. Turn limits, prompts and tools that the project used to inherit were now stored on the project, so a later platform change would never reach it.</p>
+
+      <p>The December 16 fix turned the November migration into a no-op, literally <code>SELECT 1;</code>, and made the December migration the only backfill. It turns the platform's own legacy toggles into platform rules, and writes a project rule only where that project's legacy policy differs from the effective platform policy:</p>
+
+      <ul>
+        <li>It takes a <code>SHARE ROW EXCLUSIVE</code> lock on both config tables, so platform and project inputs can't move while it reads them.</li>
+        <li>An explicit Step Agents rule that is already set always wins. Absent legacy flags count as false.</li>
+        <li>Imported Task Design keeps its blocking derive gate as the code default, so the comparison accounts for it.</li>
+        <li>Each upsert only applies if the row still equals the value read at the start. A document in a shape the migration doesn't understand is left alone and reported with a <code>NOTICE</code>.</li>
+      </ul>
+
+      <p>Editing an existing migration is normally off limits, because Prisma records a checksum for every applied one. The runbook handled that: before merge, confirm that neither migration appears in <code>_prisma_migrations</code> on any target, shared beta included, and recreate any isolated preview database that ran the earlier SQL.</p>
+
+      <h3>Testing the property that broke</h3>
+
+      <p>The migration test runs both SQL files against a real PostgreSQL schema and then resolves settings with the same resolver the workers use. The platform sets the Prompt stage to 12 turns. A sparse project keeps only a repair-rule override. After the migration, the project resolves 12 turns. Running both migrations a second time has to leave the rows unchanged. Then the test changes the platform to 9 and checks that the project now resolves 9. A value-by-value comparison would have passed the first migration. This test fails it.</p>
+
+      <h2>The migrations ship with the editor, not the pipeline</h2>
+
+      <p>On December 14 the two repair migrations moved from the API branch to the pipeline branch. On December 16 they moved again, onto the editor branch (<em>Ship repair rule migrations with the replacement editor</em>). The editor is what retires the old toggles from the Auto-Seeder screen and puts the new rules under Quality checks. The backfill belonged with the screen that replaces the old controls. A saved legacy Auto-Seeder form also overwrites its row, which drops the legacy keys, so the runbook captures the two flags for every scope before the consumer is enabled.</p>
+
+      <p>The cutover order in the runbook:</p>
+
+      <ol>
+        <li>Freeze config writes at platform and project scope, pause pipeline dispatch, drain active jobs, and capture the existing rows.</li>
+        <li>Let Jenkins apply the migrations before any service rolls out, and review the notices.</li>
+        <li>With writes still frozen, have an admin save a rule in the new editor, dispatch one controlled task version, and confirm that a project with a migrated rule still inherits a change to an unrelated platform limit.</li>
+        <li>Only then reopen writes and dispatch. If anything fails, keep them paused and roll back the editor and workers together. The rollback restores the captured legacy flags with a scoped JSONB update that preserves every other field.</li>
+      </ol>
+
+      <p>The worker ships with <code>STEP_AGENTS_CONFIG_MODE</code> set to <code>on</code>, meaning it fails closed if settings can't be loaded. <code>shadow</code> and <code>off</code> stay available as a kill switch. Even in those modes, imported work and trainer rework still read the saved failure policy, so turning the switch off can't silently change whether a failure blocks.</p>
+
+      <h2>Preview migrations over private TCP</h2>
+
+      <p>Each PR preview gets its own database, migrated by a Cloud Run job. That job used to connect through the Cloud SQL socket with a connection string built from a password credential and passed as a literal environment variable. On December 14 I changed it to bind a per-PR secret, <code>&lt;app&gt;_beta_pr_&lt;PR&gt;_DATABASE_URL_TCP</code>, over Direct VPC egress. Updating an existing job also removes the old literal <code>DATABASE_URL</code> and clears the socket mount, otherwise a reused job would keep both.</p>
+
+      <p>The Jenkinsfile has its own test suite, and it now asserts that the migration stage contains no password variable, no <code>/cloudsql/</code> path and no <code>--set-env-vars</code>. A second fix that day was to the migration-detection guard test. Jenkins decides whether a preview needs a migration by diffing changed paths against the QA branch, but the test still asserted the main branch. The guard now checks the baseline the pipeline actually uses.</p>
+
+      <h2>What happened after the merge</h2>
+
+      <p>The merge didn't deploy cleanly. Jenkins QA build 3431 stopped at two lint gates. One was the React hooks rule: a Vitest setup helper named <code>useShippedStepAgentDefaults</code> looked like a hook. The other was backend formatting. #1853 renamed the helper to <code>registerShippedStepAgentDefaults</code>, fixed the formatting, and merged about two and a half hours after #1836. The next day #1855 replaced the editor's own scroll pane with the shared Configuration layout, restoring page scrolling, and made closing the quality judge return focus to the check that opened it.</p>
+
+      <h2>Next: task generation profiles, still in review</h2>
+
+      <p>On December 18 I opened a three-PR stack for AGT-2832, which lets a project choose its own task generation profile, such as the bank of deliverable counts the sampler draws from. All three PRs (#1857, #1858, #1859) are open. The first PR only adds readers that accept the new optional snapshot fields, and it has to be deployed everywhere before the second PR starts writing them. Rollback builds keep the readers. A malformed effective profile returns 503 before sampling. With an unmodified profile, a fixed-seed batch is byte-identical to the old sampler. Live dev runs are still pending, because the pinned verifier release couldn't be fetched locally.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>The settings code was the larger part of the work, but the release risk sat in about 140 lines of SQL and a runbook. The lessons I'm keeping:</p>
+
+      <ul>
+        <li>Test migrations by resolving behavior after a later change, not by comparing values once.</li>
+        <li>Release together the pieces that only make sense together, even if they were reviewed apart.</li>
+        <li>Put backfills in the same release as the UI that replaces the old controls.</li>
+        <li>Freeze writes during the window, and verify with one controlled run before reopening.</li>
+      </ul>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">The design of the configurable step agents this release shipped</span></li>
+        <li style="margin-bottom:12px;"><a href="frozen-settings-check-rules-harbor-trials.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Reproducible by Design: Frozen Settings, Per-Stage Check Rules, and Trials That Never Run Twice</a><br><span style="color:#8892b0;font-size:13px;">The per-stage check rules the repair toggles were migrated into</span></li>
+        <li style="margin-bottom:12px;"><a href="reference-matching-engine-inert-rollout.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days</a><br><span style="color:#8892b0;font-size:13px;">Another staged rollout on the same platform</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

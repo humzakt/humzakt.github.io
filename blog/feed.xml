@@ -9,7 +9,7 @@
     <link>https://humzatareen.com/engineering.html#articles</link>
     <atom:link href="https://humzatareen.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:25:45 +0000</lastBuildDate>
     <managingEditor>humzakhawartareen@gmail.com (Humza Tareen)</managingEditor>
     <webMaster>humzakhawartareen@gmail.com (Humza Tareen)</webMaster>
     <copyright>Copyright 2026 Humza Tareen</copyright>
@@ -18,6 +18,123 @@
       <title>Humza Tareen — Engineering Blog</title>
       <link>https://humzatareen.com</link>
     </image>
+
+    <item>
+      <title>Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</title>
+      <link>https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet, and seven dated definition changes that moved the number without adding a single send.</description>
+      <category>AI Customer Support</category>
+      <category>Metrics</category>
+      <category>LLM Pipelines</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</title>
+      <link>https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>How a staged plan, judge and rewrite LLM writer replaced a support pipeline&#x27;s one-step writer: a byte-identical shadow, a live share defaulting to 0%, fallbacks for every failure, hold-only checks from QA, and a cached prompt layout that cut replay cost 44% with 0 worse.</description>
+      <category>Customer Support AI</category>
+      <category>LLM Agents</category>
+      <category>Shadow Testing</category>
+      <category>Prompt Caching</category>
+    </item>
+
+    <item>
+      <title>The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage</title>
+      <link>https://humzatareen.com/blog/webhook-outage-self-healing-ticket-intake.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/webhook-outage-self-healing-ticket-intake.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A lost database network path silenced a support pipeline&#x27;s webhook for 5h45m and got it disabled. The fixes: a 3-second bounded ack, a web service that restarts itself, engineering alerts, a poller that finally sees customer replies, a backfill that fails loudly, and retries for held runs.</description>
+      <category>AI Customer Support</category>
+      <category>Incident Response</category>
+      <category>Webhooks</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline</title>
+      <link>https://humzatareen.com/blog/green-deploy-old-commit-static-sites-launchd.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/green-deploy-old-commit-static-sites-launchd.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Operating three Cloudflare Workers static sites deployed by GitHub Actions and an 8-hour launchd pipeline: an out-of-order deploy that left an older build live, a nightly macOS TCC never let run, a Gemini call stuck in SSL_read, and Bing/IndexNow wiring.</description>
+      <category>GitHub Actions</category>
+      <category>Cloudflare Workers</category>
+      <category>launchd</category>
+      <category>Static Sites</category>
+    </item>
+
+    <item>
+      <title>Small Models in Shadow: Logistic Regressions Trained on LLM Review Labels, With a Champion-vs-Challenger Retrain</title>
+      <link>https://humzatareen.com/blog/shadow-models-champion-challenger-retrain.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/shadow-models-champion-challenger-retrain.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Three hashed-feature logistic regressions trained on about 3,000 LLM reviewer verdicts now score every settled support reply in shadow (backtest AUC 0.85, 0.79, 0.76), behind a circuit breaker, with a weekly retrain that must beat the deployed models on unseen data.</description>
+      <category>AI Customer Support</category>
+      <category>Shadow Mode</category>
+      <category>Logistic Regression</category>
+      <category>MLOps</category>
+    </item>
+
+    <item>
+      <title>A Config Editor That Can&#x27;t Save What the Pipeline Rejects: Hardening Step Agents</title>
+      <link>https://humzatareen.com/blog/step-agents-editor-shared-validators.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/step-agents-editor-shared-validators.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Ten merged fixes to an LLM pipeline&#x27;s config editor, four of which make it call the same validators as the pipeline (task.toml, Dockerfile, template and reserved-name checks), plus a saved time limit the run had been ignoring. 27 more PRs are in review.</description>
+      <category>Enterprise Platform</category>
+      <category>LLM Agents</category>
+      <category>Validation</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read</title>
+      <link>https://humzatareen.com/blog/cut-llm-cost-zero-quality-risk-levers.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/cut-llm-cost-zero-quality-risk-levers.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>About $145 a day of estimated LLM spend removed from an AI customer-support pipeline in two releases and their settings changes: prompt-cache levers and a half-price batch reviewer that only change billing, paid shadows defaulted off, a record-only verifier skipped, and a retry fix for an empty credit balance.</description>
+      <category>AI Customer Support</category>
+      <category>LLM Cost</category>
+      <category>Prompt Caching</category>
+      <category>Anthropic API</category>
+    </item>
+
+    <item>
+      <title>Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role</title>
+      <link>https://humzatareen.com/blog/kb-text-out-of-code-shingle-guard.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/kb-text-out-of-code-shingle-guard.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A CI test that fails when runtime code copies knowledge-base wording, using 515,479 hashed 9-word runs and no KB text, plus the work that made it possible: reads by role, no version pins on device KBs, self-explaining saves, and a publisher proven identical to the editor&#x27;s save.</description>
+      <category>RAG</category>
+      <category>Knowledge Base</category>
+      <category>CI Guards</category>
+      <category>TypeScript</category>
+    </item>
+
+    <item>
+      <title>Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance</title>
+      <link>https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit, a repair-rule backfill rewritten so projects keep inheriting platform defaults, a write-frozen runbook, and preview migrations moved to private TCP.</description>
+      <category>Enterprise Platform</category>
+      <category>Database Migrations</category>
+      <category>Release Engineering</category>
+      <category>PostgreSQL</category>
+    </item>
 
     <item>
       <title>N-Person Cast: Teaching a One-Presenter Video Pipeline to Handle a Cast</title>
