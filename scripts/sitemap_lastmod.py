@@ -30,7 +30,7 @@ def last_text_change(path):
         current = visible_text(open(path, encoding="utf-8").read())
     except FileNotFoundError:
         return None
-    log = git("log", "--follow", "--format=%H %cs", "--name-only", "--", path).split("\n")
+    log = git("log", "--follow", "--format=%H %as", "--name-only", "--", path).split("\n")
     revs, i = [], 0
     while i < len(log):
         line = log[i].strip()
