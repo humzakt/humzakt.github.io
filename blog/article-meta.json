@@ -982,7 +982,7 @@
   },
   {
     "id": "dual-aspect-ratio-rendering-ai-video",
-    "title": "Dual Aspect-Ratio Rendering: Synchronizing 16:9 Widescreen and 9:16 Portrait AI Ads",
+    "title": "Multi-Aspect-Ratio Rendering for AI Ads: 9:16 and 16:9 From One Voiceover Track",
     "summary": "Engineering a multi-canvas layout engine to generate 16:9 desktop and 9:16 vertical video ad creatives with synchronized voiceovers and isolated DOM rendering.",
     "date": "2026-08-03",
     "themes": [
@@ -1385,7 +1385,7 @@
   },
   {
     "id": "ai-video-generation-pipeline-architecture",
-    "title": "Building an AI Video Generation Pipeline from Scratch",
+    "title": "AI Video Generation Pipeline Architecture: Building One from Scratch",
     "summary": "Five-stage pipeline: analyzer, Claude planner, Kling clip gen, FFmpeg stitch with sidechain-ducked audio, and cross-scene narrative QA. 20 PRs in 3 days.",
     "date": "2026-06-28",
     "themes": [
@@ -1943,7 +1943,7 @@
   },
   {
     "id": "reverse-engineering-codebase-architecture-docs",
-    "title": "Reverse-Engineering a Codebase Into Architecture Docs for 14 Modules",
+    "title": "Reverse-Engineering a Codebase Into Architecture Docs",
     "summary": "Systematically documenting an enterprise application with Mermaid data flow diagrams, conditional logic tables, file inventories, and three verification passes against source code.",
     "date": "2026-04-13",
     "themes": [
@@ -2048,7 +2048,7 @@
   },
   {
     "id": "dev-starter-kit-ai-coding-tools",
-    "title": "I Built a Starter Repo That Turns AI Coding Tools Into Senior Engineers",
+    "title": "An AI Coding Starter Kit for Claude Code, Cursor, Codex and Copilot",
     "summary": "An open-source starter repo with CI/CD workflows, test coverage enforcement, incident runbooks, and pre-configured instructions for Cursor, Claude Code, Codex, and Copilot.",
     "date": "2026-03-04",
     "themes": [
@@ -2118,7 +2118,7 @@
   },
   {
     "id": "debugging-alloydb-ssl-connection-drops",
-    "title": "The Database Bug That Took Down Our AI Pipeline: Debugging AlloyDB SSL Drops",
+    "title": "Debugging AlloyDB SSL Connection Drops in a SQLAlchemy Connection Pool",
     "summary": "How we diagnosed and fixed random SSL connection failures in AlloyDB that caused 5% of our evaluation tasks to fail. A 3-line config change that saved hundreds of engineering hours.",
     "date": "2026-02-08",
     "themes": [
@@ -2139,7 +2139,7 @@
   },
   {
     "id": "idempotent-cloud-tasks-handlers-python",
-    "title": "How to Build Idempotent Cloud Tasks Handlers in Python",
+    "title": "How to Build Idempotent Cloud Tasks Handlers in Python with FastAPI",
     "summary": "The pattern that eliminated our duplicate record bugs. A practical guide using FastAPI, PostgreSQL, and deterministic UUIDs for at-least-once delivery systems.",
     "date": "2026-02-08",
     "themes": [
@@ -2247,7 +2247,7 @@
   },
   {
     "id": "auto-rater-service-llm-scoring",
-    "title": "Building an Automated LLM Scoring Service: From Prototype to Production",
+    "title": "Automating LLM Output Scoring: From Prototype to Production Service",
     "summary": "From idempotent Cloud Tasks to LiteLLM proxy integration, Redis state management, VPC networking battles, and a complete logging overhaul. How we shipped an automated rating service end to end.",
     "date": "2026-02-08",
     "themes": [
