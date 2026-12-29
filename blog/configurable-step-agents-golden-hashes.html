@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</h1>
+      <h1 class="blog-title">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-08" itemprop="datePublished">December 8, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-08">December 8, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <div class="blog-summary">
         <p><strong>In short:</strong> The LLM step agents that generate RL-environment tasks on an enterprise workflow platform kept their prompts, tool lists and limits in code, so changing one sentence of a prompt took a pull request and a deploy. I made them configurable per platform and per project, and proved that an empty configuration reproduces the old prompts byte for byte with 136 SHA-256 golden hashes (plus 331 for the quality judge) and 96 string-equality template renders. The 1,118-line prompt file shrank to 346 lines, and overrides can only narrow what an agent may do.</p>
       </div>

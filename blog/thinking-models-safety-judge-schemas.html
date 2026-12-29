@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h1>
+      <h1 class="blog-title">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-02" itemprop="datePublished">December 2, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-02">December 2, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <div class="blog-summary">
         <p><strong>In short:</strong> Moving the LLM safety judge of a customer-support pipeline to a thinking-by-default Claude model, which produced 59% more auto-sendable replies at equal cost, broke two assumptions. About 23% of judge calls failed on a structured-output schema too complex for the provider's grammar limits; keeping the verdict and ten gate booleans strictly typed and moving nested evidence into validated strings cut verdict-consistency failures from 58 to 14 in a 216-run replay. Judge output then peaked at 7,334 tokens against an 8,000 cap, because thinking and answer share max_tokens, so the safety role now gets at least 16,000 tokens on thinking models.</p>
       </div>
