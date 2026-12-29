@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Set each sitemap.xml <lastmod> to the date of the last commit that changed the page's visible text.
 
-Head-only edits (canonical, meta, JSON-LD, link targets, attributes) do not count, so a site-wide
-template or domain change does not make every page look new. Run from the repo root:
+Head-only edits (canonical, meta, JSON-LD, link targets, attributes) do not count, and neither do
+navigation and boilerplate: <nav>, <footer> (the post author box and bio live there) and the Related
+Articles list. A site-wide template, bio or domain change does not make every page look new. Run from the repo root:
     python3 scripts/sitemap_lastmod.py          # rewrite sitemap.xml and sitemap-index.xml
     python3 scripts/sitemap_lastmod.py --check  # print differences only
 Uncommitted text changes count as today's date.
@@ -21,6 +22,9 @@ def visible_text(doc):
     body = m.group(1) if m else doc
     body = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", body, flags=re.S | re.I)
     body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
+    body = re.sub(r"<(nav|footer)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    body = re.sub(r"<section\b[^>]*>\s*<h2[^>]*>\s*Related Articles\s*</h2>.*?</section>", " ", body, flags=re.S | re.I)
+    body = re.sub(r'<div class="blog-author">.*?</div>\s*</div>', " ", body, flags=re.S)
     body = re.sub(r"<[^>]+>", " ", body)
     return " ".join(html.unescape(body).split())
 
