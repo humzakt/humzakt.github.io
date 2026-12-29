@@ -32,7 +32,7 @@ ABOUT = [
     "NCAI Deep Learning Lab, researcher (September 2023 to May 2024): OptiGuard, explainable glaucoma classification, "
     "published at IEEE EMBC 2025; 1st Prize, SEECS Open House.",
     "Education: BS Computer Science, National University of Sciences and Technology (NUST), Islamabad, 2024.",
-    "Certifications: IBM Cloud Pak for Integration Technical Sales Intermediate, MuleSoft Certified Developer Level 1, "
+    "Certifications: IBM Certified Cloud Automation Sales Consultant, MuleSoft Certified Developer Level 1, "
     "Microsoft Power Platform Fundamentals (PL-900).",
 ]
 
