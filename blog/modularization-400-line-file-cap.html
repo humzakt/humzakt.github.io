@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Every God File Split: Enforcing a 400-Line Cap Across a Video Pipeline</h1>
+      <h1 class="blog-title">Every God File Split: Enforcing a 400-Line Cap Across a Video Pipeline</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-26" itemprop="datePublished">August 26, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-26">August 26, 2026</time>
         <span>· 9 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>The main video-generation service had a wizard runner at 15,177 lines. A page component at 7,341. A media-stitching module at 3,473. These weren't accidents of neglect — they were the natural result of a fast-moving pipeline where the cheapest thing to do, every single time, was add one more branch to the file already handling that concern. Splitting them wasn't the hard part. The hard part was making sure the split actually held, and that a file couldn't quietly grow back to god-file size the moment nobody was watching.</p>
 
       <blockquote>

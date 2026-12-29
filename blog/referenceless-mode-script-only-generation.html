@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Building a Reference-Less Mode: When There's No Video to Mirror</h1>
+      <h1 class="blog-title">Building a Reference-Less Mode: When There's No Video to Mirror</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-09-21" itemprop="datePublished">September 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-09-21">September 21, 2026</time>
         <span>· 10 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>The main video-generation service had always been built around one assumption: somewhere in every run sits a reference video — a competitor's ad, or a past winner — that the plan gate measures the output against. Scene count is checked against the reference's cut count. Runtime against its runtime. Narration pace against its pace. Every one of those checks has a right-hand side because a reference always supplied one. Then an editor asked for a mode with no reference at all — just a script, because "your script is the whole brief." That single missing input turned out to be load-bearing under nearly every quality gate in the pipeline, and finding each place it was load-bearing took running real, paid jobs rather than reading the code.</p>
 
       <blockquote>

@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">The Narrated-Beat Repair That Kept Causing Its Own Bug</h1>
+      <h1 class="blog-title">The Narrated-Beat Repair That Kept Causing Its Own Bug</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-10-12" itemprop="datePublished">October 12, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-10-12">October 12, 2026</time>
         <span>· 12 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>A "narrated" beat in the main video-generation service renders silent — the person on screen doesn't speak, the voiceover is added at the stitch — which means the frame-authoring prompt has to actively un-say things a normal talking beat would say: don't look at the lens, don't open the mouth, don't gesture like you're mid-sentence. That's a narrow, specific rewrite, and over five straight days it turned out to be one of the hardest things in the whole pipeline to get right, because every fix for one failure mode of "don't do that" created a new way for the beat to come out wrong.</p>
 
       <p>This post is about that repair step, and about a parallel cluster of identity and relevance critics that had the opposite problem — not saying the wrong thing, but being structurally unable to say anything useful at all.</p>

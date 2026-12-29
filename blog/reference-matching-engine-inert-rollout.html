@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days</h1>
+      <h1 class="blog-title">Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-09" itemprop="datePublished">August 9, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-09">August 9, 2026</time>
         <span>· 10 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Some feature requests are simple to state and dangerous to ship in one PR: "make our generated ad resemble this reference video." Resemble how — the on-camera person, the shot pacing, the hook, the b-roll ratio, the graphics burned into frame? Every one of those is a different subsystem, and wiring all of them at once into a pipeline that already renders paid, irreversible video means one bad merge can degrade every run behind it. I built this feature — a "generation reference" that lets a run's presenter and pacing echo a chosen clip — as roughly fifteen PRs over three days, and the shape of that rollout is the actual subject of this post.</p>
 
       <blockquote>

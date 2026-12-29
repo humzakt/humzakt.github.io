@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h1>
+      <h1 class="blog-title">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-02" itemprop="datePublished">December 2, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-02">December 2, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Swapping an Anthropic safety-judge model in an automated customer-support pipeline looks like changing one environment variable. Moving the judge to a newer, thinking-by-default Claude model in late November instead exposed two assumptions baked into every call: how complex a structured-output grammar the provider will compile, and how big <code>max_tokens</code> needs to be when reasoning tokens share the budget with the answer. The schema problem had to be solved before the switch; the token problem only appeared a day after it. Alongside both, I closed three smaller gaps in how judge evidence is grounded and how writer JSON gets recovered.</p>
 
       <blockquote>

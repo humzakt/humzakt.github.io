@@ -104,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Streaming Master Uploads to Disk: Preventing Memory Exhaustion in Video Pipelines</h1>
+      <h1 class="blog-title">Streaming Master Uploads to Disk: Preventing Memory Exhaustion in Video Pipelines</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-03" itemprop="datePublished">August 3, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-03">August 3, 2026</time>
         <span>· 8 min read</span>
       </div>
       <div class="blog-tags">
@@ -122,7 +122,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Master uploads are where video tools stop behaving like ordinary web apps. A profile image can survive a form parser that buffers the whole payload. A high-bitrate ad master cannot. In the AI ad/video platform, the section-swap workflow from <a href="variant-multiplier-ad-section-swap.html">Variant Multiplier</a> exposed the failure: uploads over 10 MB returned <code>"Expected a 'video' file field"</code>, even though the user had selected the right file.</p>
 
       <p>The root cause was not the field name. The route was buffering multipart data before the application code owned the stream. Once the request crossed the framework limit, the parser truncated or rejected it and the validation layer reported the symptom it could see: no complete video field. PR #64 (<code>fix/upload-body-truncated-at-10mb</code>) made the failure reproducible. PR #66 (<code>perf/stream-upload-to-disk</code>) changed the ingest architecture so bytes went directly to disk instead of through process heap. The same pattern connects to <a href="streaming-ai-video-cloud-storage.html">Streaming AI Video to Cloud Storage</a>, but this pass was intentionally local-disk first: remove the memory cliff without forcing the whole upload flow to become a signed-URL product change.</p>
