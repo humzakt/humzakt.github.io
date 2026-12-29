@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dual Aspect-Ratio Rendering | Video Rendering — Humza Tareen</title>
-  <meta name="description" content="Engineering a multi-canvas layout engine to generate 16:9 desktop and 9:16 vertical video ad creatives with synchronized voiceovers and isolated DOM rendering.">
+  <title>Multi-Aspect-Ratio Ad Rendering: 9:16 and 16:9 — Humza Tareen</title>
+  <meta name="description" content="Rendering 9:16 and 16:9 variants of one AI video ad: parallel layouts tied to one voiceover track, instead of cropping vertical video into widescreen.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="Video Rendering, Aspect Ratio, AI Video, WebGL, Canvas, FFmpeg, TypeScript">
   <link rel="canonical" href="https://humzatareen.com/blog/dual-aspect-ratio-rendering-ai-video.html">
@@ -107,7 +107,7 @@
   <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Dual Aspect-Ratio Rendering: Synchronizing 16:9 Widescreen and 9:16 Portrait AI Ads</h1>
+      <h1 class="blog-title" itemprop="headline">Multi-Aspect-Ratio Rendering for AI Ads: 9:16 and 16:9 From One Voiceover Track</h1>
       <div class="blog-meta">
         <span>By <span itemprop="author">Humza Tareen</span></span>
         <time datetime="2026-08-03" itemprop="datePublished">August 3, 2026</time>
@@ -125,7 +125,7 @@
     <div class="blog-content" itemprop="articleBody">
       <p>Ad creative rarely ships in one shape. A vertical hook may work for Reels or TikTok, while a sales page, YouTube placement, or desktop embed needs widescreen. The tempting shortcut is to render 9:16 and crop it into 16:9 later. That shortcut breaks quickly: presenters lose shoulders, product callouts drift outside the frame, captions sit in the wrong safe area, and the composition starts looking like an afterthought.</p>
 
-      <p>In the AI ad/video platform, Hook Machine started as a 9:16-first tool because short-form hooks were the main use case. PR #56 (<code>feat/voice-picker-and-16x9</code>) changed the output contract: a generated hook could ship with a voice the editor could preview and with 16:9 output alongside 9:16. That forced a renderer-level decision. We could either crop after the fact, or render parallel spatial layouts against a single audio source of truth. The second approach won.</p>
+      <p>In the AI ad/video platform, <a href="hook-machine-3s-ad-openers.html">Hook Machine</a> started as a 9:16-first tool because short-form hooks were the main use case. PR #56 (<code>feat/voice-picker-and-16x9</code>) changed the output contract: a generated hook could ship with a voice the editor could preview and with 16:9 output alongside 9:16. That forced a renderer-level decision. We could either crop after the fact, or render parallel spatial layouts against a single audio source of truth. The second approach won.</p>
 
       <blockquote>
         Never crop vertical video into widescreen post-hoc. Render parallel spatial coordinate trees anchored to one synthesized voiceover track.

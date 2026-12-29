@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Re-embed Content Without Downtime — Humza Tareen</title>
-  <meta name="description" content="Step-by-step guide for migrating embedding models in production using pgvector, with zero downtime and zero data loss.">
+  <meta name="description" content="How to re-embed content when you switch embedding models: a step-by-step pgvector migration in production with zero downtime and zero data loss.">
   <meta name="author" content="Humza Tareen">
   <meta name="keywords" content="RAG, Embeddings, pgvector, PostgreSQL, AI, Vector Search, Python, OpenAI">
   <link rel="canonical" href="https://humzatareen.com/blog/rag-embedding-migration-zero-downtime.html">
@@ -191,6 +191,7 @@ WITH (lists = 100);</code></pre>
           <li style="margin-bottom:12px;"><a href="rag-service-embedding-search.html" style="color:#64ffda;text-decoration:none;font-size:15px;">RAG Retrieval Service: pgvector and Embeddings</a><br><span style="color:#8892b0;font-size:13px;">The RAG service being migrated</span></li>
           <li style="margin-bottom:12px;"><a href="llm-adjudication-dedup-false-positives.html" style="color:#64ffda;text-decoration:none;font-size:15px;">When RAG Says Duplicate but the LLM Disagrees</a><br><span style="color:#8892b0;font-size:13px;">RAG dedup built on top of these embeddings</span></li>
           <li style="margin-bottom:12px;"><a href="auto-rater-service-llm-scoring.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Automated LLM Scoring Service</a><br><span style="color:#8892b0;font-size:13px;">Service that consumes the RAG pipeline</span></li>
+          <li style="margin-bottom:12px;"><a href="zero-downtime-kb-manifests-chunk-atomicity.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Zero-Downtime Knowledge Bases</a><br><span style="color:#8892b0;font-size:13px;">Staged embedding swaps for a live knowledge base</span></li>
         </ul>
       </section>
       <footer class="blog-footer">
