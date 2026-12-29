@@ -132,6 +132,9 @@
         </div>
       </header>
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> Google Cloud Tasks delivers at least once, so a handler that inserts a row with a random UUID writes a duplicate on every retry. The fix has three steps: derive IDs from the payload, write with INSERT ... ON CONFLICT DO NOTHING, and return 200 for a duplicate, because a 409 makes Cloud Tasks retry it. With containerConcurrency cut from 80 to 10, the pattern handles thousands of evaluation tasks a day with zero duplicates.</p>
+        </div>
         
         <h2>The Problem</h2>
         <p>Google Cloud Tasks guarantees <strong>at-least-once delivery</strong>. That means your handler WILL be called multiple times for the same task. If you're not handling this, you have bugs.</p>
@@ -198,7 +201,7 @@ timeoutSeconds: 3600      # Match your longest task</code></pre>
           <img src="../suit-blue-bg-480.jpg" alt="Humza Tareen" class="blog-author-img" width="56" height="56" loading="lazy" decoding="async">
           <div class="blog-author-info">
             <h4>Humza Tareen</h4>
-            <p>AI Engineer building production systems at scale. <a href="../engineering.html">View full portfolio</a></p>
+            <p>AI engineer and researcher in Islamabad, Pakistan, building production AI systems (LLM evaluation, RAG retrieval, agent pipelines). <a href="../engineering.html">View full portfolio</a></p>
           </div>
         </div>
         <div class="blog-cta">

@@ -121,6 +121,9 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
+      <div class="blog-summary">
+        <p><strong>In short:</strong> Between 27 November and 3 December I fixed three knowledge-base failures in a live AI customer-support pipeline: split template sections whose sibling chunks were missing in 93% of cited cases, re-indexing that removed live chunks mid-flight, and a Google Docs export that broke seven code-to-KB bindings at once. The fixes were retrieval that pulls a whole section at a time, staged embeddings that go live only after 100% of the new set has embedded, and anchored manifests checked against every code binding before an import goes live. The next bundle (16 replacements, 1 archive) reached staging with zero broken bindings.</p>
+      </div>
       <p>Most RAG tutorials focus on retrieval quality: embeddings, chunk size, cosine similarity, rerankers. On a live <a href="action-engine-closed-policy-shadow-replay.html">customer-support pipeline</a> whose policy templates and troubleshooting docs change every week, the harder failures had nothing to do with vector similarity. Over about a week of hardening, from November 27th to December 3rd, I ran into three production failure modes inside the knowledge base itself: split sections arriving with missing middle paragraphs, re-indexing wiping live chunks mid-flight, and a Google Docs export silently breaking seven code-to-KB bindings at once.</p>
 
       <blockquote>

@@ -132,6 +132,9 @@
         </div>
       </header>
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> Long AI agent evaluations on GCP failed at random with "SSL connection has been closed unexpectedly" because AlloyDB drops idle pooled connections after about 10 minutes, while the SQLAlchemy pool kept handing those dead connections to new tasks. Recycling pooled connections before that limit, checking each one on checkout (pool_pre_ping) and making Cloud Tasks writes idempotent fixed it. Random task failures fell from about 5% to 0.01%.</p>
+        </div>
         
         <h2>The Symptoms</h2>
         <p>Our AI evaluation pipeline was randomly failing. Tasks that ran fine for 2 minutes would crash at minute 15. The error logs showed: <code>SSL connection has been closed unexpectedly</code>.</p>
@@ -197,7 +200,7 @@ DB_POOL_RECYCLE = 180  # 3 min</code></pre>
           <img src="../suit-blue-bg-480.jpg" alt="Humza Tareen" class="blog-author-img" width="56" height="56" loading="lazy" decoding="async">
           <div class="blog-author-info">
             <h4>Humza Tareen</h4>
-            <p>AI Engineer building production systems at scale. <a href="../engineering.html">View full portfolio</a></p>
+            <p>AI engineer and researcher in Islamabad, Pakistan, building production AI systems (LLM evaluation, RAG retrieval, agent pipelines). <a href="../engineering.html">View full portfolio</a></p>
           </div>
         </div>
         <div class="blog-cta">

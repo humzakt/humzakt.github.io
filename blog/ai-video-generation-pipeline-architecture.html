@@ -126,7 +126,9 @@
       </div>
     </header>
     <div class="blog-content" itemprop="articleBody">
-
+      <div class="blog-summary">
+        <p><strong>In short:</strong> An AI video ad generator takes a viral reference video plus brand assets and produces a new ad with the same pacing and structure, through five stages: analyzer, planner (Claude), clip generation (Kling), FFmpeg stitch and cross-scene QA. Each stage is idempotent and checkpointed, so a 15-minute job that fails at minute fourteen resumes from scene eight instead of starting over. The first version took three days: 20 pull requests, 100+ files and about 7,000 lines of TypeScript, including a move from 72 flat lib files to domain modules.</p>
+      </div>
       <p>I joined a new project recently — an AI-powered video ad generation platform. The product promise is deceptively simple: give it a viral reference video and a product or brand, and it produces a new ad that <em>feels like the same viral, just for your brand</em>. Same pacing, same emotional arc, same camera language — but with your protagonist, your product, your voiceover.</p>
 
       <p>That simplicity hides a brutal engineering problem. A viral short-form video is not a template — it is scene cuts, emotional beats, caption rhythms, and narrative causality that humans parse subconsciously. Replicating that feel with generative models requires a multi-stage pipeline where each stage has different failure modes, latency profiles, and vendor APIs.</p>

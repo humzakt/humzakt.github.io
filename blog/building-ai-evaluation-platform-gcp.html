@@ -143,6 +143,9 @@
       </header>
 
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> Over six months I built a platform that evaluates AI coding agents: 10 core services that run tasks in sandboxes, score outputs with several LLMs and learn from past runs through pgvector search. Stateless request-response services run on Cloud Run so they scale to zero, long-running agent execution and RL training run on GKE, results live in AlloyDB and live run state in Firestore. The post explains those choices and the incidents behind them, including an AlloyDB SSL bug that failed about 5% of long tasks.</p>
+        </div>
         <h2>The Problem</h2>
         <p>How do you evaluate whether an AI coding agent is actually good at writing code?</p>
         <p>Not with a single benchmark. Not with a leaderboard. You need a platform that can run thousands of evaluation tasks concurrently, execute untrusted code in sandboxed environments, judge outputs using multiple LLMs (GPT-4o, Claude Sonnet, Gemini), track agent performance over time with continuous learning, and scale to zero when idle.</p>
@@ -251,7 +254,7 @@
           <img src="../suit-blue-bg-480.jpg" alt="Humza Tareen" class="blog-author-img" width="56" height="56" loading="lazy" decoding="async">
           <div class="blog-author-info">
             <h4>Humza Tareen</h4>
-            <p>AI Engineer building production systems at scale. <a href="../engineering.html">View full portfolio</a></p>
+            <p>AI engineer and researcher in Islamabad, Pakistan, building production AI systems (LLM evaluation, RAG retrieval, agent pipelines). <a href="../engineering.html">View full portfolio</a></p>
           </div>
         </div>
         <div class="blog-cta">

@@ -121,6 +121,9 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
+      <div class="blog-summary">
+        <p><strong>In short:</strong> The LLM step agents that generate RL-environment tasks on an enterprise workflow platform kept their prompts, tool lists and limits in code, so changing one sentence of a prompt took a pull request and a deploy. I made them configurable per platform and per project, and proved that an empty configuration reproduces the old prompts byte for byte with 136 SHA-256 golden hashes (plus 331 for the quality judge) and 96 string-equality template renders. The 1,118-line prompt file shrank to 346 lines, and overrides can only narrow what an agent may do.</p>
+      </div>
       <p>The enterprise workflow platform generates RL-environment tasks with a pipeline of LLM step agents: one designs the task, one gathers source data, one writes the prompt, one writes verifiers, and a quality judge checks the result. Until this month every one of those agents ran on prompts, tools, turn budgets and timeouts that lived in code. The main prompt file alone was 1,118 lines. Changing a sentence in a prompt meant a pull request and a deploy, and a project that wanted different behaviour had no way to ask for it.</p>
 
       <p>AGT-2552 makes all of that configurable per platform and per project. The interesting constraint was the first rollout requirement: with nothing stored, every run had to be exactly the run that would have happened before. Not similar. Identical, down to the byte.</p>

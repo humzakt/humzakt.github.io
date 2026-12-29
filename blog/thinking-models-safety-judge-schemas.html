@@ -121,6 +121,9 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
+      <div class="blog-summary">
+        <p><strong>In short:</strong> Moving the LLM safety judge of a customer-support pipeline to a thinking-by-default Claude model, which produced 59% more auto-sendable replies at equal cost, broke two assumptions. About 23% of judge calls failed on a structured-output schema too complex for the provider's grammar limits; keeping the verdict and ten gate booleans strictly typed and moving nested evidence into validated strings cut verdict-consistency failures from 58 to 14 in a 216-run replay. Judge output then peaked at 7,334 tokens against an 8,000 cap, because thinking and answer share max_tokens, so the safety role now gets at least 16,000 tokens on thinking models.</p>
+      </div>
       <p>Swapping an Anthropic safety-judge model in an automated customer-support pipeline looks like changing one environment variable. Moving the judge to a newer, thinking-by-default Claude model in late November instead exposed two assumptions baked into every call: how complex a structured-output grammar the provider will compile, and how big <code>max_tokens</code> needs to be when reasoning tokens share the budget with the answer. The schema problem had to be solved before the switch; the token problem only appeared a day after it. Alongside both, I closed three smaller gaps in how judge evidence is grounded and how writer JSON gets recovered.</p>
 
       <blockquote>

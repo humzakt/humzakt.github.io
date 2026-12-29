@@ -132,6 +132,9 @@
         </div>
       </header>
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> When the embedding model behind a production RAG service was deprecated, every RAG query on the AI evaluation platform started returning 404s, and we had 48 hours to move. The migration made the model name and dimensions environment variables, added a second pgvector column with an index built CONCURRENTLY, re-embedded documents in batches of 1,000 with a commit per batch, and switched columns with a feature flag. Top-5 search results overlapped 82% on average between the old and new embeddings, and the switch finished with zero downtime and zero data loss.</p>
+        </div>
         
         <p>Our embedding model got deprecated overnight. Every RAG query in our AI evaluation platform started returning 404s. This wasn't just a feature—it was the entire platform's learning system going down. The RAG service powers continuous learning from past evaluations, similarity search for task recommendations, and context retrieval for agent prompts. We had 48 hours to migrate to a new model, re-embed all documents, and not break a single production workflow.</p>
 
@@ -199,7 +202,7 @@ WITH (lists = 100);</code></pre>
           <img src="../suit-blue-bg-480.jpg" alt="Humza Tareen" class="blog-author-img" width="56" height="56" loading="lazy" decoding="async">
           <div class="blog-author-info">
             <h4>Humza Tareen</h4>
-            <p>AI Engineer building production systems at scale. <a href="../engineering.html">View full portfolio</a></p>
+            <p>AI engineer and researcher in Islamabad, Pakistan, building production AI systems (LLM evaluation, RAG retrieval, agent pipelines). <a href="../engineering.html">View full portfolio</a></p>
           </div>
         </div>
         <div class="blog-cta">

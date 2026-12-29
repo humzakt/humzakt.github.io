@@ -121,6 +121,9 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
+      <div class="blog-summary">
+        <p><strong>In short:</strong> A cost audit of an AI video pipeline found that its Langfuse tracker had recorded $0 for its whole life: 31,321 observations across 1,315 traces, every cost field null, because cost went to the wrong key and the wrong span. The fal transport, 36.1% of one day's $1,227.51 spend, also reported $0 on every call, while a simpler cost-notes ledger had the true figure all along ($1,191.85 over the same 22-day window). A measured follow-up showed append-only continuity was 27.5% cheaper, which overturned an earlier DO-NOT-RETRY decision.</p>
+      </div>
       <p>Langfuse had ingested 31,321 observations across 1,315 traces on the main video-generation service. Every model name, every token count, every prompt label, every parent span — all correct. Every cost field: null. The dashboard that was supposed to answer "where does the money go" had never once answered it, for the entire time it had been running, and nobody had noticed because a dashboard reading $0 doesn't look broken. It looks like a quiet day.</p>
 
       <blockquote>

@@ -138,6 +138,9 @@
       </header>
 
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> dev-starter-kit (github.com/humzakt/dev-starter-kit) is a clone-and-go repository with GitHub Actions quality gates, pre-commit hooks, issue templates, an incident runbook, and instruction files for four AI coding tools (Cursor, Claude Code, Codex, GitHub Copilot) that follow the same rules CI enforces. It collects practices from production projects, including a multi-cluster AI evaluation platform on GCP. In those projects, Ruff auto-fix with commit-back in CI removed 90% of "fix formatting" follow-up commits.</p>
+        </div>
         <p>Every new project starts the same way: create a repo, write some code, realize you have no CI, no linting, no test enforcement, no issue templates. Three weeks in, you're debugging a production issue with no runbook, your AI coding assistant is generating code that doesn't follow your conventions, and half the team is committing directly to main.</p>
 
         <p>I've set up development practices across multiple production projects&mdash;from a multi-cluster AI evaluation platform on GCP to Python evaluation pipelines. The same patterns kept working: Ruff for linting with auto-fix in CI, pre-commit hooks that catch problems before they reach the remote, test coverage enforcement that posts PR comments telling you exactly which test files to create, and incident runbooks that turn 2-hour debugging sessions into 15-minute triage flows.</p>
@@ -408,7 +411,7 @@ pre-commit install
           <img src="../suit-blue-bg-480.jpg" alt="Humza Tareen" class="blog-author-img" width="56" height="56" loading="lazy" decoding="async">
           <div class="blog-author-info">
             <h4>Humza Tareen</h4>
-            <p>AI Engineer building production systems at scale. <a href="../engineering.html">View full portfolio</a></p>
+            <p>AI engineer and researcher in Islamabad, Pakistan, building production AI systems (LLM evaluation, RAG retrieval, agent pipelines). <a href="../engineering.html">View full portfolio</a></p>
           </div>
         </div>
         <div class="blog-cta">
