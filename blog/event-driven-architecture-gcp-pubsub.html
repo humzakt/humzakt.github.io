@@ -131,6 +131,9 @@
         </div>
       </header>
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> An evaluation task on our AI platform takes 5 to 30 minutes and touches six services, so it runs as six Pub/Sub phases, each retrying from its own checkpoint without the others knowing. One evaluation-events topic fans out to four consumers: the notification service, RAG sync, the analytics pipeline and the auto-eval scheduler, every production topic has a dead-letter queue with a 5-retry policy, and alerts fire on a sustained error rate above 5% rather than on single errors. The rule the post ends on: Pub/Sub for events other services may care about, Cloud Tasks for commands that must run exactly once.</p>
+        </div>
         
         <h2>Why Event-Driven?</h2>
         <p>Our AI evaluation platform has a problem that REST APIs can't solve cleanly: a single evaluation task takes 5-30 minutes, touches 6 different services, and can fail at any point.</p>

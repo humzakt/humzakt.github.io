@@ -123,7 +123,9 @@
       </div>
     </header>
     <div class="blog-content" itemprop="articleBody">
-
+      <div class="blog-summary">
+        <p><strong>In short:</strong> ai-writing-markers is an open catalogue of 87+ textual patterns linked to LLM output, in six categories, each marker backed by a public source, with a checker that runs locally and needs no dependencies. It is a self-editing aid, not an AI detector: it lists each hit and its density per 1,000 words instead of giving a probability score. The catalogue is published on Hugging Face as a CC0 dataset and a browser-only Space, and the code is on GitHub at humzakt/ai-writing-markers.</p>
+      </div>
       <p>Commercial AI detectors promise a percentage score and a verdict. Turnitin, GPTZero, and dozens of startups sell certainty to educators and employers. The problem is that certainty is fiction. Independent studies report false-positive rates from roughly 5% to over 60% on genuine human writing. Non-native English speakers and formal academic prose get flagged most often — Liang et al. (<em>Patterns</em>, 2023) showed GPT detectors are systematically biased against non-native writers.</p>
 
       <p>I built <a href="https://github.com/humzakt/ai-writing-markers">ai-writing-markers</a> as the opposite of that model: a source-backed catalogue of concrete textual patterns associated with LLM output, plus a zero-dependency checker anyone can run locally. It is a transparency and self-editing aid, not an AI detector. Every marker cites a public source. Every report says so upfront.</p>

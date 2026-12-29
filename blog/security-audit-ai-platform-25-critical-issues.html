@@ -131,6 +131,9 @@
         </div>
       </header>
       <div class="blog-content">
+        <div class="blog-summary">
+          <p><strong>In short:</strong> After six months of fast shipping, I spent two days auditing an AI evaluation platform service by service, checking five areas: input validation, authentication, secrets management, logging hygiene and architecture boundaries. The audit found SQL injection through f-strings in BigQuery queries, database passwords committed in alembic.ini, API keys printed in CI logs, three internal endpoints with no authentication and user emails in plaintext logs. The fixes moved secrets to GCP Secret Manager, enforced parameterized queries, added PII-stripping logs and auth on every endpoint, and moved rate limiting to Redis so it works across Cloud Run instances.</p>
+        </div>
         
         <p>Six months of shipping fast had created something nobody wanted to talk about: security debt. I decided to spend two days auditing the entire platform systematically. What I found was sobering.</p>
 

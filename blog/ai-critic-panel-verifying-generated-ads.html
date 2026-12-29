@@ -120,6 +120,9 @@
     </header>
 
     <div class="blog-content" itemprop="articleBody">
+      <div class="blog-summary">
+        <p><strong>In short:</strong> Every critic in an AI video-ad pipeline used to grade one frame at a time, so none of them could see that one ad showed the product as three different devices in seven seconds. Over three weeks the panel gained checks across the whole ad; the cheapest sends one contact sheet of frames to one vision call for about three cents, whatever the scene count. The post also covers critics that are wrong without raising an error: requiring all fifteen frames to clear a 97.6% per-frame bar would pass only about 69% of correct renders.</p>
+      </div>
       <p>Every critic in the main video-generation service's pipeline started with the same structural limit: it graded one picture. Is this frame composed correctly, does it contain the right product, does the person in it look right. That's a real check, and it caught real defects. It also meant an entire category of failure was, in the pipeline's own later language, <strong>structurally unaskable</strong>: is this the same physical device in every shot of the ad, is it the same person, does this cutaway actually belong on the line it's covering. A frame can be individually perfect and the ad can still be wrong in a way no single-frame critic could ever have seen.</p>
 
       <p>Building the panel of critics that closes that gap took dozens of PRs across three weeks, and the harder half of the work wasn't writing new critics — it was discovering how many ways a critic can be wrong without ever throwing an error.</p>

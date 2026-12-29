@@ -1392,3 +1392,7 @@ img { max-width: 100%; }
 .landing .resume-dropdown.open .resume-dropdown-menu {
   transform: translateX(-50%) translateY(0);
 }
+
+/* Answer-first summary at the top of blog posts */
+.blog-content .blog-summary { margin: 0 0 32px; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--bg-light); border-radius: 0 8px 8px 0; }
+.blog-content .blog-summary p { margin-bottom: 0; }
