@@ -105,13 +105,13 @@
   </nav>
 
   <main>
-  <article class="blog-post">
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title">AI Writing Markers: Building an Open Dataset and Checker on Hugging Face</h1>
+      <h1 class="blog-title" itemprop="headline">AI Writing Markers: Building an Open Dataset and Checker on Hugging Face</h1>
       <div class="blog-meta">
-        <span>By <span>Humza Tareen</span></span>
-        <time datetime="2026-07-21">July 21, 2026</time>
+        <span>By <span itemprop="author">Humza Tareen</span></span>
+        <time datetime="2026-07-21" itemprop="datePublished">July 21, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -123,7 +123,7 @@
         <span class="blog-tag">Dataset</span>
       </div>
     </header>
-    <div class="blog-content">
+    <div class="blog-content" itemprop="articleBody">
 
       <p>Commercial AI detectors promise a percentage score and a verdict. Turnitin, GPTZero, and dozens of startups sell certainty to educators and employers. The problem is that certainty is fiction. Independent studies report false-positive rates from roughly 5% to over 60% on genuine human writing. Non-native English speakers and formal academic prose get flagged most often — Liang et al. (<em>Patterns</em>, 2023) showed GPT detectors are systematically biased against non-native writers.</p>
 
