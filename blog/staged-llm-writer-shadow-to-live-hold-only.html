@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</h1>
+      <h1 class="blog-title">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-27">December 27, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>On 23 December I brought a new LLM writer into an AI customer-support pipeline for an e-commerce client. It splits drafting into stages: it plans the reply, has a judge check the plan, gathers evidence, then writes each section and has it judged and rewritten, before a final whole-reply judge and the existing safety gate. On a blind-graded replay of 39 runs, it needed edits on 21.7% of the drafts it did not hold for a person, against 24.1% for matched controls. The old writer needed edits on 41% across all 39 runs. By 27 December a cost pass had cut its spend 44% on a replay with 0 cases worse.</p>
 
       <p>The part worth writing about is how a writer that averages 13.6 model calls per reply got in front of customers without opening any new path to a bad send.</p>

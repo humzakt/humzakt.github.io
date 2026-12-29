@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role</h1>
+      <h1 class="blog-title">Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-23" itemprop="datePublished">December 23, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-23">December 23, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>On 23 December I added a test that fails the build when code contains text from the knowledge base. The first run against main found 44 spans of KB wording sitting in runtime code across 14 files. Five of them were added after the client's founder asked, on 7 December, that this stop. Nothing in CI could see them.</p>
 
       <p>The system is an AI customer-support pipeline for an e-commerce client. The client's support team owns a knowledge base of about 190 approved documents: policies, procedures and exact reply templates. The pipeline reads that KB to write replies and decide whether a reply can go out without a person. Every time code holds its own copy of a KB sentence, the support team loses the ability to change that sentence, and an edit they make can quietly break a send path.</p>

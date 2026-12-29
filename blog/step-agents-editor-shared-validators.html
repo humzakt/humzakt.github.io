@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">A Config Editor That Can't Save What the Pipeline Rejects: Hardening Step Agents</h1>
+      <h1 class="blog-title">A Config Editor That Can't Save What the Pipeline Rejects: Hardening Step Agents</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-25" itemprop="datePublished">December 25, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-25">December 25, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Between December 21 and 25, ten pull requests hardening the Step Agents editor merged into the QA branch of an enterprise workflow platform that generates RL-environment tasks. Twenty-seven more are open and in review. One more, #1974, merged on December 28 and carries the changes from #1969, #1972 and #1973. Four of the merged ten fix one kind of bug: the editor showed a green check for a setting that the pipeline would later reject or render differently.</p>
 
       <p>Step Agents is the admin editor that lets a platform or project change the prompts, tools, limits and packaging files of the LLM agents that build each task. A QA audit of it (22 issues) came back with test cases where the editor and the pipeline disagreed. All of this is on the QA branch only. Step Agents configuration is not on the production branch yet, so none of it is in production.</p>

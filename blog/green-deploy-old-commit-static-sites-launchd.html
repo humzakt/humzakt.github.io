@@ -103,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline</h1>
+      <h1 class="blog-title">The Deploy That Went Green and Shipped the Old Commit: Running Three Static Sites and a Laptop Pipeline</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-27">December 27, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Three static sites are live on their own domains: pramscope.com (baby gear), spotternotes.com (home gym gear) and outagespecs.com (portable power stations). Between them they list 74 URLs in their sitemaps today. Since 21 December the deploy workflow has run 85 times: 80 green, 3 cancelled, 2 failed. Since the 18:30 slot on 23 December the content pipeline has run on schedule 12 times in a row, three times a day, on a laptop.</p>
 
       <p>The numbers look calm. Getting there took one deploy that reported success and shipped the previous commit, and a scheduled job that had never run at all.</p>
