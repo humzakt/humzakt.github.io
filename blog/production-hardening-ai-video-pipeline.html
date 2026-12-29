@@ -37,11 +37,12 @@
     "headline": "Production Hardening an AI Video Pipeline: Retries, Fallbacks, and Crash Guards",
     "description": "How I hardened a multi-provider AI video pipeline against transient outages, model failures, process crashes, schema nulls, and local dev networking — across five focused PRs.",
     "image": "https://humzatareen.com/blog/og/production-hardening-ai-video-pipeline.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-06-28",
     "dateModified": "2026-06-28",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/production-hardening-ai-video-pipeline.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/production-hardening-ai-video-pipeline.html"},
+    "url": "https://humzatareen.com/blog/production-hardening-ai-video-pipeline.html",
     "keywords": ["Production Hardening", "TypeScript", "AI Pipeline", "Reliability", "Error Handling", "Retries"],
     "articleSection": "ML / AI"
   }
@@ -104,13 +105,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Production Hardening an AI Video Pipeline: Retries, Fallbacks, and Crash Guards</h1>
+      <h1 class="blog-title">Production Hardening an AI Video Pipeline: Retries, Fallbacks, and Crash Guards</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-06-28" itemprop="datePublished">June 28, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-06-28">June 28, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -122,7 +123,7 @@
         <span class="blog-tag">Retries</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>The video generation platform I work on orchestrates a long chain of AI calls — a video generation provider for clip rendering, Claude for scene planning, ElevenLabs for voiceover — into finished ad creatives. When every provider was healthy, the pipeline worked. When they were not, it failed quietly: a ten-minute backend outage burned through all retries, an unhandled promise rejection took down the Next.js server with a 502 and no stack trace, and a null optional field from Claude crashed plan validation before a single clip was generated.</p>
 

@@ -35,11 +35,12 @@
     "headline": "Guardrails for an AI Presenter: Spend Gates, Wasted Renders, and Logs a Redeploy Wipes",
     "description": "Eight PRs closing out a QA pass on an AI presenter tool: a flaky call that silently disarmed a spend gate, an aspect-ratio bug that reproduced on every run, paying to render pixels and then binning them, and diagnostic logs that a routine redeploy erased.",
     "image": "https://humzatareen.com/blog/og/presenter-generation-guardrails.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-09",
     "dateModified": "2026-08-09",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/presenter-generation-guardrails.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/presenter-generation-guardrails.html"},
+    "url": "https://humzatareen.com/blog/presenter-generation-guardrails.html",
     "keywords": ["AI Presenters", "Reliability", "Cost Engineering", "Observability"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Guardrails for an AI Presenter: Spend Gates, Wasted Renders, and Logs a Redeploy Wipes</h1>
+      <h1 class="blog-title">Guardrails for an AI Presenter: Spend Gates, Wasted Renders, and Logs a Redeploy Wipes</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-09" itemprop="datePublished">August 9, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-09">August 9, 2026</time>
         <span>· 8 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Presenter Generation renders an AI avatar delivering a script — cartoon or realistic, lip-synced, aspect-ratio aware. A test pass from a teammate flagged two problems from two real runs. What actually shipped across the next eight PRs was closer to a forensic audit: read the job-state and log files each failed run had left on disk, trust nothing that wasn't directly measurable from them, and follow each finding to whatever it actually was rather than the first plausible explanation.</p>
 
       <blockquote>

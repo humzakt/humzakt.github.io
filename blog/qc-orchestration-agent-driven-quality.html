@@ -37,11 +37,12 @@
     "headline": "QC Orchestration: Integrating Agent-Driven Quality Checks into a Review Pipeline",
     "description": "How I built a QC orchestration service that dispatches to external AI quality agents for automated validation before human review, with signed webhooks, Cloud Tasks workers, and config-driven step configuration.",
     "image": "https://humzatareen.com/blog/og/qc-orchestration-agent-driven-quality.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-06-28",
     "dateModified": "2026-06-28",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/qc-orchestration-agent-driven-quality.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/qc-orchestration-agent-driven-quality.html"},
+    "url": "https://humzatareen.com/blog/qc-orchestration-agent-driven-quality.html",
     "keywords": ["QC Orchestration", "TypeScript", "Webhooks", "Cloud Tasks", "State Machine", "Quality Assurance"],
     "articleSection": "ML / AI"
   }
@@ -104,13 +105,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">QC Orchestration: Integrating Agent-Driven Quality Checks into a Review Pipeline</h1>
+      <h1 class="blog-title">QC Orchestration: Integrating Agent-Driven Quality Checks into a Review Pipeline</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-06-28" itemprop="datePublished">June 28, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-06-28">June 28, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -122,7 +123,7 @@
         <span class="blog-tag">Quality Assurance</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>The platform I work on routes training tasks through a trainer review gate before they enter the corpus. For a long time, that gate was entirely manual: a human reviewer looked at the work and clicked approve or reject. There were no automated quality checks. Reviewers caught obvious structural problems, but the process was slow, inconsistent, and entirely dependent on human attention at every submission.</p>
 

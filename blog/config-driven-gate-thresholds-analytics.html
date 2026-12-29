@@ -35,11 +35,12 @@
     "headline": "Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline",
     "description": "Replacing a hardcoded pass/fail bar with per-category, admin-editable thresholds for an enterprise review pipeline's QC gates, a stack rebuilt from scratch after a merge-gate wall, and the analytics layer built alongside it.",
     "image": "https://humzatareen.com/blog/og/config-driven-gate-thresholds-analytics.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-10-12",
     "dateModified": "2026-10-12",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/config-driven-gate-thresholds-analytics.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/config-driven-gate-thresholds-analytics.html"},
+    "url": "https://humzatareen.com/blog/config-driven-gate-thresholds-analytics.html",
     "keywords": ["Enterprise Platform", "Admin Tooling", "Observability", "TypeScript"],
     "articleSection": "Infrastructure"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline</h1>
+      <h1 class="blog-title">Config-Driven Gate Thresholds and an Analytics Layer for an Enterprise Review Pipeline</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-10-12" itemprop="datePublished">October 12, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-10-12">October 12, 2026</time>
         <span>· 10 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>On the enterprise workflow platform, two separate quality gates — External QC and Final Review — both decided pass or fail off a single hardcoded bar. Every category of feedback a verifier could raise (task design, source data, prompt, verifiers, golden data) was judged against the same binary cutoff, and the two gates had no way to disagree with each other even when the work they were reviewing called for it. AGT-1774 replaced that with per-category, admin-editable thresholds for both gates independently. The feature itself is a month of work. What makes it worth writing about is that it got built twice — once as four separate PRs, and then again, from scratch, as a five-PR stack, because the first version hit a wall that had nothing to do with the code.</p>
 
       <blockquote>

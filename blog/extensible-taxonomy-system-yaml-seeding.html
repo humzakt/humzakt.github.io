@@ -39,11 +39,12 @@
     "headline": "From Fixed Levels to L(n): Building an Extensible Taxonomy System",
     "description": "How I replaced a rigid two-level sector/occupation taxonomy with an L(n) extensible type system, YAML version-gated seeding, GCS compare-and-swap storage, a full admin tree editor, and backward-compatible API adapters — without breaking existing pipeline consumers.",
     "image": "https://humzatareen.com/blog/og/extensible-taxonomy-system-yaml-seeding.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-06-12",
     "dateModified": "2026-06-12",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/extensible-taxonomy-system-yaml-seeding.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/extensible-taxonomy-system-yaml-seeding.html"},
+    "url": "https://humzatareen.com/blog/extensible-taxonomy-system-yaml-seeding.html",
     "keywords": ["Taxonomy", "TypeScript", "YAML", "GCS", "Zod", "React", "Admin UI", "Next.js"],
     "articleSection": "Infrastructure"
   }
@@ -106,13 +107,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">From Fixed Levels to L(n): Building an Extensible Taxonomy System</h1>
+      <h1 class="blog-title">From Fixed Levels to L(n): Building an Extensible Taxonomy System</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-06-12" itemprop="datePublished">June 12, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-06-12">June 12, 2026</time>
         <span>· 9 min read</span>
       </div>
       <div class="blog-tags">
@@ -125,7 +126,7 @@
         <span class="blog-tag">Admin UI</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>The platform I work on generates training data through AI agents. Every run is scoped to a domain taxonomy — the sector, the kind of work, the function within that work — so agents know what kind of task to produce and evaluators know how to score it. When I joined the project, that taxonomy was a hardcoded two-level hierarchy: <strong>Sector</strong> and <strong>Occupation</strong>. It worked for the first wave of use cases. It did not survive contact with scale.</p>
 

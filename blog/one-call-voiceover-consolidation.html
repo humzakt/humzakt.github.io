@@ -35,11 +35,12 @@
     "headline": "From J/L-Cuts to One Call: Consolidating a Video Pipeline's Voiceover Path",
     "description": "Moving an AI video pipeline from fifteen independent voice-synthesis calls stitched together to one continuous take, and the string of measurement bugs found proving it actually worked.",
     "image": "https://humzatareen.com/blog/og/one-call-voiceover-consolidation.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-26",
     "dateModified": "2026-08-26",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/one-call-voiceover-consolidation.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/one-call-voiceover-consolidation.html"},
+    "url": "https://humzatareen.com/blog/one-call-voiceover-consolidation.html",
     "keywords": ["Voice AI", "Audio Engineering", "Video Generation", "TypeScript"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">From J/L-Cuts to One Call: Consolidating a Video Pipeline's Voiceover Path</h1>
+      <h1 class="blog-title">From J/L-Cuts to One Call: Consolidating a Video Pipeline's Voiceover Path</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-26" itemprop="datePublished">August 26, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-26">August 26, 2026</time>
         <span>· 10 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>The main video-generation service used to build a voiceover the way you'd cut a rough assembly on a timeline: synthesize each scene's line as its own isolated take, then stitch fifteen separate clips together and hope the seams don't show. They showed. "Concatenating fifteen performances does not produce one performance" is the line that started this arc, and it's exactly right — each of those takes was an 80-to-120-character request sitting inside the voice vendor's own documented sub-250-character instability zone, and a fifteen-scene ad meant fifteen chances for the voice to shift pitch, pace, or phrasing between cuts. The fix sounds simple: synthesize the whole script in one call instead. Getting there correctly took roughly eighteen PRs, because almost nothing downstream had been built assuming audio could work that way.</p>
 
       <blockquote>

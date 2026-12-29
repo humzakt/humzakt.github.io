@@ -36,11 +36,12 @@
     "headline": "Seam-Free Video Splicing: Grade-Match, End-Frame Interpolation, and Karaoke Captions",
     "description": "A technical deep-dive on deterministic grade-match colour transfer, end-frame interpolation for smooth cut-backs, and word-level karaoke captions — the splice repair stack for AI-generated video sections.",
     "image": "https://humzatareen.com/blog/og/seam-free-video-splicing-grade-match.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-07-27",
     "dateModified": "2026-07-27",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/seam-free-video-splicing-grade-match.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/seam-free-video-splicing-grade-match.html"},
+    "url": "https://humzatareen.com/blog/seam-free-video-splicing-grade-match.html",
     "keywords": ["FFmpeg", "Video Processing", "Computer Vision", "Color Science", "TypeScript"],
     "articleSection": "Infrastructure"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Seam-Free Video Splicing: Grade-Match, End-Frame Interpolation, and Karaoke Captions</h1>
+      <h1 class="blog-title">Seam-Free Video Splicing: Grade-Match, End-Frame Interpolation, and Karaoke Captions</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-07-27" itemprop="datePublished">July 27, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-07-27">July 27, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +121,7 @@
         <span class="blog-tag">TypeScript</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>Splicing AI-generated sections into existing video is easy. Making the splice invisible is not. When Variant Multiplier swaps a body section or Hook Machine stitches a generated opener onto A-roll, the viewer's eye catches the cut — a colour temperature shift, a brightness jump, a frame where motion stutters. This post covers the three techniques that repair those seams: deterministic grade-match, end-frame interpolation, and word-level karaoke captions.</p>
 

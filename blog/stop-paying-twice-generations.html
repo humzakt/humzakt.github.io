@@ -35,11 +35,12 @@
     "headline": "Stop Paying Twice: Hardening a Reframing Tool's Generation-Collection Sweep",
     "description": "A background sweep meant to collect vendor generations a reframing tool had already paid for turned out to have the same class of bugs as the pipeline it was auditing — including being structurally unable to see the one case it was built for.",
     "image": "https://humzatareen.com/blog/og/stop-paying-twice-generations.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-10-12",
     "dateModified": "2026-10-12",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/stop-paying-twice-generations.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/stop-paying-twice-generations.html"},
+    "url": "https://humzatareen.com/blog/stop-paying-twice-generations.html",
     "keywords": ["Cost Engineering", "Reliability", "AI Video", "Video Rendering"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Stop Paying Twice: Hardening a Reframing Tool's Generation-Collection Sweep</h1>
+      <h1 class="blog-title">Stop Paying Twice: Hardening a Reframing Tool's Generation-Collection Sweep</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-10-12" itemprop="datePublished">October 12, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-10-12">October 12, 2026</time>
         <span>· 11 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>A vendor error called <code>VendorQueuedTooLong</code> carried a comment that read, in effect: "nothing was rendered, so resubmitting is free." The reframing tool's render pipeline believed that comment and acted on it every time a generation sat in queue too long. Both halves of the claim were false, and they cost real money. The vendor pre-charges at submission time and only refunds a generation that reaches a documented <code>failed</code> state — and the "abandoned" generations weren't failing. Twelve for twelve of the ones this exact error killed in production had actually reached <code>completed</code> at the vendor, sitting there, paid for, with nobody ever coming back to collect them.</p>
 
       <p>That discovery is where a 27-PR arc started: build a background sweep that finds generations the vendor has already billed for and reclaims them instead of quietly resubmitting and paying twice. What makes this cluster worth a post of its own isn't the sweep's existence — it's that the sweep itself turned out to need the same scrutiny as the pipeline it was auditing, right down to a defect that made it structurally blind to its own primary use case.</p>

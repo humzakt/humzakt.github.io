@@ -23,31 +23,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Humza Tareen",
-      "url": "https://humzatareen.com/research.html",
-      "image": "https://humzatareen.com/suit-blue-bg.jpg",
-      "jobTitle": "AI Researcher",
-      "description": "AI researcher with IEEE-published work in explainable deep learning for medical imaging. Seeking PhD opportunities.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Islamabad",
-        "addressCountry": "PK"
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://humzatareen.com/research.html#profilepage",
+        "url": "https://humzatareen.com/research.html",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://humzatareen.com/#person",
+          "name": "Humza Tareen",
+          "url": "https://humzatareen.com/",
+          "image": "https://humzatareen.com/suit-blue-bg.jpg",
+          "jobTitle": "AI Researcher",
+          "description": "AI researcher with IEEE-published work in explainable deep learning for medical imaging. Seeking PhD opportunities.",
+          "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"},
+          "alumniOf": {"@type": "CollegeOrUniversity", "name": "National University of Sciences and Technology (NUST)"},
+          "sameAs": ["https://www.linkedin.com/in/humzakt", "https://github.com/humzakt", "https://medium.com/@humzakt", "https://dev.to/humzakt"]
+        }
       },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "National University of Sciences and Technology (NUST)"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/humzakt",
-        "https://github.com/humzakt",
-        "https://medium.com/@humzakt",
-        "https://dev.to/humzakt",
-        "https://ieeexplore.ieee.org/document/11253669"
-      ]
-    }
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://ieeexplore.ieee.org/document/11253669",
+        "name": "OptiGuard: Generalized, Attention-Driven & Explainable Glaucoma Classification",
+        "url": "https://ieeexplore.ieee.org/document/11253669",
+        "datePublished": "2025",
+        "author": [{"@type": "Person", "name": "Syed Safi Ullah Shah"}, {"@type": "Person", "name": "Muhammad Huzaifa"}, {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen"}, {"@type": "Person", "name": "Muhammad Naseer Bajwa"}],
+        "description": "47th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC), 2025"
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -389,11 +392,11 @@
     <h3 style="color: var(--heading); font-size: 20px; font-weight: 600; margin-bottom: 24px; margin-top: 40px;" class="fade-in">Certifications</h3>
     <div class="cert-grid fade-in">
       <div class="cert-card">
-        <img src="https://cdn.simpleicons.org/coursera/64ffda" alt="Coursera" class="cert-logo">
+        <img src="https://cdn.simpleicons.org/coursera/64ffda" alt="Coursera" class="cert-logo" width="28" height="28" loading="lazy" decoding="async">
         <span><a href="https://www.coursera.org/account/accomplishments/certificate/H7PYL2NP8XBB" target="_blank" rel="noopener noreferrer" style="color: inherit;">Machine Learning with Python</a></span>
       </div>
       <div class="cert-card">
-        <img src="https://cdn.simpleicons.org/coursera/64ffda" alt="Coursera" class="cert-logo">
+        <img src="https://cdn.simpleicons.org/coursera/64ffda" alt="Coursera" class="cert-logo" width="28" height="28" loading="lazy" decoding="async">
         <span><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/WFA6WFXMYBUU" target="_blank" rel="noopener noreferrer" style="color: inherit;">Applied Data Science Specialization</a></span>
       </div>
       <div class="cert-card">

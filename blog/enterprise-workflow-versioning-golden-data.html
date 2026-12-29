@@ -35,11 +35,12 @@
     "headline": "Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline",
     "description": "Replacing claim-time draft clearing with source-preserving roll-forward versioning in an enterprise AI training-data review pipeline, the navigation and lineage bugs it introduced, and a real race condition in concurrent golden-data forking during QC rework.",
     "image": "https://humzatareen.com/blog/og/enterprise-workflow-versioning-golden-data.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-09-21",
     "dateModified": "2026-09-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/enterprise-workflow-versioning-golden-data.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/enterprise-workflow-versioning-golden-data.html"},
+    "url": "https://humzatareen.com/blog/enterprise-workflow-versioning-golden-data.html",
     "keywords": ["Enterprise Platform", "Data Versioning", "TypeScript", "Distributed Systems"],
     "articleSection": "Infrastructure"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline</h1>
+      <h1 class="blog-title">Roll-Forward Versioning and Concurrent Golden-Data Forks in an Enterprise Review Pipeline</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-09-21" itemprop="datePublished">September 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-09-21">September 21, 2026</time>
         <span>· 9 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>On the enterprise workflow platform, a task moving through review can be claimed, released, reworked, and re-claimed by a different reviewer — sometimes several times before it's done. The original design cleared a reviewer's draft state the moment a claim was released, on the theory that a fresh claimant should start clean. In an auditable training-data pipeline, that theory is wrong: clearing state destroys exactly the record you need when something needs to be traced back later. AGT-1431 replaced claim-time draft clearing with roll-forward versioning — release moves the task forward to a new version rather than erasing what was there. That one architectural change is small to describe and took the rest of the month to get right.</p>
 
       <blockquote>

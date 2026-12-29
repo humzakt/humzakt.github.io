@@ -35,11 +35,12 @@
     "headline": "Four Stops Instead of Thirty: Rebuilding the Dashboard and Retiring Hand-Rolled UI",
     "description": "A month-long UI rebuild for an AI ad-video pipeline: collapsing thirty review-gate stops to four while keeping the ones that gate real spend, a dashboard reorganized around what needs a person versus what's merely recent, and eight hand-rolled component shapes retired into a shared design system.",
     "image": "https://humzatareen.com/blog/og/dashboard-design-system-consolidation.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-09-21",
     "dateModified": "2026-09-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/dashboard-design-system-consolidation.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/dashboard-design-system-consolidation.html"},
+    "url": "https://humzatareen.com/blog/dashboard-design-system-consolidation.html",
     "keywords": ["Frontend Engineering", "UX", "React", "Design Systems"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Four Stops Instead of Thirty: Rebuilding the Dashboard and Retiring Hand-Rolled UI</h1>
+      <h1 class="blog-title">Four Stops Instead of Thirty: Rebuilding the Dashboard and Retiring Hand-Rolled UI</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-09-21" itemprop="datePublished">September 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-09-21">September 21, 2026</time>
         <span>· 11 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>An editor's real complaint about the main video-generation service's internal tool wasn't any single bug. It was the shape of using it: thirty confirmation stops on an attended run, a dashboard that buried the one thing you actually owed a click against three finished runs above it, and six different hand-rolled versions of a toggle scattered across screens that had each been built under deadline by whoever needed one that week. Over roughly thirty-five PRs across a month, the fix wasn't a redesign in the usual sense — it was systematically finding every place the tool disagreed with itself and picking one answer.</p>
 
       <blockquote>

@@ -35,11 +35,12 @@
     "headline": "Pin One Hook Into Every Variant: Fixing a Hook-Management Builder",
     "description": "Eight PRs fixing an ad-variant export tool: a naming bug that made every lead vanish from its own library, pinning a hook across a whole batch instead of clip by clip, and an audit that found a green test suite that had never actually run.",
     "image": "https://humzatareen.com/blog/og/speedup-export-hook-management.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-09-21",
     "dateModified": "2026-09-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/speedup-export-hook-management.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/speedup-export-hook-management.html"},
+    "url": "https://humzatareen.com/blog/speedup-export-hook-management.html",
     "keywords": ["Frontend Engineering", "Video Production", "TypeScript", "UX"],
     "articleSection": "Software Engineering"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Pin One Hook Into Every Variant: Fixing a Hook-Management Builder</h1>
+      <h1 class="blog-title">Pin One Hook Into Every Variant: Fixing a Hook-Management Builder</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-09-21" itemprop="datePublished">September 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-09-21">September 21, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>The ad-variant export tool exists to reassemble sped-up ad variants with a swappable opening "hook" — an editor picks a fast-cut visual, pairs it against a library of alternate hooks, and the tool builds every combination as its own export. Eight PRs over three weeks fixed it from "editors keep reporting the same class of bug in different clothes" to something closer to what they'd actually asked for — and the most interesting finding wasn't a UI bug at all, it was a test suite that had been silently asserting nothing for months.</p>
 
       <blockquote>

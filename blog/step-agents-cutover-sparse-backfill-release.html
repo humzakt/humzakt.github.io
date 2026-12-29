@@ -35,11 +35,12 @@
     "headline": "Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance",
     "description": "How a 332-file configurable step-agents release was merged into a shared QA branch: three stacked PRs folded into one verified commit, a repair-rule backfill rewritten so projects keep inheriting platform defaults, a write-frozen runbook, and preview migrations moved to private TCP.",
     "image": "https://humzatareen.com/blog/og/step-agents-cutover-sparse-backfill-release.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-12-18",
     "dateModified": "2026-12-18",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html"},
+    "url": "https://humzatareen.com/blog/step-agents-cutover-sparse-backfill-release.html",
     "keywords": ["Enterprise Platform", "Database Migrations", "Release Engineering", "PostgreSQL"],
     "articleSection": "Infrastructure"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance</h1>
+      <h1 class="blog-title">Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-12-18" itemprop="datePublished">December 18, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-18">December 18, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>On December 17 the configurable Step Agents work was merged into the QA branch of an enterprise workflow platform that generates RL-environment tasks. It went out as one pull request, #1836: 332 files, about 24,700 lines added and 3,600 removed. It carried a settings API, a pipeline that freezes its settings per task version, a new admin editor, and two database migrations that moved the old repair toggles into the new configuration. Before merge, 4,253 app tests passed (and a 931-test integration run passed after the final update from the QA branch), along with 2,477 backend tests and the full migration chain on a fresh PostgreSQL.</p>
 
       <p>This post is about the last stretch: getting a config cutover that size into a shared environment without changing what any project ran, and the bug in my own migration that would have quietly cut projects off from their platform defaults.</p>

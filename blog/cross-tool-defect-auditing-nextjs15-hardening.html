@@ -36,11 +36,12 @@
     "headline": "Systematic Cross-Tool Defect Auditing and Next.js 15 Middleware Hardening",
     "description": "How systematically auditing sibling codebases and fixing Next.js 15 route handler gotchas eliminated 14 shared defects across video tools.",
     "image": "https://humzatareen.com/blog/og/cross-tool-defect-auditing-nextjs15-hardening.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-03",
     "dateModified": "2026-08-03",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/cross-tool-defect-auditing-nextjs15-hardening.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/cross-tool-defect-auditing-nextjs15-hardening.html"},
+    "url": "https://humzatareen.com/blog/cross-tool-defect-auditing-nextjs15-hardening.html",
     "keywords": ["Next.js", "Architecture", "Code Audit", "Software Quality"],
     "articleSection": "Production Engineering"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Systematic Cross-Tool Defect Auditing and Next.js 15 Middleware Hardening</h1>
+      <h1 class="blog-title">Systematic Cross-Tool Defect Auditing and Next.js 15 Middleware Hardening</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-03" itemprop="datePublished">August 3, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-03">August 3, 2026</time>
         <span>· 8 min read</span>
       </div>
       <div class="blog-tags">
@@ -121,7 +122,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>When a product suite grows through sibling tools, defects rarely stay isolated. A bug fixed in one app is often a search query away from another copy in a neighboring app: same route pattern, same provider wrapper, same picker component, same stale state assumption. The August maintenance pass across the AI ad/video tools turned that observation into a deliberate audit workflow.</p>
 
       <p>The anchor PR was #222 (<code>fix/port-presenter-and-variant-multiplier-fixes</code>) in the main video-generation service: fourteen defects ported from two sibling tools, audited rather than assumed. Minutes later, PR #223 (<code>fix/upload-body-size-key-for-next-15</code>) handled a separate framework gotcha where the upload body-size cap lived under a config key Next.js 15 ignored. Together they are a useful pattern: treat every root-cause fix as a prompt to audit the fleet, and treat every framework upgrade as a contract review, not a version bump.</p>

@@ -36,11 +36,12 @@
     "headline": "Post-Launch Audit: 20 PRs and 12 Fixes in 48 Hours",
     "description": "How I ran a systematic 48-hour post-launch audit on an AI video platform — triaging reliability regressions, UX leaks, and data honesty issues across 20 PRs batched by theme, with every fix recorded in a living roadmap doc.",
     "image": "https://humzatareen.com/blog/og/post-launch-audit-20-prs-48-hours.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-07-06",
     "dateModified": "2026-07-06",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/post-launch-audit-20-prs-48-hours.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/post-launch-audit-20-prs-48-hours.html"},
+    "url": "https://humzatareen.com/blog/post-launch-audit-20-prs-48-hours.html",
     "keywords": ["Production Engineering", "Post-Launch", "Reliability", "UX", "TypeScript"],
     "articleSection": "Production Engineering"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Post-Launch Audit: 20 PRs and 12 Fixes in 48 Hours</h1>
+      <h1 class="blog-title">Post-Launch Audit: 20 PRs and 12 Fixes in 48 Hours</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-07-06" itemprop="datePublished">July 6, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-07-06">July 6, 2026</time>
         <span>· 8 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +121,7 @@
         <span class="blog-tag">TypeScript</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>We launched the operator portal for the AI video ad generation platform on a Thursday. By Saturday morning, real users had surfaced twelve distinct issues — some broken, some confusing, some quietly leaking the wrong data into the UI. I shipped twenty pull requests in forty-eight hours, batched by theme, and recorded every fix in a living roadmap document with shipped/planned status flips.</p>
 

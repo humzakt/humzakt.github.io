@@ -36,11 +36,12 @@
     "headline": "Streaming AI-Generated Video from Cloud Storage to Browser",
     "description": "How I replaced in-memory buffering with Range-request streaming from Google Drive through Next.js route handlers — plus index-first run history and Safari black-video fixes for 500MB+ AI renders.",
     "image": "https://humzatareen.com/blog/og/streaming-ai-video-cloud-storage.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-07-06",
     "dateModified": "2026-07-06",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/streaming-ai-video-cloud-storage.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/streaming-ai-video-cloud-storage.html"},
+    "url": "https://humzatareen.com/blog/streaming-ai-video-cloud-storage.html",
     "keywords": ["Performance", "Cloud Storage", "Streaming", "TypeScript", "Next.js"],
     "articleSection": "Performance"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Streaming AI-Generated Video from Cloud Storage to Browser</h1>
+      <h1 class="blog-title">Streaming AI-Generated Video from Cloud Storage to Browser</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-07-06" itemprop="datePublished">July 6, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-07-06">July 6, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +121,7 @@
         <span class="blog-tag">Next.js</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>A finished AI-generated ad on the video generation platform I work on is not a lightweight asset. A twelve-scene stitch with captions, mixed audio, and color grade routinely hits 500MB–1.2GB. Per-scene clips before stitch are 20–80MB each. The portal needs to preview these in the browser, export them for download, and serve them during active generation — all while artifacts live in Google Drive, not on the application server's local disk.</p>
 

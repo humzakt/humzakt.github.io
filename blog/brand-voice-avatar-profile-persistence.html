@@ -35,11 +35,12 @@
     "headline": "A Brand's Voice Becomes Persistent: Avatar Profiles Instead of Per-Run Re-Supply",
     "description": "Splitting a video pipeline's brand identity from its per-run reference: a persistent voice profile, a route built on purpose instead of a thin forwarder, and an avatar client that shipped deliberately without a feature flag.",
     "image": "https://humzatareen.com/blog/og/brand-voice-avatar-profile-persistence.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-26",
     "dateModified": "2026-08-26",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/brand-voice-avatar-profile-persistence.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/brand-voice-avatar-profile-persistence.html"},
+    "url": "https://humzatareen.com/blog/brand-voice-avatar-profile-persistence.html",
     "keywords": ["Voice AI", "AI Presenters", "Product Engineering", "TypeScript"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">A Brand's Voice Becomes Persistent: Avatar Profiles Instead of Per-Run Re-Supply</h1>
+      <h1 class="blog-title">A Brand's Voice Becomes Persistent: Avatar Profiles Instead of Per-Run Re-Supply</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-26" itemprop="datePublished">August 26, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-26">August 26, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>The main video-generation service builds each run from a reference video — a "swipe link" that supplies structure: cut positions, shot length, motion arcs, pacing. That reference was also, by accident, supplying the brand's voice, because nothing else in the pipeline had ever been asked to. Every generation re-derived what the brand sounded like from whatever video happened to be swiped that day. A VE lead's ask made the gap explicit: recreate a brand's style once, and stop re-feeding a swipe link that voice on every single run.</p>
 
       <blockquote>

@@ -37,11 +37,12 @@
     "headline": "PSX Investor: A FastAPI Tool for Disciplined Stock Investing on the Pakistan Stock Exchange",
     "description": "How a local FastAPI app pulls live PSX prices, computes whole-share buy plans for a Shariah/KMI30 portfolio, and keeps personal finance data on your machine — with resilient price fetching and no frontend build step.",
     "image": "https://humzatareen.com/blog/og/psx-investor-fastapi-stock-tool.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-07-21",
     "dateModified": "2026-07-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/psx-investor-fastapi-stock-tool.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/psx-investor-fastapi-stock-tool.html"},
+    "url": "https://humzatareen.com/blog/psx-investor-fastapi-stock-tool.html",
     "keywords": ["FastAPI", "Python", "Finance", "Open Source", "PSX", "API Design"],
     "articleSection": "Infrastructure"
   }
@@ -104,13 +105,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">PSX Investor: A FastAPI Tool for Disciplined Stock Investing on the Pakistan Stock Exchange</h1>
+      <h1 class="blog-title">PSX Investor: A FastAPI Tool for Disciplined Stock Investing on the Pakistan Stock Exchange</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-07-21" itemprop="datePublished">July 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-07-21">July 21, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -122,7 +123,7 @@
         <span class="blog-tag">API Design</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>Every month I invest a fixed PKR amount into a Shariah-compliant portfolio aligned with the KMI30 index. The discipline is simple: same amount, same target weights, buy whole shares only. The execution is not. I was opening a spreadsheet, looking up twelve tickers on the PSX data portal, dividing PKR 50,000 by each live price, flooring to whole shares, summing the costs, and manually checking that leftover cash was acceptable. One mistyped price or forgotten ticker skewed the allocation for the month.</p>
 

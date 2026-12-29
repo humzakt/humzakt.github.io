@@ -36,11 +36,12 @@
     "headline": "Voice Pipeline Economics: Double-Billing, a Backwards Ladder, and a Lexicon That Never Reached the Voice",
     "description": "Auditing a video generation voice pipeline: billing what vendors actually charge, a budget/quality SKU ladder that opened backwards, content-keyed voiceover caching, and a pronunciation dictionary nobody could hear.",
     "image": "https://humzatareen.com/blog/og/voice-pipeline-billing-lipsync-kling-v3.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-09",
     "dateModified": "2026-08-09",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/voice-pipeline-billing-lipsync-kling-v3.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/voice-pipeline-billing-lipsync-kling-v3.html"},
+    "url": "https://humzatareen.com/blog/voice-pipeline-billing-lipsync-kling-v3.html",
     "keywords": ["Voice AI", "Kling", "Lip Sync", "Cost Engineering", "TypeScript"],
     "articleSection": "ML / AI"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Voice Pipeline Economics: Double-Billing, a Backwards Ladder, and a Lexicon That Never Reached the Voice</h1>
+      <h1 class="blog-title">Voice Pipeline Economics: Double-Billing, a Backwards Ladder, and a Lexicon That Never Reached the Voice</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-09" itemprop="datePublished">August 9, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-09">August 9, 2026</time>
         <span>· 9 min read</span>
       </div>
       <div class="blog-tags">
@@ -121,7 +122,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>Every AI video pipeline eventually has to answer an unglamorous question: what did we actually pay for that clip? On the main video-generation service, the answer for months had been "a hardcoded constant." That's fine until the vendor changes its own pricing, or a code path pays for the same synthesis twice, or a voice engine mints a clone, bills for it, and never sends it downstream. Over a ten-PR run I audited and rebuilt the voice and lip-sync pipeline from the billing layer up, then used the vendor's own SKU tiers to cut cost 7x without touching output quality.</p>
 
       <blockquote>

@@ -35,11 +35,12 @@
     "headline": "Making the Swipe Follow Its Reference: Placement, Timing, Color, and Multi-Shot Bundling",
     "description": "A month of editor complaints that a swiped AI ad no longer matched its reference — traced through a three-layer role-casting bug, a word budget measured in the wrong voice, a color pipeline reading RGB as GBR, and a multi-shot bundle the planner had been computing and discarding for two weeks.",
     "image": "https://humzatareen.com/blog/og/reference-fidelity-swipe-fixes.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-26",
     "dateModified": "2026-08-26",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/reference-fidelity-swipe-fixes.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/reference-fidelity-swipe-fixes.html"},
+    "url": "https://humzatareen.com/blog/reference-fidelity-swipe-fixes.html",
     "keywords": ["AI Video", "Video Generation", "Color Grading", "TypeScript"],
     "articleSection": "ML / AI"
   }
@@ -102,13 +103,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Making the Swipe Follow Its Reference: Placement, Timing, Color, and Multi-Shot Bundling</h1>
+      <h1 class="blog-title">Making the Swipe Follow Its Reference: Placement, Timing, Color, and Multi-Shot Bundling</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-26" itemprop="datePublished">August 26, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-26">August 26, 2026</time>
         <span>· 11 min read</span>
       </div>
       <div class="blog-tags">
@@ -119,7 +120,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>A "swipe" on the main video-generation service takes a reference ad and reproduces its structure — cuts, pacing, who's on camera when, where the product shows up — with new creative underneath. An editor's review of an early August run put it plainly: "the previous swipe pipeline beautifully replicated the scenes as per the original swiped video… now we are not even replicating the scenes." That one sentence opened a monthlong arc of thirty-odd PRs, because "doesn't replicate the reference" turned out to be four or five independent defects wearing the same coat, each one only visible once the others were peeled back.</p>
 
       <blockquote>

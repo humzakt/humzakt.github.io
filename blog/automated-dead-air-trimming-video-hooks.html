@@ -36,11 +36,12 @@
     "headline": "Automated Dead-Air Trimming: Cleaning Up Leading Silence in Short-Form Video Hooks",
     "description": "How building an automated audio-visual silence detector and FFmpeg trimming engine eliminated leading dead air in 3-second AI ad openers.",
     "image": "https://humzatareen.com/blog/og/automated-dead-air-trimming-video-hooks.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-08-03",
     "dateModified": "2026-08-03",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/automated-dead-air-trimming-video-hooks.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/automated-dead-air-trimming-video-hooks.html"},
+    "url": "https://humzatareen.com/blog/automated-dead-air-trimming-video-hooks.html",
     "keywords": ["FFmpeg", "Audio Processing", "Silence Detection", "AI Video"],
     "articleSection": "ML / AI"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Automated Dead-Air Trimming: Cleaning Up Leading Silence in Short-Form Video Hooks</h1>
+      <h1 class="blog-title">Automated Dead-Air Trimming: Cleaning Up Leading Silence in Short-Form Video Hooks</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-08-03" itemprop="datePublished">August 3, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-08-03">August 3, 2026</time>
         <span>· 7 min read</span>
       </div>
       <div class="blog-tags">
@@ -121,7 +122,7 @@
       </div>
     </header>
 
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
       <p>In short-form video advertising, the first three seconds are not a warm-up. They are the product. That makes leading silence unusually expensive. A 300ms pause is normal in a long voiceover; inside a 3-second hook it consumes ten percent of the creative before the first word lands. In <a href="hook-machine-3s-ad-openers.html">Hook Machine</a>, generated hooks were technically valid, but some opened with a dead-air gap from the voice model before speech began.</p>
 
       <p>The first implementation only warned about the problem. That was useful for debugging and useless for production. Editors do not want a report that says the hook starts late; they want the rendered clip to start cleanly. PR #55 (<code>feat/trim-vo-lead-in</code>) changed the hook pipeline from "detect and warn" to "detect, trim, retime, and render." PR #58 (<code>fix/audio-tag-blind-spot</code>) caught the neighboring failure: an inline audio element made the hook look fine in the browser while the captured frames still burned a late-starting audio control into the output.</p>

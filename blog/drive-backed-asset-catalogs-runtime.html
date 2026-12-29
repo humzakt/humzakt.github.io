@@ -36,11 +36,12 @@
     "headline": "Drive-Backed Asset Catalogs: Avatars and Products Without Code Deploys",
     "description": "How I replaced hardcoded avatars and products with Google Drive-backed runtime catalogs — JSON index files, auto-save on upload, multi-product script support, and folder conventions that scale without redeploying.",
     "image": "https://humzatareen.com/blog/og/drive-backed-asset-catalogs-runtime.jpg",
-    "author": { "@id": "https://humzatareen.com/#person", "@type": "Person", "name": "Humza Tareen", "url": "https://humzatareen.com" },
-    "publisher": { "@type": "Person", "name": "Humza Tareen" },
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
     "datePublished": "2026-07-21",
     "dateModified": "2026-07-21",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://humzatareen.com/blog/drive-backed-asset-catalogs-runtime.html" },
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/drive-backed-asset-catalogs-runtime.html"},
+    "url": "https://humzatareen.com/blog/drive-backed-asset-catalogs-runtime.html",
     "keywords": ["Google Drive", "Asset Management", "TypeScript", "Next.js", "Product Engineering"],
     "articleSection": "Infrastructure"
   }
@@ -103,13 +104,13 @@
   </nav>
 
   <main>
-  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="blog-post">
     <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
     <header class="blog-header">
-      <h1 class="blog-title" itemprop="headline">Drive-Backed Asset Catalogs: Avatars and Products Without Code Deploys</h1>
+      <h1 class="blog-title">Drive-Backed Asset Catalogs: Avatars and Products Without Code Deploys</h1>
       <div class="blog-meta">
-        <span>By <span itemprop="author">Humza Tareen</span></span>
-        <time datetime="2026-07-21" itemprop="datePublished">July 21, 2026</time>
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-07-21">July 21, 2026</time>
         <span>· 6 min read</span>
       </div>
       <div class="blog-tags">
@@ -120,7 +121,7 @@
         <span class="blog-tag">Product Engineering</span>
       </div>
     </header>
-    <div class="blog-content" itemprop="articleBody">
+    <div class="blog-content">
 
       <p>Every new avatar on the AI ad platform used to require a pull request. Product hero images, presenter headshots, brand metadata — all hardcoded in TypeScript constants, reviewed in CI, deployed through the normal release train. When the creative team wanted to add a sunscreen SKU on Tuesday afternoon, they filed a ticket and waited until Thursday's deploy.</p>
 
