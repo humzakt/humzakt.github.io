@@ -9,6 +9,11 @@
     "postedAt": "2026-12-14T08:51:35Z",
     "url": "https://dev.to/humzakt/shipping-side-effects-safely-closed-policy-shadow-replay-and-execute-once-receipts-198g"
   },
+  "ai-autosend-rate-two-rates-dated-definitions": {
+    "id": 5402302,
+    "postedAt": "2026-12-29T07:26:19Z",
+    "url": "https://dev.to/humzakt/measuring-ai-auto-send-honestly-two-rates-an-unattributed-band-and-dated-definitions-17pc"
+  },
   "ai-broll-three-phases-vision-authored": {
     "id": 4488261,
     "postedAt": "2026-08-25T21:04:28Z",
@@ -131,6 +136,11 @@
     "postedAt": "2026-08-25T21:08:32Z",
     "url": "https://dev.to/humzakt/systematic-cross-tool-defect-auditing-and-nextjs-15-middleware-hardening-1od4"
   },
+  "cut-llm-cost-zero-quality-risk-levers": {
+    "id": 5402304,
+    "postedAt": "2026-12-29T07:26:23Z",
+    "url": "https://dev.to/humzakt/cutting-llm-cost-without-touching-quality-batch-reviews-cache-levers-and-calls-nobody-read-3ghg"
+  },
   "dashboard-design-system-consolidation": {
     "id": 4709737,
     "postedAt": "2026-09-21T18:10:22Z",
@@ -218,6 +228,11 @@
     "postedAt": "2026-08-25T21:11:13Z",
     "url": "https://dev.to/humzakt/gcs-race-conditions-generation-fenced-leases-2047"
   },
+  "green-deploy-old-commit-static-sites-launchd": {
+    "id": 5402312,
+    "postedAt": "2026-12-29T07:26:56Z",
+    "url": "https://dev.to/humzakt/the-deploy-that-went-green-and-shipped-the-old-commit-running-three-static-sites-and-a-laptop-4f6j"
+  },
   "guard-service-auth-gateway": {
     "id": 4488305,
     "postedAt": "2026-08-25T21:11:48Z",
@@ -253,6 +268,11 @@
     "id": 4488313,
     "postedAt": "2026-08-25T21:13:08Z",
     "url": "https://dev.to/humzakt/invisible-bugs-file-bypass-missing-worker-runs-415o"
+  },
+  "kb-text-out-of-code-shingle-guard": {
+    "id": 5402313,
+    "postedAt": "2026-12-29T07:26:59Z",
+    "url": "https://dev.to/humzakt/keeping-knowledge-base-text-out-of-code-a-hashed-9-word-guard-and-reads-by-role-264g"
   },
   "ledger-billing-reconciliation-paid-runs": {
     "id": 4488314,
@@ -466,6 +486,11 @@
     "postedAt": "2026-08-25T21:22:41Z",
     "url": "https://dev.to/humzakt/building-an-sft-recording-pipeline-2f7o"
   },
+  "shadow-models-champion-challenger-retrain": {
+    "id": 5402318,
+    "postedAt": "2026-12-29T07:27:33Z",
+    "url": "https://dev.to/humzakt/small-models-in-shadow-logistic-regressions-trained-on-llm-review-labels-with-a-b0h"
+  },
   "six-phases-ad-generator-corpus-regression": {
     "id": 4488222,
     "postedAt": "2026-08-25T20:57:08Z",
@@ -480,6 +505,21 @@
     "id": 4709751,
     "postedAt": "2026-09-21T18:12:15Z",
     "url": "https://dev.to/humzakt/pin-one-hook-into-every-variant-fixing-a-hook-management-builder-4pj"
+  },
+  "staged-llm-writer-shadow-to-live-hold-only": {
+    "id": 5402319,
+    "postedAt": "2026-12-29T07:27:36Z",
+    "url": "https://dev.to/humzakt/bringing-in-a-new-llm-writer-without-risking-customers-shadow-0-live-share-and-hold-only-checks-4ko6"
+  },
+  "step-agents-cutover-sparse-backfill-release": {
+    "id": 5402321,
+    "postedAt": "2026-12-29T07:28:10Z",
+    "url": "https://dev.to/humzakt/releasing-a-config-cutover-safely-one-release-commit-a-sparse-backfill-and-a-migration-that-4e9d"
+  },
+  "step-agents-editor-shared-validators": {
+    "id": 5402322,
+    "postedAt": "2026-12-29T07:28:13Z",
+    "url": "https://dev.to/humzakt/a-config-editor-that-cant-save-what-the-pipeline-rejects-hardening-step-agents-mc0"
   },
   "stop-paying-twice-generations": {
     "id": 4837670,
@@ -595,6 +635,11 @@
     "id": 4709761,
     "postedAt": "2026-09-21T18:13:30Z",
     "url": "https://dev.to/humzakt/one-brief-instead-of-four-unifying-create-flows-into-a-vsl-generator-and-an-ai-presenter-276l"
+  },
+  "webhook-outage-self-healing-ticket-intake": {
+    "id": 5402327,
+    "postedAt": "2026-12-29T07:28:46Z",
+    "url": "https://dev.to/humzakt/the-night-our-webhook-went-quiet-making-ticket-intake-self-healing-after-a-5h45m-outage-5gdj"
   },
   "whole-ad-product-swap-deterministic-planning": {
     "id": 4488395,
