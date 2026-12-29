@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://humzatareen.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/engineering.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -152,31 +152,31 @@
   </url>
   <url>
     <loc>https://humzatareen.com/blog/configurable-step-agents-golden-hashes.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/analytics-rewrite-closed-pipeline-metrics.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/zero-downtime-kb-manifests-chunk-atomicity.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/action-engine-closed-policy-shadow-replay.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/thinking-models-safety-judge-schemas.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -500,277 +500,277 @@
   </url>
   <url>
     <loc>https://humzatareen.com/blog/dev-starter-kit-ai-coding-tools.html</loc>
-    <lastmod>2026-03-04</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/building-ai-evaluation-platform-gcp.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/event-driven-architecture-gcp-pubsub.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/debugging-alloydb-ssl-connection-drops.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/idempotent-cloud-tasks-handlers-python.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/rag-embedding-migration-zero-downtime.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/rl-training-arena-code-agents.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/security-audit-ai-platform-25-critical-issues.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/atlas-evaluations-core-engine.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/auto-rater-service-llm-scoring.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/guard-service-auth-gateway.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/notification-service-event-delivery.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/rag-service-embedding-search.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/rl-arena-executor-preprocessor.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/workflow-taxonomy-platform-services.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/incident-response-iflow-debugging.html</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/systematic-service-hardening-guard-notification.html</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/production-bug-hunting-33-issues.html</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/ci-cd-quality-gates-test-infrastructure.html</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/production-logging-safe-debugging.html</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/headless-api-hardening-production-stability.html</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/dead-letter-queue-pipeline-reliability.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/two-cache-layers-stale-data.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/ux-polish-sprint-filter-registry-consolidated-controls.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/gcs-race-conditions-generation-fenced-leases.html</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/multi-layer-cache-dashboard-latency.html</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/pipeline-hardening-timeouts-traceability-graceful-shutdown.html</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/gcs-backed-auto-seeder-platform.html</loc>
-    <lastmod>2026-05-15</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/57k-line-merge-rollback-reconsolidation.html</loc>
-    <lastmod>2026-05-15</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/invisible-bugs-file-type-bypass-missing-worker-runs.html</loc>
-    <lastmod>2026-05-15</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/task-lifecycle-v1-schema-api-design.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/sft-recording-pipeline-docker-sandboxes.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/unified-status-sort-display-labels.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/enterprise-state-machine-bulk-admin-ops.html</loc>
-    <lastmod>2026-04-19</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/claim-timeout-decoupling-expert-review-ux.html</loc>
-    <lastmod>2026-04-19</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/bootstrapping-engineering-standards-legacy-codebase.html</loc>
-    <lastmod>2026-04-19</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/production-ready-multi-turn-evaluation.html</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/reverse-engineering-codebase-architecture-docs.html</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/audit-safe-admin-bulk-operations.html</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/multi-turn-agent-evaluation-persistent-state.html</loc>
-    <lastmod>2026-03-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/docker-image-hardening-ai-benchmarks.html</loc>
-    <lastmod>2026-03-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/responses-api-support-agent-framework.html</loc>
-    <lastmod>2026-03-13</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/events-table-pipeline-observability.html</loc>
-    <lastmod>2026-06-05</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/bulk-intake-redesign-taxonomy-validation.html</loc>
-    <lastmod>2026-06-05</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/extensible-taxonomy-system-yaml-seeding.html</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://humzatareen.com/blog/llm-adjudication-dedup-false-positives.html</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
