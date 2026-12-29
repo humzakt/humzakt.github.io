@@ -43,6 +43,11 @@ PROFILES = [
     ("Blog index", "/blog.html", "All posts, newest first"),
 ]
 
+# Off-site profiles listed under Profiles, after the site's own pages.
+PROFILES_OFFSITE = [
+    ("ORCID", "https://orcid.org/0009-0002-8206-2856", "Researcher identifier record (0009-0002-8206-2856)"),
+]
+
 ELSEWHERE = [
     ("OptiGuard paper (IEEE Xplore)", "https://ieeexplore.ieee.org/document/11253669",
      "OptiGuard: Generalized, Attention-Driven and Explainable Glaucoma Classification, IEEE EMBC 2025"),
@@ -214,6 +219,7 @@ def main():
     out += [f"- {line}" for line in ABOUT]
     out += ["", "## Profiles", ""]
     out += [f"- [{t}]({SITE}{p}): {d}" for t, p, d in PROFILES]
+    out += [f"- [{t}]({u}): {d}" for t, u, d in PROFILES_OFFSITE]
     out += ["", "## Research and open source", ""]
     out += [f"- [{t}]({u}): {d}" for t, u, d in ELSEWHERE]
     listed = set()

@@ -20,6 +20,7 @@ Personal site of Humza Tareen: engineering and research profiles, and a technica
 - [Engineering portfolio](https://humzatareen.com/engineering.html): Experience, skills, education and featured articles
 - [Research profile](https://humzatareen.com/research.html): Publication, research interests and research experience
 - [Blog index](https://humzatareen.com/blog.html): All posts, newest first
+- [ORCID](https://orcid.org/0009-0002-8206-2856): Researcher identifier record (0009-0002-8206-2856)
 
 ## Research and open source
 
