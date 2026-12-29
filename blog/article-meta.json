@@ -8,6 +8,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise Platform",
       "LLM Agents",
@@ -27,6 +28,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise Platform",
       "LLM Agents",
@@ -46,6 +48,7 @@
       "infrastructure",
       "performance"
     ],
+    "topic": "ux",
     "components": [
       "Enterprise Platform",
       "Analytics",
@@ -65,6 +68,7 @@
       "ml-ai",
       "production"
     ],
+    "topic": "rag",
     "components": [
       "RAG",
       "Knowledge Base",
@@ -84,6 +88,7 @@
       "ml-ai",
       "production"
     ],
+    "topic": "rag",
     "components": [
       "AI Agents",
       "Idempotency",
@@ -103,6 +108,7 @@
       "ml-ai",
       "production"
     ],
+    "topic": "llm",
     "components": [
       "LLM Infrastructure",
       "AI Evaluation",
@@ -122,6 +128,7 @@
       "infrastructure",
       "security"
     ],
+    "topic": "infra",
     "components": [
       "Observability",
       "DevOps",
@@ -141,6 +148,7 @@
       "infrastructure",
       "security"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise Platform",
       "Access Control",
@@ -160,6 +168,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Cost Engineering",
       "Software Architecture",
@@ -179,6 +188,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Cost Engineering",
       "Observability",
@@ -198,6 +208,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Computer Vision",
@@ -216,6 +227,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Evaluation",
       "Prompt Engineering",
@@ -234,6 +246,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Computer Vision",
@@ -252,6 +265,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise Platform",
       "Admin Tooling",
@@ -271,6 +285,7 @@
       "security",
       "infrastructure"
     ],
+    "topic": "security",
     "components": [
       "Security",
       "Access Control",
@@ -289,6 +304,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "ux",
     "components": [
       "Frontend Engineering",
       "Design Systems",
@@ -308,6 +324,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Cost Engineering",
       "Reliability",
@@ -326,6 +343,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "CI/CD",
       "DevOps",
@@ -345,6 +363,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Product Engineering",
@@ -363,6 +382,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Frontend Engineering",
       "UX",
@@ -381,6 +401,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Cost Engineering",
       "Software Architecture",
@@ -399,6 +420,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Video Generation",
@@ -417,6 +439,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Computer Vision",
@@ -435,6 +458,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Prompt Engineering",
@@ -453,6 +477,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise Platform",
       "Data Versioning",
@@ -473,6 +498,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "ux",
     "components": [
       "Security",
       "Access Control",
@@ -492,6 +518,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Reliability",
@@ -511,6 +538,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Frontend Engineering",
       "Video Production",
@@ -530,6 +558,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Video Production",
       "Software Engineering",
@@ -549,6 +578,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Voice AI",
@@ -567,6 +597,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Software Architecture",
       "Code Quality",
@@ -585,6 +616,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Evaluation",
       "Computer Vision",
@@ -604,6 +636,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Planning",
       "Prompt Engineering",
@@ -622,6 +655,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Computer Vision",
@@ -641,6 +675,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Cost Engineering",
       "Observability",
@@ -660,6 +695,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Voice AI",
       "Audio Engineering",
@@ -679,6 +715,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Voice AI",
       "AI Presenters",
@@ -698,6 +735,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Video Generation",
@@ -717,6 +755,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "AI Evaluation",
       "Video Generation",
@@ -736,6 +775,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Frontend Engineering",
       "UX",
@@ -754,6 +794,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Regression Analysis",
@@ -772,6 +813,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Planning",
       "Observability",
@@ -791,6 +833,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Feature Flags",
       "Software Architecture",
@@ -809,6 +852,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Video Rendering",
       "Aspect Ratio",
@@ -827,6 +871,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Voice AI",
       "Kling",
@@ -845,6 +890,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Presenters",
       "Reliability",
@@ -863,6 +909,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI Video",
       "Product Engineering",
@@ -882,6 +929,7 @@
       "infrastructure",
       "security"
     ],
+    "topic": "security",
     "components": [
       "RBAC",
       "React",
@@ -900,6 +948,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Node.js",
       "Next.js",
@@ -919,6 +968,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "FFmpeg",
       "Audio Processing",
@@ -938,6 +988,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "Video Rendering",
       "Aspect Ratio",
@@ -957,6 +1008,7 @@
     "themes": [
       "production"
     ],
+    "topic": "video",
     "components": [
       "Idempotency",
       "Generative AI",
@@ -976,6 +1028,7 @@
     "themes": [
       "production"
     ],
+    "topic": "video",
     "components": [
       "Next.js",
       "Architecture",
@@ -995,6 +1048,7 @@
     "themes": [
       "production"
     ],
+    "topic": "llm",
     "components": [
       "Long-Horizon RL",
       "AI Training Data",
@@ -1014,6 +1068,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI",
       "Video Generation",
@@ -1033,6 +1088,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI",
       "Video Generation",
@@ -1052,6 +1108,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "FFmpeg",
       "Video Processing",
@@ -1071,6 +1128,7 @@
     "themes": [
       "production"
     ],
+    "topic": "llm",
     "components": [
       "Enterprise",
       "Quality Control",
@@ -1090,6 +1148,7 @@
     "themes": [
       "production"
     ],
+    "topic": "video",
     "components": [
       "AI",
       "Cost Optimization",
@@ -1109,6 +1168,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "practice",
     "components": [
       "AI",
       "NLP",
@@ -1129,6 +1189,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "practice",
     "components": [
       "FastAPI",
       "Python",
@@ -1149,6 +1210,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "UGC",
       "Video Generation",
@@ -1169,6 +1231,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI",
       "Video Generation",
@@ -1188,6 +1251,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Google Drive",
       "Asset Management",
@@ -1207,6 +1271,7 @@
     "themes": [
       "production"
     ],
+    "topic": "llm",
     "components": [
       "Admin Controls",
       "AI Training",
@@ -1226,6 +1291,7 @@
     "themes": [
       "ml-ai"
     ],
+    "topic": "video",
     "components": [
       "AI",
       "Video Generation",
@@ -1245,6 +1311,7 @@
     "themes": [
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Reliability",
       "TypeScript",
@@ -1264,6 +1331,7 @@
     "themes": [
       "production"
     ],
+    "topic": "practice",
     "components": [
       "Production Engineering",
       "Post-Launch",
@@ -1283,6 +1351,7 @@
     "themes": [
       "performance"
     ],
+    "topic": "video",
     "components": [
       "Performance",
       "Cloud Storage",
@@ -1302,6 +1371,7 @@
     "themes": [
       "api-design"
     ],
+    "topic": "practice",
     "components": [
       "Consulting",
       "Architecture",
@@ -1322,6 +1392,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Video Generation",
       "TypeScript",
@@ -1344,6 +1415,7 @@
       "ml-ai",
       "performance"
     ],
+    "topic": "video",
     "components": [
       "Video Generation",
       "FFmpeg",
@@ -1365,6 +1437,7 @@
       "ml-ai",
       "api-design"
     ],
+    "topic": "video",
     "components": [
       "Video Generation",
       "Narrative AI",
@@ -1386,6 +1459,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "video",
     "components": [
       "Production Hardening",
       "TypeScript",
@@ -1407,6 +1481,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "QC Orchestration",
       "TypeScript",
@@ -1428,6 +1503,7 @@
       "frontend",
       "ux-engineering"
     ],
+    "topic": "ux",
     "components": [
       "UX Engineering",
       "React",
@@ -1449,6 +1525,7 @@
       "infrastructure",
       "api-design"
     ],
+    "topic": "llm",
     "components": [
       "Taxonomy",
       "TypeScript",
@@ -1471,6 +1548,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "rag",
     "components": [
       "RAG",
       "LLM",
@@ -1492,6 +1570,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "Observability",
       "Pipeline",
@@ -1513,6 +1592,7 @@
       "api-design",
       "frontend"
     ],
+    "topic": "ux",
     "components": [
       "Bulk Intake",
       "TypeScript",
@@ -1534,6 +1614,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "Dead Letter Queue",
       "Pipeline",
@@ -1554,6 +1635,7 @@
       "performance",
       "debugging"
     ],
+    "topic": "infra",
     "components": [
       "Caching",
       "Next.js",
@@ -1574,6 +1656,7 @@
       "frontend",
       "ux-engineering"
     ],
+    "topic": "ux",
     "components": [
       "UX Engineering",
       "React",
@@ -1594,6 +1677,7 @@
       "infrastructure",
       "distributed-systems"
     ],
+    "topic": "infra",
     "components": [
       "GCS",
       "Distributed Locking",
@@ -1614,6 +1698,7 @@
       "performance",
       "frontend"
     ],
+    "topic": "ux",
     "components": [
       "Caching",
       "React Query",
@@ -1634,6 +1719,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "Pipeline",
       "Cloud Tasks",
@@ -1654,6 +1740,7 @@
       "infrastructure",
       "api-design"
     ],
+    "topic": "llm",
     "components": [
       "GCS",
       "TypeScript",
@@ -1674,6 +1761,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "practice",
     "components": [
       "Git",
       "Architecture",
@@ -1694,6 +1782,7 @@
       "devops",
       "security"
     ],
+    "topic": "llm",
     "components": [
       "Bug Fix",
       "TypeScript",
@@ -1714,6 +1803,7 @@
       "api-design",
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "Schema Design",
       "TypeScript",
@@ -1734,6 +1824,7 @@
       "infrastructure",
       "ml-ai"
     ],
+    "topic": "llm",
     "components": [
       "Docker",
       "VNC",
@@ -1754,6 +1845,7 @@
       "performance",
       "devops"
     ],
+    "topic": "ux",
     "components": [
       "Sorting",
       "TypeScript",
@@ -1774,6 +1866,7 @@
       "api-design",
       "infrastructure"
     ],
+    "topic": "ux",
     "components": [
       "State Machine",
       "TypeScript",
@@ -1794,6 +1887,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "Feature Flags",
       "React",
@@ -1814,6 +1908,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "practice",
     "components": [
       "CI/CD",
       "TypeScript",
@@ -1834,6 +1929,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "AI Agents",
       "Docker",
@@ -1854,6 +1950,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "practice",
     "components": [
       "Documentation",
       "Architecture",
@@ -1874,6 +1971,7 @@
       "api-design",
       "infrastructure"
     ],
+    "topic": "security",
     "components": [
       "Event Sourcing",
       "TypeScript",
@@ -1894,6 +1992,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "AI Agents",
       "Docker",
@@ -1914,6 +2013,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "Docker",
       "Python",
@@ -1934,6 +2034,7 @@
       "ml-ai",
       "api-design"
     ],
+    "topic": "rag",
     "components": [
       "OpenAI",
       "Responses API",
@@ -1955,6 +2056,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "practice",
     "components": [
       "GitHub Actions",
       "Ruff",
@@ -1980,6 +2082,7 @@
       "ml-ai",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "GCP",
       "Cloud Run",
@@ -2001,6 +2104,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "GCP",
       "Pub/Sub",
@@ -2021,6 +2125,7 @@
       "infrastructure",
       "performance"
     ],
+    "topic": "infra",
     "components": [
       "AlloyDB",
       "PostgreSQL",
@@ -2042,6 +2147,7 @@
       "api-design",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "Cloud Tasks",
       "GCP",
@@ -2062,6 +2168,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "rag",
     "components": [
       "RAG",
       "pgvector",
@@ -2082,6 +2189,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "Reinforcement Learning",
       "GKE",
@@ -2102,6 +2210,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "security",
     "components": [
       "Security",
       "GCP",
@@ -2123,6 +2232,7 @@
       "ml-ai",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "Cloud Run",
       "AlloyDB",
@@ -2145,6 +2255,7 @@
       "infrastructure",
       "api-design"
     ],
+    "topic": "llm",
     "components": [
       "Cloud Run",
       "Cloud Tasks",
@@ -2166,6 +2277,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "security",
     "components": [
       "Authentication",
       "JWT",
@@ -2186,6 +2298,7 @@
       "infrastructure",
       "api-design"
     ],
+    "topic": "infra",
     "components": [
       "Cloud Tasks",
       "Webhooks",
@@ -2206,6 +2319,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "rag",
     "components": [
       "RAG",
       "pgvector",
@@ -2226,6 +2340,7 @@
       "ml-ai",
       "infrastructure"
     ],
+    "topic": "llm",
     "components": [
       "Reinforcement Learning",
       "GKE",
@@ -2246,6 +2361,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "llm",
     "components": [
       "Microservices",
       "HITL",
@@ -2266,6 +2382,7 @@
       "infrastructure",
       "devops"
     ],
+    "topic": "infra",
     "components": [
       "Incident Response",
       "GKE",
@@ -2287,6 +2404,7 @@
       "infrastructure",
       "performance"
     ],
+    "topic": "security",
     "components": [
       "Security",
       "Python",
@@ -2307,6 +2425,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "security",
     "components": [
       "Code Audit",
       "Security",
@@ -2327,6 +2446,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "infra",
     "components": [
       "GitHub Actions",
       "CI/CD",
@@ -2347,6 +2467,7 @@
       "devops",
       "infrastructure"
     ],
+    "topic": "infra",
     "components": [
       "Logging",
       "Python",
@@ -2367,6 +2488,7 @@
       "security",
       "api-design"
     ],
+    "topic": "infra",
     "components": [
       "FastAPI",
       "Firestore",
