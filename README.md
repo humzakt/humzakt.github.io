@@ -89,7 +89,6 @@ git push origin gh-pages
 
 ## Contact
 
-- **Email:** humzakhawartareen@gmail.com
 - **LinkedIn:** [linkedin.com/in/humzakt](https://www.linkedin.com/in/humzakt)
 - **GitHub:** [github.com/humzakt](https://github.com/humzakt)
 
