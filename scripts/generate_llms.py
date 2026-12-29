@@ -20,8 +20,8 @@ ONE_LINE = ("Humza Tareen is an AI engineer and researcher based in Islamabad, P
             "and co-authored an IEEE EMBC 2025 paper on explainable glaucoma detection.")
 
 ABOUT = [
-    "Senior AI Software Engineer at Nebroo (remote, June 2026 to present): AI video tools (an AI video ad generator, Hook Machine for 3-second ad openers, Variant Multiplier, a 9:16-to-16:9 reframing tool) and an AI customer-support pipeline for an e-commerce client, including an Action Engine that can cancel orders.",
-    "Software Engineer at Turing (remote, July 2025 to present): built 10 production microservices on GCP "
+    "Senior AI Software Engineer (contract) at Nebroo (remote, June 2026 to present): AI video tools (an AI video ad generator, Hook Machine for 3-second ad openers, Variant Multiplier, a 9:16-to-16:9 reframing tool) and an AI customer-support pipeline for an e-commerce client, including an Action Engine that can cancel orders.",
+    "Forward Deployed Engineer at Turing (remote, July 2025 to present): built 10 production microservices on GCP "
     "(Cloud Run, GKE, AlloyDB, Pub/Sub, Cloud Tasks) for an AI agent evaluation platform, including the evaluation "
     "engine, an LLM-as-judge scoring service, a pgvector RAG retrieval service and an RL training arena.",
     "Earlier at Turing: Pod Lead (March to July 2025) for a team of 10+ engineers across 3 continents, and LLM Python "
@@ -29,7 +29,7 @@ ABOUT = [
     "prompt engineering, reasoning) and built evaluation harnesses.",
     "Royal Cyber (February 2024 to July 2025): GenAI solutions for Fortune 500 clients on MuleSoft, Salesforce, "
     "IBM iPaaS and Apache Kafka; co-built RC AI OPS, an agentic error-resolution system that improved backend efficiency by 50%.",
-    "OIRRC, automation consultant (March to April 2026): cut clinical study document generation from 3 weeks to under 24 hours.",
+    "OIRRC, automation consultant (project, March to April 2026): cut clinical study document generation from 3 weeks to under 24 hours.",
     "NCAI Deep Learning Lab, researcher (September 2023 to May 2024): OptiGuard, explainable glaucoma classification, "
     "published at IEEE EMBC 2025; 1st Prize, SEECS Open House.",
     "Education: BS Computer Science, National University of Sciences and Technology (NUST), Islamabad, 2024.",
