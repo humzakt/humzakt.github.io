@@ -106,6 +106,11 @@
     "postedAt": "2026-08-25T20:57:58Z",
     "url": "https://dev.to/humzakt/redesigning-bulk-intake-cascading-dropdowns-taxonomy-validation-and-a-week-of-polish-33pg"
   },
+  "case-state-check-before-auto-send": {
+    "id": 5432290,
+    "postedAt": "2027-01-01T13:30:40Z",
+    "url": "https://dev.to/humzakt/a-send-time-check-that-read-its-own-message-as-the-customer-hardening-a-deferred-auto-send-4c8o"
+  },
   "ci-cd-quality-gates-test-infrastructure": {
     "id": 4488284,
     "postedAt": "2026-08-25T21:07:53Z",
@@ -121,6 +126,11 @@
     "postedAt": "2026-08-25T21:08:28Z",
     "url": "https://dev.to/humzakt/decoupling-claim-timeouts-from-feature-flags-4f0a"
   },
+  "closed-rule-tables-shadow-replay-default-off": {
+    "id": 5432291,
+    "postedAt": "2027-01-01T13:30:43Z",
+    "url": "https://dev.to/humzakt/closed-rule-tables-for-support-routing-shadow-a-0-replay-and-a-default-off-switch-31g8"
+  },
   "config-driven-gate-thresholds-analytics": {
     "id": 4837658,
     "postedAt": "2026-10-12T10:29:35Z",
@@ -135,6 +145,11 @@
     "id": 4488287,
     "postedAt": "2026-08-25T21:08:32Z",
     "url": "https://dev.to/humzakt/systematic-cross-tool-defect-auditing-and-nextjs-15-middleware-hardening-1od4"
+  },
+  "customer-conversation-ledger-shadow-debounce-claim-release": {
+    "id": 5432302,
+    "postedAt": "2027-01-01T13:31:17Z",
+    "url": "https://dev.to/humzakt/one-customer-one-case-building-a-conversation-ledger-in-shadow-then-a-2-minute-debounce-52i9"
   },
   "cut-llm-cost-zero-quality-risk-levers": {
     "id": 5402304,
@@ -339,6 +354,11 @@
     "postedAt": "2026-08-25T21:15:54Z",
     "url": "https://dev.to/humzakt/from-jl-cuts-to-one-call-consolidating-a-video-pipelines-voiceover-path-8ac"
   },
+  "one-kb-renderer-integrity-receipts-send-boundary": {
+    "id": 5432303,
+    "postedAt": "2027-01-01T13:31:20Z",
+    "url": "https://dev.to/humzakt/a-send-boundary-check-with-no-producer-one-kb-renderer-and-integrity-receipts-for-customer-5fh5"
+  },
   "pipeline-hardening-timeouts-traceability-graceful-shutdown": {
     "id": 4488332,
     "postedAt": "2026-08-25T21:16:30Z",
@@ -491,6 +511,11 @@
     "postedAt": "2026-12-29T07:27:33Z",
     "url": "https://dev.to/humzakt/small-models-in-shadow-logistic-regressions-trained-on-llm-review-labels-with-a-b0h"
   },
+  "single-judge-code-repairs-small-savings-replays": {
+    "id": 5432305,
+    "postedAt": "2027-01-01T13:31:53Z",
+    "url": "https://dev.to/humzakt/simplifying-an-llm-safety-judge-what-0-replays-said-about-per-item-reads-template-skips-and-46bg"
+  },
   "six-phases-ad-generator-corpus-regression": {
     "id": 4488222,
     "postedAt": "2026-08-25T20:57:08Z",
@@ -515,6 +540,11 @@
     "id": 5402321,
     "postedAt": "2026-12-29T07:28:10Z",
     "url": "https://dev.to/humzakt/releasing-a-config-cutover-safely-one-release-commit-a-sparse-backfill-and-a-migration-that-4e9d"
+  },
+  "step-agents-editor-preview-fidelity": {
+    "id": 5432307,
+    "postedAt": "2027-01-01T13:31:57Z",
+    "url": "https://dev.to/humzakt/make-the-editor-show-what-runs-five-display-fidelity-fixes-in-the-step-agents-prompt-editor-f2l"
   },
   "step-agents-editor-shared-validators": {
     "id": 5402322,
