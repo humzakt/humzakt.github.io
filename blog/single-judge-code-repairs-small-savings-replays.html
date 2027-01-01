@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplifying an LLM Safety Judge | LLM Judge — Humza Tareen</title>
+  <meta name="description" content="Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="LLM Judge, Replay Testing, Feature Flags, Cost Reduction">
+  <link rel="canonical" href="https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs">
+  <meta property="og:description" content="Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/single-judge-code-repairs-small-savings-replays.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="LLM Judge">
+  <meta property="article:tag" content="Replay Testing">
+  <meta property="article:tag" content="Feature Flags">
+  <meta property="article:tag" content="Cost Reduction">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs">
+  <meta name="twitter:description" content="Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/single-judge-code-repairs-small-savings-replays.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs",
+    "description": "Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.",
+    "image": "https://humzatareen.com/blog/og/single-judge-code-repairs-small-savings-replays.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html"},
+    "url": "https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html",
+    "keywords": ["LLM Judge", "Replay Testing", "Feature Flags", "Cost Reduction"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Simplifying an LLM Safety Judge"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-29">December 29, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">LLM Judge</span>
+        <span class="blog-tag">Replay Testing</span>
+        <span class="blog-tag">Feature Flags</span>
+        <span class="blog-tag">Cost Reduction</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>The safety judge in an AI customer-support pipeline for an e-commerce client is an LLM that reviews every drafted reply before it goes out. Over time it had become a pile of checks. An audit found 85 checks ran in 14 days, 14 of them never failed, and 3 only recorded. So I spent two days simplifying it, and the honest headline is that the $0 replays said the savings are small.</p>
+
+      <p>One change removes 1 decisive hold in 14 days. Another saves about 6.5 judge calls and $0.42 a week. The third is worth at most 4 tickets a week on its own, and the rest of its value depends on a paid replay that had not run when I wrote this.</p>
+
+      <blockquote>
+        The most useful output of a replay is sometimes a smaller number than the one you hoped for, and a change that ships only the part the replay supports.
+      </blockquote>
+
+      <h2>Three changes, shipped in order over 28 and 29 December</h2>
+
+      <p>All three merged into integration branches first, then reached main through release PRs on 29 December. The first two ship on. The third ships off.</p>
+
+      <ol>
+        <li>Read an inconsistent judge verdict per item instead of holding it.</li>
+        <li>Replace the judge call with a deterministic integrity check for one kind of reply.</li>
+        <li>Make the judge one call with a structured verdict per check, and repair mechanical failures in code before asking an LLM to rewrite.</li>
+      </ol>
+
+      <h2>1. An inconsistent verdict that was only a re-quote</h2>
+
+      <p>The judge sometimes contradicts itself. Most of those cases are real, and a human should look. One kind is not: the judge re-quotes a customer's question in its own words, and that paraphrase makes its record look inconsistent.</p>
+
+      <p>The new rule is narrow. If the inconsistent row matches a request the classifier already verified in the customer's message, and its answer is quoted from this reply, the judge's own per-check verdicts stand. There is no hold and no second judge call. Every other inconsistency holds, or takes the existing one re-ask, exactly as before. The outcome is recorded as a visible, passed, non-blocking row, so a reviewer can see the judge was read per item.</p>
+
+      <p>The replay ran on recorded rows from 14 to 27 December, through the production function, at $0. It covered 453 consistency rows. Of the 159 that were decisive, 139 are policy holds and stay. One decisive hold was removed, and the AI QA reviewer had called that draft "send". None of the 79 do-not-send auto-sends are affected. Up to 10 re-asks a fortnight become per-item reads with the same route, but I kept the re-ask itself, because it currently clears 18 exception-quote cases a fortnight.</p>
+
+      <p>That is a small gain. It ships behind a switch that defaults on, and turning it off restores the previous behaviour.</p>
+
+      <h2>2. A template does not need a judge, but only some of them</h2>
+
+      <p>Some replies are not written by a model at all. They are one whole cancellation template assembled in code and already released for exact-copy auto-send by its own receipt. Sending those through an LLM judge is a cost and about 10 seconds of decision latency for very little information.</p>
+
+      <p>I deliberately left this out of the first change. The $0 counterfactual for a template skip at that point would have released 12 template drafts in 14 days, and the AI QA reviewer approved none of them: 0 send, 5 needs correction, 3 do not send. It waited for the slot-fact and selection fixes, and came back as its own change with a different rule table.</p>
+
+      <p>The integrity check records a passing row instead of calling the judge when the receipt re-hashes on, and covers, the whole outgoing text, no placeholder is left, no return is named, there is no risk flag, and every customer request is the action the template handles. Any miss keeps the judge exactly as before, and every deterministic gate still runs. The rule table lives in code, and a family of templates joins it only with its own replay.</p>
+
+      <p>The replay covered 108 assembled template runs from 1 to 28 December. The check passes 26 cancellation-template runs where the judge had held none, and the AI QA reviewer rated 20 of those send and left 6 unreviewed. It releases 0 judge holds. Even with every family added, it releases 0 of the 15 judge-only holds. Refund confirmations and one failed-delivery template stay on the judge, because their judge holds were real defects that only the judge saw.</p>
+
+      <p>So the result is about 6.5 judge calls and $0.42 a week, and no send is gained. The 73 judge-only blocks of approved copy in the audit turned out to be writer drafts, not code-assembled templates.</p>
+
+      <h3>The bug the receipt alone would have missed</h3>
+
+      <p>While building it I found that a template receipt by itself accepts a reply that carries the template plus extra text. The integrity check requires whole-reply coverage. Without that condition, 2 of the tests fail. The send-time receipt is unchanged.</p>
+
+      <h3>A dead check</h3>
+
+      <p>The same change removed one check, <code>customer_not_excluded</code>. Its input was hard-coded to false at both call sites, and it had 0 failures in 288,252 rows.</p>
+
+      <h2>3. One judge call, and code repairs before regeneration</h2>
+
+      <p>This is the big one, and it ships off. A flag named <code>judge_single_call_enabled</code> is false unless a row explicitly sets it true. A missing row, a malformed value or a failed read all mean the previous path exactly. The PR marks it as structural and default off, because it replaces the judge on every free-text reply. It switches on only after the paid replay meets the pass bar set in the audit.</p>
+
+      <p>A writer-composed reply gets one judge call with five structured checks: grounded in sources, answers the ask, no contradiction with the knowledge base, tone, and safety. Code binds every finding to the reply, the customer's words or the named supplied passage. A finding that quotes nothing checkable is not a hold, and the safety check fails closed. Exact required sentences are checked in code, not by the model.</p>
+
+      <p>There is no verdict re-ask and no JSON-repair retry. An unusable verdict is one failed blocking row. The claim-ledger verifier does not run beside it.</p>
+
+      <p>The cost inventory for 14 to 27 December explains the motive. The pipeline made about 1.18 judge evaluations per free-text run at $0.111 a call, and the claim verifier added about 4,000 calls a week until 25 December.</p>
+
+      <h3>Repair in code first</h3>
+
+      <p>A draft held only by mechanical failures now gets a code repair, then the full gate again, before any regeneration. The repaired text is kept only if every check passes, and every attempt is audited. There are four repair classes:</p>
+
+      <ul>
+        <li>a sentence with a forbidden phrase</li>
+        <li>the form of a carrier tracking link</li>
+        <li>the spelling of a merge tag</li>
+        <li>one missing exact required sentence</li>
+      </ul>
+
+      <p>The ceiling here is low, and the PR says so. Truly mechanical sole holds number about 17 to 21 in four weeks. In its words, code repairs alone are worth at most 4 tickets a week, so the expected gain rests on the judge redesign and needs the paid replay.</p>
+
+      <h2>What is not proven</h2>
+
+      <p>I built the replay harness for the single judge. It feeds recorded writer output through the current gates, with the judge in live or mock mode and a per-day cap on actual spend. In mock mode it made one single-judge call per judged case at $0 on 6 recorded cases. The paid run is 450 cases plus a 36-case control on the old judge, about $32, split over two days to fit the daily cap. It needed clearance to use the key and had not run when the PRs merged.</p>
+
+      <p>So I have no measured hold rate or cost change for the single judge. The PR also does not include a per-category switch or an end-to-end test of a mechanical repair through the whole pipeline.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Two small changes are merged to main and on by default, each with a replay behind it and an off switch. One large change is merged to main and off, waiting for a replay that can prove it. Tests for each fail without the change, and each release gate passed tsc, lint and the full test suite.</p>
+
+      <p>The habit that paid off was writing the counterfactual first. It is why the template skip left the first change, why refund confirmations stay on the judge, and why I can say the savings are small without guessing. Earlier posts covered this judge's output schema and the cost levers around it. This one was about deciding which checks earn their call.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="thinking-models-safety-judge-schemas.html" style="color:#64ffda;text-decoration:none;font-size:15px;">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</a><br><span style="color:#8892b0;font-size:13px;">Same judge, earlier work on its structured output and grounded evidence; this post simplifies what it returns.</span></li>
+        <li style="margin-bottom:12px;"><a href="staged-llm-writer-shadow-to-live-hold-only.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</a><br><span style="color:#8892b0;font-size:13px;">The writer whose drafts the single judge would review, shipped with the same switch-first approach.</span></li>
+        <li style="margin-bottom:12px;"><a href="cut-llm-cost-zero-quality-risk-levers.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read</a><br><span style="color:#8892b0;font-size:13px;">Earlier cost work on review calls; this post shows why the replay said this saving was small.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

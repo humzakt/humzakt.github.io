@@ -17,6 +17,484 @@ Index: https://humzatareen.com/llms.txt
 
 ---
 
+## One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce
+
+URL: https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html
+Published: 2026-12-30
+Tags: Shadow rollout, LLM pipelines, Debounce, Feature flags
+Summary: A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.
+
+An AI customer-support pipeline for an e-commerce client answered tickets one at a time. It had no idea what "one customer, one case" meant. A second ticket from the same person, or a human replying on a sibling ticket, was invisible to the run, and a burst of messages started several runs. I fixed that in four merged steps. The first two could not change a route at all, and the last two ship with their switches on by default.
+
+The headline numbers come from read-only replays over 14-28 December history, not from live measurement. In the replay, a 2-minute debounce read 267 two-run bursts with a single run, removed 54 double drafts, and saved 1,174 model calls, about $72 over 15 days. Customer-visible double replies within five minutes: 0 before and 0 after.
+
+Ship the observer first, give it a switch that starts off, and let a replay tell you what it would have changed before it is allowed to change anything.
+
+### Step 1: a ledger that only watches
+
+The first change added a conversation ledger in shadow. The migration creates three tables (conversations, conversation_tickets, conversation_events), their indexes and the foreign keys between them. That is all. No ALTER of an existing table, no backfill, no index on the busy integration-events table. It runs on deploy with prisma migrate deploy.
+
+A projector builds one open case per customer from rows the system already writes. It runs on the one-minute worker sweep over one-hour windows, stays 30 minutes behind now, uses one transaction per window and a compare-and-set cursor, so a redo writes nothing twice. The join rule is simple: a new ticket joins a case within 72 hours of its last event, or while a sibling ticket is open and active in the last 14 days. A case closes when all tickets are closed and idle for 72 hours, or after 14 days idle.
+
+The PR says it plainly: nothing reads the ledger to route, hold or send. The shadow switch is on by default, and failures are caught, logged and counted, never allowed to fail a run.
+
+A replay over 14-27 December showed 30.1% of 6,489 kept tickets would join an open case. It also found 1,084 customer runs where a person had replied only on a sibling ticket, and 149 of those had auto-sent. Those 149 became the test set for step 2.
+
+### Step 2: a case owner, behind a switch that ships off
+
+The second change added caseState(ticket), which returns the owner, how long they have owned it, any pending person work, and whether a person acted on a sibling ticket. Every run now records that state next to what today's code decides. The switch that lets decide() use it, case_owner_from_ledger_enabled, shipped off. So decide() does not use the ledger owner in production. The shadow read costs about 8 extra SELECTs per run.
+
+The first replay over-counted owners. The fix came from a product decision: a handoff to a person is not a person owning the case. I split the signal into person_acted (a person replied or wrote a note) and routed_to_person (the pipeline routed it, or a lock tag was read). Runs where only the ledger saw an owner fell from 2,645 to 739.
+
+Even with the switch on, the rules are narrow. An owner alone never changes a route. An auto-send becomes a draft only when there is pending person work on a sibling ticket. A missing case, a stale view or a failed read leaves today's route untouched. Of the 149 auto-sends with a person replying on a sibling, the replay split them like this:
+
+- 21 would be held, because of pending work on the sibling
+
+- 24 would still send: a person acted on the sibling but nothing is pending
+
+- 79 would still send: the ticket was only routed to a person
+
+- 25 had no live signal at run time
+
+Across the whole window, turning the switch on would change 27 runs on 27 tickets, about 14 a week, all from auto-send to draft. In history, 25 of those 27 were actually sent. Of the sends it would hold, 63% had a person reply on the case within 48 hours (42% for other auto-sends), and 70% had the customer write again within seven days (55% for others). I still left it off. The post-deploy checklist in the PR (stale rate near zero, no read failures, a hold rate of about two a day) is unchecked, so I have no live shadow results to report.
+
+### Step 3: one run per burst, and no model call on a dispute thread
+
+This step changes behaviour, and its switches ship on by default. It is the first step that changes when a run starts. A customer message or new ticket is queued with a BullMQ delay, and the run starts 2 minutes after receipt. A second message in that window is read by the same run, and its own job is skipped by the existing processed-turn check. Manual reruns, dependency-hold retries and old reconciled rows start at once. 120 seconds came from the distribution of gaps between a customer's messages.
+
+The trade-off is latency. Every customer run now starts up to two minutes later. Auto-send already waited about five minutes, which is why I was willing to pay it.
+
+One detail from the measurement is worth keeping. An earlier figure of "33 of 96 missed" came from the replay's own model of when a message becomes visible, not from the processed-turn check. The system was fine and the measuring tool was wrong. The replay now counts a message as readable only once its webhook has landed. The conservative figure is 233 bursts at the 87% processed-turn hit rate. Note that 54 is double drafts removed, not runs removed.
+
+The same change added an owner-first skip for dispute threads, on by default. It fires only when all three hold: a fresh customer reply on a thread where an earlier run raised a chargeback, fraud or payment-dispute flag; a person acted on the ticket in the last 14 days; and the ticket already carries the human-review and human-only tags. On a skip the run records decide()'s own route with no classifier, writer or judge call, still raises the support escalation alert, and writes an audit row.
+
+The tags needed care. Every handoff that adds a tag reads model output, so a skip cannot derive new ones. The guard is that a skip only happens when the tags are already there. In the replay: 79 runs on 45 tickets skipped, 0 route changes, 0 auto-sends, 0 lost tags, 0 lost escalation alerts (1 extra), and 89 classifier calls, $1.71, saved over 15 days.
+
+### Step 4: give the claim back
+
+The last step fixed a bug in the intake path. A pipeline.run job claims its outbox event before it reads the ticket, and every later attempt is refused by that claim. If anything threw before the pipeline started, such as a helpdesk timeout reading the ticket or a database read error, BullMQ retried, the claim refused each retry, and only the 30-minute alarm noticed. On 15-29 December, about 80 claimed customer turns ended with no run, no audit and no person's reply or close.
+
+The fix: an attempt that throws before the pipeline starts hands back its own claim, matched on its claim timestamp, audits outbox.claim_released with the error class only, and rethrows. The next attempt claims the turn and runs it. A throw after the pipeline started keeps the claim as before, and so does the last attempt, so the alarm still fires for a turn that always fails. Between the claim and the pipeline, the handler only reads or returns after an audit, so a retry cannot repeat anything the customer sees. It is on by default, and switching it off restores the old behaviour.
+
+It does not cover a worker that dies mid-attempt, because no catch runs. That needs a sweeper that can prove the run never started, and it is the next step if the alarm keeps firing. I also can't say that this fix recovered those 80 turns. That figure is the size of the problem it targets.
+
+### What it adds up to
+
+All four changes were merged and released to main within about 21 hours, each through an integration branch and a release PR with a full gate of type check, lint and the test suite. Each new test was checked to fail when the production file was restored from main.
+
+What ships on by default: the ledger observing, the debounce, the dispute skip and the claim release. I have no deploy or live confirmation beyond the merges. What is off: the switch that lets the case owner hold a send. What is not yet known: how the ledger behaves live, since every impact number above is a replay. The post-deploy checks in the PRs are still unchecked.
+
+---
+
+## Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor
+
+URL: https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html
+Published: 2026-12-30
+Tags: Prompt editor, Preview fidelity, Code review, Step Agents
+Summary: A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won't save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.
+
+The Step Agents screen is where an operator edits the prompts, check wording and variables of an enterprise workflow platform that generates RL-environment tasks. After a QA review of it, I fixed five places where the screen showed something different from what the pipeline runs or saves. All five PRs are merged. Only one of them is in the shared QA branch, though. The other four are merged into a stack whose parent PR is still open with changes requested.
+
+None of this has production numbers, because Step Agents config is not in production yet. The outcome is qualitative: the preview renders with the variables you typed, the check-wording editor says what the judge will receive, search finds text you edited, and an empty block tells you why it won't save.
+
+An editor that shows one thing and runs another is worse than no editor. The operator trusts the screen, so every gap between screen and pipeline becomes a wrong run.
+
+This is the follow-up to the post on sharing validators with the pipeline. That one was about what the editor refuses to save. This one is about what it displays.
+
+### Preview ignored unsaved variables (AGT-2937, #1944)
+
+An operator changes a project variable, clicks preview, and sees the prompt rendered with the old saved value. The fix sends the editor's unsaved variables, new and changed, to the preview route, and the preview says on screen that it used them. The route schema, the route and the preview component all changed.
+
+The automated review on the PR found the part I had wrong within two minutes. Deleting a variable still previewed the saved value, while the note claimed the draft was applied. Nine minutes after the first commit I pushed the follow-up:
+
+- The preview applies the full unsaved variable map.
+
+- Deleting a project override restores the platform value when one exists. The project-over-platform layering is the same one from the cutover post.
+
+- If the template renders a deleted variable that has no inherited value, preview returns HTTP 422 instead of a blank.
+
+- The 422 message says whether the draft, the saved settings or the shipped defaults failed.
+
+- Preview never saves the draft.
+
+The PR then sat for about six days and ten commits, mostly merges of the QA branch while the editor was being split underneath it. The final merge of that branch ran 392 step-agents tests and a Docker typecheck, all passing. It merged on December 30 into the QA branch. It is not on main, which does not have Step Agents config at all.
+
+### The judge gets the text as written (AGT-2934, #1984)
+
+Check wording is the text a judge model receives for a quality check. The editor's preview of it did not match that text, and the editor implied Liquid templating worked there.
+
+My first version filled the runtime's placeholders in the preview and labelled Liquid "not supported". The reviewer pulled that apart by reading the code. checkText in the judge prompts returns the override as-is, and buildJudgeUserPrompt inserts it without filling placeholders or rendering Liquid. Saved check wording reaches the judge as written. So the preview I had built showed a rewritten text the judge never sees, and the label warned about a limitation that wasn't the real behaviour.
+
+Nine minutes after that first version, the review commit removed both. The final editor shows the text unchanged, with one line of helper text: "Liquid tags and filters are sent to the judge as written." A new golden test pins it by checking that Liquid text stays intact inside the anti-leak-scan check's user prompt. The reviewer also noted that check prompts have no entries in the placeholder table, so I dropped the checklist line that promised "placeholders described".
+
+The PR title and description still describe the first version. The code is what shipped, and the reviewer flagged the stale text. If you read that PR, trust the diff.
+
+### Stop offering wording operators shouldn't edit (AGT-2552, #1978)
+
+The editor offered internal prompt wording, such as the focused-edit rule that default first messages quote. An operator who edited that was changing something the pipeline treats as internal. The change states the rule as plain text in the default first messages. The focused_edit_rule template variable still renders, and the repair rounds still read a saved edit of the shared rule. The "Other wording" list and the Quality judge page now show only when a project already has saved edits, so saved judge overrides keep applying.
+
+The constraint was the same one as in the first Step Agents work: rendered prompts stay byte-identical. The system-prompt golden test is unchanged and passes. The one visible effect is that every stage's default hash changes, so an edited template sees a "default changed" banner once.
+
+The reviewer approved only after accepting that Step Agents config isn't on main, so production has none to lose. They asked me to check QA for saved edits of that rule. I also dropped a preflight script from the PR for the same reason: there is nothing in production to migrate.
+
+I left things out on purpose. The "After golden data" editor, the Required output editor and removing the judge page entirely are follow-ups, not part of this PR. This PR belongs to a QA audit of 22 issues, and these five are a subset of that audit, not all of it.
+
+### Filter finds edited text (AGT-2935, #1983)
+
+"Filter prompt blocks" searched block ids and default text. If you had edited a block, the words you wrote weren't searchable. It now searches the edited text too. My validation step was to add a nonsense word to a block, filter by it, and expect the edited block in the list.
+
+The matching rules are small: trimmed and case-insensitive, the id always matches, and default and edited wording are searched only when the query is longer than two characters. Review found two bugs in my first version:
+
+- Editing a block so its text stopped matching the filter made the block vanish mid-keystroke. The fix keeps a filtered block visible until the filter changes or another block is picked.
+
+- A null-blur case, from a window blur or a click on the default text, dropped the kept block. A later commit remembers the kept block per agent, so switching the "Wording for" selector no longer carries a block across, and Reset clears it.
+
+### A blank block now says why (AGT-2926, #1981)
+
+Clear a prompt block and it could not be saved, with nothing saying why. Now the block is flagged inline with a reason, it is not shown as Edited, and the Save banner names it: "Fix the empty prompt block <block> in <location> before saving." For judge blocks the location reads like "Verifiers · Quality checks".
+
+The reviewer requested changes once, and the blocking case was a good one. A blank block for an agent with no page in the editor, such as verifier_regen, blocked Save even though the editor never shows that block. Their probe set Max turns to 40 on such an agent and Save stayed blocked for a field nobody could see. The fix skips blank-block validation for agents with no page, and the same probe now gives no alert, enables Save and sends the block back unchanged. The same held for harbor_verdict and legacy_output. The change added a validation module and two test files, 246 and 58 lines.
+
+### Why four of these are restacks
+
+Four of the five PRs replace earlier ones (#1900, #1957, #1959, #1960). The restack commits were unsigned and repository rules block force-push, so each went up again with the same content and signed commits. Review history lives on the old PRs. I mention it because if you try to follow the trail, it splits.
+
+### What it adds up to
+
+Each fix came from comparing what the screen claimed with what the code does. Two of my first versions were wrong in the same way: the preview note that said the draft was applied, and the judge-wording preview that rewrote text the judge never rewrites. In both cases the reviewer read the code path instead of the UI, and that was the check that mattered.
+
+The honest state: all five are merged. #1944 is in the shared QA branch. The other four are merged into a stack branch, under a parent PR (#1977) that still has changes requested. The evidence is unit and component tests plus Docker builds. Not verified: a deployed click-through and a real run. That is the next step before I'd call any of it done.
+
+---
+
+## Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch
+
+URL: https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html
+Published: 2026-12-29
+Tags: Rule tables, Shadow replay, LLM pipelines, Feature flags
+Summary: Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.
+
+Three intents in an AI customer-support pipeline for an e-commerce client now decide their route from a closed, ordered rule table instead of hold logic scattered across the pipeline. Before any of it could change a route, a $0 replay over 1-28 December checked the tables against production. The return table matched the decision-time route on 12,946 of 12,949 return runs. Cancellation matched final routes on 2,946 of 2,970, and I could explain all 24 differences. The last PR in the series retired one duplicate hold and is expected to gain or lose 0 sends.
+
+A rule table earns its place only after it has been shown to agree with what production already does, on real recorded runs, at zero cost.
+
+### What a rule table is here
+
+For each of three intents (cancellation, order status, return request) the table is one pure function: an ordered list of rows, first match wins, that names the run's route from facts known before the writer runs. The rule strings are the ones production already emitted. The table decides the route only. The writer still runs on every route, which was a deliberate rule, not an oversight.
+
+The return table, for example, runs from blocking risk and restricted output through handoffs, sensitive topics and posture, then the check holds (input, output, judge, knowledge base, scope, self-flag), then the send. It is wrapped by an urgent and English-review step, and one extra row, RT7, for the endorsed-return limit hold. The existing decision function has no return step, so the table reuses its generic steps and adds that one row.
+
+All four PRs are merged, in this order on 29 December: cancellation (#775), order status (#778), return request (#783), then the retirement PR (#811) about seven and a half hours after the return table. Each merged into an integration branch, and a small release PR then carried it to main within minutes.
+
+### Three stages per intent
+
+- Shadow. Every run records the table's route next to the production decision, with flags for whether the decision and the rule matched. No route changes.
+
+- A $0 replay. A script rebuilds the table's facts from recorded runs and reports parity against production routes. No model, provider or integration calls.
+
+- A live switch, default OFF. It can only replace holds and person routes. It never creates a send the old logic did not make, leaves writer-output handoffs alone, and never skips the writer.
+
+The live switch reports what it did for each run: applied, send not taken, same send, or a writer-output handoff left alone. Those outcomes are what make the later parity numbers readable.
+
+### What the replay said
+
+The three intents gave three slightly different kinds of answer, and mixing them up would overstate the result.
+
+Cancellation was measured against final routes: 2,946 of 2,970 match, 99.2%. Of the 24 differences, 20 were sends of writer prose that the table holds, and 4 were template sends held at fire time because the shipment had changed. Every one had a name.
+
+Order status covered 4,755 runs. It matched the decision-time route 99.7% of the time and the final route 97.4%. The 122 differences from final split into 110 send-time holds, 6 manual reruns, 3 silent holds and 3 runs with no recorded decision. A seeded test over more than 6,000 inputs also showed the table and the old decision function agreeing every time.
+
+Return request covered 12,949 runs. Against decision-time routes, decision and rule matched on 12,946. Against final routes the decision matched 12,842, or 99.2%. The remaining 107 are 104 fire-time holds and 3 runs with no recorded decision-time event, and 104 plus 3 is exactly the gap.
+
+The gap between "decision time" and "final" is the whole point of reading these carefully. A table that decides before the writer will never see a hold that fires after it. That is not a table bug, but you only know that if you can name every difference.
+
+### A one-line bug the build found
+
+Building the cancellation table surfaced a check that read a missing receipt as valid: cancellationHumanReviewReceiptValid treated undefined as acceptable. The fix was a one-line change to != null. It had been harmless, because the scope check also needs the exact template text. It is the kind of thing you only find when you write the rules down as an ordered list and ask what each row assumes.
+
+### Retiring one duplicate hold
+
+Once the tables existed, the same decision was being made twice. PR #811 started with an inventory of every place after the writer that re-decides a cancellation, order status or return route. Each one was replayed at $0 over the 1-28 December runs against the tables, and a new read-only live parity tool named every divergence by the override that caused it.
+
+The rule I wrote into the code: an override is retired only when it never changed a route the table did not already give. Across 20,667 runs, the endorsed-return limit hold fired 8 times, and all 8 had the table's route. Two more on 29 December matched too. So that one hold was retired, behind a switch that defaults on in code, where off restores the old path.
+
+Only that one. The manual reruns, the device knowledge-base hold, the two-outcome wrapper (1,502 of 1,502 agreeing) and the cancellation reply checks (173 of 173) stayed, either because the table does not decide them or because they act as a second guard on sends.
+
+#### The bug the live numbers caught
+
+After the return table went live, an applied RT7 route carried no priorMatchedRule, so the blocked reply was offered in the person's private note. That happened on 2 runs on 29 December. The fix makes the no-draft shape (no helpdesk draft, no preview, a silent-hold note) follow RT7. The new tests each fail without the change. The effect is about 2 runs a week getting a silent human review, as the knowledge base requires, instead of a visible blocked draft.
+
+### Where it stands, and what I would not claim
+
+All three table switches ship default OFF in code, as an approved exception for a staged structural change. The live parity numbers in #811 show all three tables applied in production from 29 December 12:16 UTC, so they were turned on at runtime. I can't point to the PR or commit for that, and I won't say the defaults were flipped.
+
+There is also a gap between the plan and the timing. The switch was meant to go on after a 99% replay plus three days of live shadow parity. Shadow shipped to main the same morning the tables went live, so that did not happen as written. I have no record of a waiver, so I won't invent one.
+
+The live numbers cover only part of one day (29 December, from 12:16 UTC): cancellation 56 of 56 agree with the table, order status 76 of 76, returns 210 of 224. The 14 returns that differ are 10 device knowledge-base holds and 4 fire-time holds. That is a small sample, not long-run parity.
+
+I also found, and deliberately did not fix in the return PR, that the return stage still expands some retired troubleshooting markers whose bodies a later rule withholds. About 263 runs a week reach a person with no draft after the writer ran. The return routes also spend about $174 a week of writer and judge cost on runs whose route was already decided before the writer. The PR says plainly that this is not saved here, and neither is it a saving now.
+
+### What it adds up to
+
+Hold logic for three intents now lives in three readable tables, shared through a common module for the route class, the posture step, the shadow record and the live outcome steps. Each was proven against recorded runs before it could touch a route, and the one duplicate hold I retired had fired 8 times with the same answer as the table every time.
+
+The habit that carried it was making every disagreement nameable. A parity figure of 99.2% says little. A parity figure where 20 differences are writer-prose sends the table holds, and 4 are shipments that changed, says what to do next.
+
+---
+
+## A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates
+
+URL: https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html
+Published: 2026-12-29
+Tags: LLM Pipelines, Integrity Receipts, Template Rendering, Customer Support AI
+Summary: The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.
+
+The integrity check at the send boundary of an AI customer-support pipeline I work on for an e-commerce client had never checked anything. A generic receipt check existed in the auto-send code, but no code produced a receipt, so the check always passed. It had been passing for as long as it existed.
+
+Over two days at the end of December I fixed that. Four PRs moved the assembled customer-facing templates onto one renderer that fills typed slots, fails closed, and emits a receipt the send boundary re-hashes. All four are merged and released to main. The headline result is a boring one, which is what I wanted: every offline replay came back byte-identical.
+
+A safety check with no producer is worse than no check. It passes, it shows up in the code, and everyone assumes it is doing something.
+
+### What the replays showed
+
+All of these are offline replays on recorded December production runs. They cost nothing, call no LLM and are read-only. They say nothing about live traffic after release.
+
+- Refund confirmations: 34 of 34 recoverable recordings rendered byte-identical to the old builder and to the reply that was actually sent. That covers 15 of 15 sent runs and 17 of 17 runs in the last 14 days.
+
+- Shipping templates: 42 recorded assemblies, 42 identical, 42 receipts that re-hash.
+
+- Cancellation templates: 30 recorded, 30 identical, 30 receipts.
+
+- Holding replies for a fourth family: 1,135 of 1,135 assemblies identical to the previous body and the stored reply.
+
+- Return-template markers: 2,566 expansions across 2,552 replies (880 of them sent). Each one was located exactly once, re-hashed, and named its knowledge-base source.
+
+Every render has a per-family switch, default on. With a switch off, that family uses its previous builder, exactly. That was the rule for every change in this rebuild: prove it offline first, then ship it behind a switch.
+
+### The problem: one receipt with nobody writing it
+
+The pipeline assembles customer replies from approved knowledge-base templates. The send boundary is supposed to confirm that what it is about to send still matches the approved template. But the generic receipt it checked had no producer. Meanwhile each template family had its own builder, its own receipt shape and its own recheck at send time. The issue that started this counted about 37 modules and roughly 5,000 lines of that pattern. The per-template shapers alone came to 376 lines, not the roughly 720 the issue first estimated.
+
+The fix was one renderer. It fills merge fields and {{slot}} placeholders from a typed slot list, and it fails closed: an unfilled slot or a leftover placeholder in any form means no render. A second function builds the receipt from the render. Choosing which variant of a template applies stays where it was.
+
+### PR 1: refund confirmations, and a lossy read-back
+
+The first PR took refund status through the renderer, plus the receipt wiring. The interesting bug was a design one. The send boundary hashes the text of the reply, but the HTML read-back of that reply is lossy. A receipt taken on plain text would have held every multi-paragraph send. So I added one shared derivation of the text the boundary hashes, used by both auto-send and the decision-time receipt. The same hash is computed in both places from the same code.
+
+If a reply does not carry the render exactly once, auto-send is blocked with its own hold code, and that code counts as a code miss in the auto-send metric, not as judgment. The new tests all fail without the change, which is the bar I hold new tests to.
+
+The replay also found a recording gap. Of 36 recorded refund confirmations, 2 could not be recovered because they predate template-version recording. That is why the count is 34, not 36.
+
+### PR 2: the rest of the assembled templates
+
+The second PR moved shipping, cancellation, a callback acknowledgement and a closing thank-you line onto the same renderer, one commit per family, each with its own switch. Receipts can now name a knowledge-base variant, and the variant is re-read from the serving contract at send time.
+
+Two caveats belong here. One shipping template had zero recorded assemblies in December: no qualifying input existed, and one candidate run had an ambiguous purchase. And the callback acknowledgement and the closing line are not yet published in the knowledge base, so they are proven on fixtures and pipeline tests only. Their switches are on, but there is nothing published to render, and I am not claiming those replies are live for customers.
+
+### PR 3: spans inside free-text drafts
+
+Return templates did not fit. Their markers are spans the pipeline writes inside a writer's free-text draft, so a whole-reply receipt cannot cover them. Until this PR, nothing checked that an expanded span reached the customer unedited.
+
+So return markers did not move onto the renderer. They got a different receipt shape. Each expansion is recorded with its template id, its knowledge-base source and its exact text. The orchestrator then locates each expansion exactly once in the boundary text and stores a span receipt: an offset and a SHA-256. At the boundary there are two new holds. A missing span blocks the send. A span whose hash no longer matches holds it as edited. The boundary also re-reads each source, so a knowledge-base change during the send delay holds the reply.
+
+The same PR moved the holding replies for the fourth family onto the shared renderer, which is where the 1,135 figure comes from.
+
+### PR 4: a one-line label
+
+The last PR changed one line. The new Settings label for the fourth family shared a nine-word run with the knowledge base, which tripped the guard that keeps knowledge-base text out of code. The fix was label text only. It is a small thing, but it shows the guard working on my own change the day I wrote it.
+
+### What I did not find, and what is still open
+
+I found no drift. Not one template rendered differently from the old builder on any recorded run. The bugs were in the checks around the templates, not in the template output.
+
+One pre-existing bug I left alone and noted as tracked separately: a fire-time recheck in auto-send reads a fact from the wrong place, so it has never run. There were zero such holds across 15 sends. It is on a list, not fixed.
+
+I also have no post-release numbers. The PRs state no effect on auto-send rate, cost or latency, and I have not verified any, so I am not quoting any.
+
+### What it adds up to
+
+Before these PRs, the last check before a customer reply went out could not fail for template text. Now the text the customer receives can be compared with the approved template, and an edited or dropped template span holds the send instead of going out. The release branches passed typecheck, lint and the full test suite at each step, the last at 972 test files and 22,064 tests.
+
+The habit that made it safe was older than this work: replay recorded runs at no cost, demand byte equality, ship behind a default-on switch that restores the old behaviour exactly. The new habit is to ask of every check what produces the thing it verifies. If the answer is nothing, it is decoration.
+
+---
+
+## Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs
+
+URL: https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html
+Published: 2026-12-29
+Tags: LLM Judge, Replay Testing, Feature Flags, Cost Reduction
+Summary: Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.
+
+The safety judge in an AI customer-support pipeline for an e-commerce client is an LLM that reviews every drafted reply before it goes out. Over time it had become a pile of checks. An audit found 85 checks ran in 14 days, 14 of them never failed, and 3 only recorded. So I spent two days simplifying it, and the honest headline is that the $0 replays said the savings are small.
+
+One change removes 1 decisive hold in 14 days. Another saves about 6.5 judge calls and $0.42 a week. The third is worth at most 4 tickets a week on its own, and the rest of its value depends on a paid replay that had not run when I wrote this.
+
+The most useful output of a replay is sometimes a smaller number than the one you hoped for, and a change that ships only the part the replay supports.
+
+### Three changes, shipped in order over 28 and 29 December
+
+All three merged into integration branches first, then reached main through release PRs on 29 December. The first two ship on. The third ships off.
+
+- Read an inconsistent judge verdict per item instead of holding it.
+
+- Replace the judge call with a deterministic integrity check for one kind of reply.
+
+- Make the judge one call with a structured verdict per check, and repair mechanical failures in code before asking an LLM to rewrite.
+
+### 1. An inconsistent verdict that was only a re-quote
+
+The judge sometimes contradicts itself. Most of those cases are real, and a human should look. One kind is not: the judge re-quotes a customer's question in its own words, and that paraphrase makes its record look inconsistent.
+
+The new rule is narrow. If the inconsistent row matches a request the classifier already verified in the customer's message, and its answer is quoted from this reply, the judge's own per-check verdicts stand. There is no hold and no second judge call. Every other inconsistency holds, or takes the existing one re-ask, exactly as before. The outcome is recorded as a visible, passed, non-blocking row, so a reviewer can see the judge was read per item.
+
+The replay ran on recorded rows from 14 to 27 December, through the production function, at $0. It covered 453 consistency rows. Of the 159 that were decisive, 139 are policy holds and stay. One decisive hold was removed, and the AI QA reviewer had called that draft "send". None of the 79 do-not-send auto-sends are affected. Up to 10 re-asks a fortnight become per-item reads with the same route, but I kept the re-ask itself, because it currently clears 18 exception-quote cases a fortnight.
+
+That is a small gain. It ships behind a switch that defaults on, and turning it off restores the previous behaviour.
+
+### 2. A template does not need a judge, but only some of them
+
+Some replies are not written by a model at all. They are one whole cancellation template assembled in code and already released for exact-copy auto-send by its own receipt. Sending those through an LLM judge is a cost and about 10 seconds of decision latency for very little information.
+
+I deliberately left this out of the first change. The $0 counterfactual for a template skip at that point would have released 12 template drafts in 14 days, and the AI QA reviewer approved none of them: 0 send, 5 needs correction, 3 do not send. It waited for the slot-fact and selection fixes, and came back as its own change with a different rule table.
+
+The integrity check records a passing row instead of calling the judge when the receipt re-hashes on, and covers, the whole outgoing text, no placeholder is left, no return is named, there is no risk flag, and every customer request is the action the template handles. Any miss keeps the judge exactly as before, and every deterministic gate still runs. The rule table lives in code, and a family of templates joins it only with its own replay.
+
+The replay covered 108 assembled template runs from 1 to 28 December. The check passes 26 cancellation-template runs where the judge had held none, and the AI QA reviewer rated 20 of those send and left 6 unreviewed. It releases 0 judge holds. Even with every family added, it releases 0 of the 15 judge-only holds. Refund confirmations and one failed-delivery template stay on the judge, because their judge holds were real defects that only the judge saw.
+
+So the result is about 6.5 judge calls and $0.42 a week, and no send is gained. The 73 judge-only blocks of approved copy in the audit turned out to be writer drafts, not code-assembled templates.
+
+#### The bug the receipt alone would have missed
+
+While building it I found that a template receipt by itself accepts a reply that carries the template plus extra text. The integrity check requires whole-reply coverage. Without that condition, 2 of the tests fail. The send-time receipt is unchanged.
+
+#### A dead check
+
+The same change removed one check, customer_not_excluded. Its input was hard-coded to false at both call sites, and it had 0 failures in 288,252 rows.
+
+### 3. One judge call, and code repairs before regeneration
+
+This is the big one, and it ships off. A flag named judge_single_call_enabled is false unless a row explicitly sets it true. A missing row, a malformed value or a failed read all mean the previous path exactly. The PR marks it as structural and default off, because it replaces the judge on every free-text reply. It switches on only after the paid replay meets the pass bar set in the audit.
+
+A writer-composed reply gets one judge call with five structured checks: grounded in sources, answers the ask, no contradiction with the knowledge base, tone, and safety. Code binds every finding to the reply, the customer's words or the named supplied passage. A finding that quotes nothing checkable is not a hold, and the safety check fails closed. Exact required sentences are checked in code, not by the model.
+
+There is no verdict re-ask and no JSON-repair retry. An unusable verdict is one failed blocking row. The claim-ledger verifier does not run beside it.
+
+The cost inventory for 14 to 27 December explains the motive. The pipeline made about 1.18 judge evaluations per free-text run at $0.111 a call, and the claim verifier added about 4,000 calls a week until 25 December.
+
+#### Repair in code first
+
+A draft held only by mechanical failures now gets a code repair, then the full gate again, before any regeneration. The repaired text is kept only if every check passes, and every attempt is audited. There are four repair classes:
+
+- a sentence with a forbidden phrase
+
+- the form of a carrier tracking link
+
+- the spelling of a merge tag
+
+- one missing exact required sentence
+
+The ceiling here is low, and the PR says so. Truly mechanical sole holds number about 17 to 21 in four weeks. In its words, code repairs alone are worth at most 4 tickets a week, so the expected gain rests on the judge redesign and needs the paid replay.
+
+### What is not proven
+
+I built the replay harness for the single judge. It feeds recorded writer output through the current gates, with the judge in live or mock mode and a per-day cap on actual spend. In mock mode it made one single-judge call per judged case at $0 on 6 recorded cases. The paid run is 450 cases plus a 36-case control on the old judge, about $32, split over two days to fit the daily cap. It needed clearance to use the key and had not run when the PRs merged.
+
+So I have no measured hold rate or cost change for the single judge. The PR also does not include a per-category switch or an end-to-end test of a mechanical repair through the whole pipeline.
+
+### What it adds up to
+
+Two small changes are merged to main and on by default, each with a replay behind it and an off switch. One large change is merged to main and off, waiting for a replay that can prove it. Tests for each fail without the change, and each release gate passed tsc, lint and the full test suite.
+
+The habit that paid off was writing the counterfactual first. It is why the template skip left the first change, why refund confirmations stay on the judge, and why I can say the savings are small without guessing. Earlier posts covered this judge's output schema and the cost levers around it. This one was about deciding which checks earn their call.
+
+---
+
+## A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send
+
+URL: https://humzatareen.com/blog/case-state-check-before-auto-send.html
+Published: 2026-12-27
+Tags: LLM pipelines, Customer support automation, Replay testing, Feature flags
+Summary: A send-time check held 39 of 86 sends, all for the same reason, because it read the turn's own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.
+
+A send-time check I added to an AI customer-support pipeline held 39 of the 86 sends it gave a definite verdict on, in its first days live. Every one of the 39 had the same verdict: the customer wrote again. That looked like a busy inbox. It was partly the check reading the turn's own message as a new customer message. A ledger replay with the corrected rule released 37 of those 39 holds and kept 2, both with a real newer message.
+
+This post covers four pull requests on the send step of an e-commerce client's pipeline: the case-state check, a cleanup of the send step, an outcome record with a record-only breaker, and the fix for the check's own false positives. All four are merged and released. The new behaviours sit behind switches, and the fix to the check's own rule runs under the check's existing switch.
+
+A replay that predicts about 20 new holds a week is a forecast. The live number was the one that showed the check was reading its own input wrong.
+
+### The check: has the case moved while the reply waited?
+
+The pipeline decides on a reply, then waits in a send delay before sending. A lot can happen in that window. The customer writes again, a person answers from the helpdesk, or a second ticket opens for the same case.
+
+The first PR adds one more check after all the existing send-time checks. At decision time the pipeline stores a fingerprint of the case, taken from the conversation ledger. When the delayed sender fires, it reads the case again and compares. It holds the reply (case_changed_at_fire_time) when:
+
+- the customer wrote,
+
+- a person replied,
+
+- the pipeline itself replied on another ticket of the same case,
+
+- a person has pending work on another ticket (a callback, a return, a refund, a cancellation), or
+
+- another ticket opened during the delay.
+
+Three rules keep it from getting in the way. A ticket closing never holds. An "unknown" read (no snapshot, no case, a stale or failed read) never holds, and never releases a hold from the existing checks. And no existing check was removed. A held reply lands in the helpdesk compose box as a draft, with a private note naming what changed, and every check writes an audit row.
+
+Before shipping I replayed 14 days of queued sends at $0: 2,114 of them. In 175 cases the case had changed during the delay, and the existing reasons already held 134. The new check added 41 holds on 41 tickets, about 20 a week, and 38 of them were because the customer had written on another ticket. Those new holds needed a person within 48 hours in 66% of cases, against 44% for sends whose case did not move. The replay put the cost at about 12 fewer auto-sends a week, an estimate and not a live measurement.
+
+### Cleaning up the send step
+
+The second PR fixed three smaller things in the same step.
+
+Newer ticket first. When one sender has replies queued on two tickets, the newer ticket's reply now goes and the older one is held. A reply already out still holds every later one, and a reserved delivery counts as out. In a chained replay using the guard's own rule, the old order reproduced 68 of 75 real holds. The new order released 32 newer replies and held 43 older ones, with net auto-sends about unchanged. The held older reply gets a visible handoff: a draft plus a private note saying the customer's newer email on another ticket is being answered.
+
+An honest skip label. The skip reason reviewer_acted was vague. Across 14 days, all 65 of those skips were replies sent in the helpdesk, each with an external-send event between run start and skip. I split it into person_replied_in_helpdesk and reviewer_acted_in_pipeline. Same stop, same metric family, and the old name stays mapped for history.
+
+Counts that keep the first decision. A run decided as an auto-send and then held at send time used to change how it was counted. Report counts now read the first decision from the hold's own audit row, so the routing row stays unchanged and there is no migration. The send path also stopped inserting missing settings rows when it took its lock.
+
+### An outcome record, and a breaker that only records
+
+The third PR asks a different question: after a reply went out automatically, did it turn out well? An hourly worker writes one outcome row per auto-sent run, at 48 hours and again at 7 days. The signals are yes/no: the customer re-contacted on the ticket, a new ticket from the same address, a person's reply, a reopen, an AI quality-check "do not send", customer-support flags.
+
+One rule matters more than the rest. A reply that asks the customer a question does not count the customer's answer, the reopen or a person's reply as bad. Without that split, a replay tripped return_request and device_assistance on customers simply answering our own clarifying questions. With it, both disappear.
+
+On top of the records sits a per-intent breaker. It compares the last 3 days of mature 48-hour records with that intent's previous 30 days. It trips only when the rate is at least 10 points higher and an exact one-sided binomial test gives p at or below 0.001, with at least 20 sends in the window and 40 in the baseline.
+
+It shipped record-only. The record switch is on, and it marks which runs a trip would have drafted, with no route changes. The enforcement switch is off. When someone turns it on, a tripped intent's auto-sends become drafts until a person re-arms it in settings.
+
+The replay covered 1 Nov to 29 Dec: 6,439 sends across 16 intents. It produced exactly two record-only trips, both order_status, and the result held for significance levels from 0.01 to 0.0001 and lifts from 5 to 15 points. Both fell inside a known order-status incident, and the first came 6 days before customer support raised it. I can't tell you what the breaker has recorded live, because nothing I have verified reports that. The evidence is the replay.
+
+### The live numbers looked wrong
+
+Back to the check from the first PR. Two days after it shipped I looked at what it had done in production: 39 holds out of 86 definite verdicts, all customer_wrote. The replay had predicted about 20 holds a week. The live rate looked far higher, and one reason covering every hold was suspicious on its own.
+
+Of the 39 holds, 30 had a customer-support outcome recorded, and in 12 of those 30 the customer never got a reply. The auto-send metric filed these as person_acted, so they never showed up as engine misses.
+
+#### The cause
+
+For the run's own ticket, the check compared the newest customer message in the ledger against the turn's received time. But the ledger stamps the turn's own message 13 to 47 seconds after that received time. So once the run's own decision event moved the state version, the turn itself read as the customer writing again. Of the 39 held runs, 35 had a decision-time customer timestamp later than the received time. I inspected four ledger rows: in each, the only own-ticket customer message was the turn itself.
+
+#### The fix
+
+On the run's own ticket, a customer message now counts only when it is newer than both the turn and the decision's own read. That mirrors the rule already used for sibling tickets. A message arriving between the turn and the decision is caught earlier in the same send path by the live helpdesk check, so nothing is lost.
+
+The diff was small: 21 lines added and 3 removed across two files. Two new tests: one where the turn's own message is stamped after the received time and must leave the case unchanged, and one where an own-ticket message newer than the decision's read must still hold. Both fail on the old code and pass with the fix.
+
+Then the replay, ledger only, at $0: of the 39 live verdicts, 37 release and 2 still hold on a real newer message. The fix is released and still firing live. I have no post-fix live count yet, so the 37 is a replay result, not a number of wrongly held sends that later went out.
+
+### What it adds up to
+
+- A replay is a forecast, not a measurement. The $0 replay predicted about 20 holds a week and did not catch the self-read. Live traffic did.
+
+- One reason for every hold is a signal. All 39 holds had the same label. A busy inbox produces a mix.
+
+- Ship behaviour behind switches. Four switches default on, and the enforcing breaker defaults off. The new checks and the breaker can be turned off without a deploy.
+
+One follow-up is still open. The auto-send metric classes case_changed_at_fire_time as person_acted even when no person acted. That needs its own issue, and until it is fixed the holds will keep hiding inside that bucket in the reports.
+
+---
+
 ## Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions
 
 URL: https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html

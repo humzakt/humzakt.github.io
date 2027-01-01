@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One KB Renderer and Receipts | LLM Pipelines — Humza Tareen</title>
+  <meta name="description" content="The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="LLM Pipelines, Integrity Receipts, Template Rendering, Customer Support AI">
+  <link rel="canonical" href="https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates">
+  <meta property="og:description" content="The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/one-kb-renderer-integrity-receipts-send-boundary.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="LLM Pipelines">
+  <meta property="article:tag" content="Integrity Receipts">
+  <meta property="article:tag" content="Template Rendering">
+  <meta property="article:tag" content="Customer Support AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates">
+  <meta name="twitter:description" content="The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/one-kb-renderer-integrity-receipts-send-boundary.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates",
+    "description": "The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.",
+    "image": "https://humzatareen.com/blog/og/one-kb-renderer-integrity-receipts-send-boundary.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html"},
+    "url": "https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html",
+    "keywords": ["LLM Pipelines", "Integrity Receipts", "Template Rendering", "Customer Support AI"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"One KB Renderer and Receipts"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-29">December 29, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">LLM Pipelines</span>
+        <span class="blog-tag">Integrity Receipts</span>
+        <span class="blog-tag">Template Rendering</span>
+        <span class="blog-tag">Customer Support AI</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>The integrity check at the send boundary of an AI customer-support pipeline I work on for an e-commerce client had never checked anything. A generic receipt check existed in the auto-send code, but no code produced a receipt, so the check always passed. It had been passing for as long as it existed.</p>
+
+      <p>Over two days at the end of December I fixed that. Four PRs moved the assembled customer-facing templates onto one renderer that fills typed slots, fails closed, and emits a receipt the send boundary re-hashes. All four are merged and released to main. The headline result is a boring one, which is what I wanted: every offline replay came back byte-identical.</p>
+
+      <blockquote>
+        A safety check with no producer is worse than no check. It passes, it shows up in the code, and everyone assumes it is doing something.
+      </blockquote>
+
+      <h2>What the replays showed</h2>
+
+      <p>All of these are offline replays on recorded December production runs. They cost nothing, call no LLM and are read-only. They say nothing about live traffic after release.</p>
+
+      <ul>
+        <li>Refund confirmations: 34 of 34 recoverable recordings rendered byte-identical to the old builder and to the reply that was actually sent. That covers 15 of 15 sent runs and 17 of 17 runs in the last 14 days.</li>
+        <li>Shipping templates: 42 recorded assemblies, 42 identical, 42 receipts that re-hash.</li>
+        <li>Cancellation templates: 30 recorded, 30 identical, 30 receipts.</li>
+        <li>Holding replies for a fourth family: 1,135 of 1,135 assemblies identical to the previous body and the stored reply.</li>
+        <li>Return-template markers: 2,566 expansions across 2,552 replies (880 of them sent). Each one was located exactly once, re-hashed, and named its knowledge-base source.</li>
+      </ul>
+
+      <p>Every render has a per-family switch, default on. With a switch off, that family uses its previous builder, exactly. That was the rule for every change in this rebuild: prove it offline first, then ship it behind a switch.</p>
+
+      <h2>The problem: one receipt with nobody writing it</h2>
+
+      <p>The pipeline assembles customer replies from approved knowledge-base templates. The send boundary is supposed to confirm that what it is about to send still matches the approved template. But the generic receipt it checked had no producer. Meanwhile each template family had its own builder, its own receipt shape and its own recheck at send time. The issue that started this counted about 37 modules and roughly 5,000 lines of that pattern. The per-template shapers alone came to 376 lines, not the roughly 720 the issue first estimated.</p>
+
+      <p>The fix was one renderer. It fills merge fields and <code>{{slot}}</code> placeholders from a typed slot list, and it fails closed: an unfilled slot or a leftover placeholder in any form means no render. A second function builds the receipt from the render. Choosing which variant of a template applies stays where it was.</p>
+
+      <h2>PR 1: refund confirmations, and a lossy read-back</h2>
+
+      <p>The first PR took refund status through the renderer, plus the receipt wiring. The interesting bug was a design one. The send boundary hashes the text of the reply, but the HTML read-back of that reply is lossy. A receipt taken on plain text would have held every multi-paragraph send. So I added one shared derivation of the text the boundary hashes, used by both auto-send and the decision-time receipt. The same hash is computed in both places from the same code.</p>
+
+      <p>If a reply does not carry the render exactly once, auto-send is blocked with its own hold code, and that code counts as a code miss in the auto-send metric, not as judgment. The new tests all fail without the change, which is the bar I hold new tests to.</p>
+
+      <p>The replay also found a recording gap. Of 36 recorded refund confirmations, 2 could not be recovered because they predate template-version recording. That is why the count is 34, not 36.</p>
+
+      <h2>PR 2: the rest of the assembled templates</h2>
+
+      <p>The second PR moved shipping, cancellation, a callback acknowledgement and a closing thank-you line onto the same renderer, one commit per family, each with its own switch. Receipts can now name a knowledge-base variant, and the variant is re-read from the serving contract at send time.</p>
+
+      <p>Two caveats belong here. One shipping template had zero recorded assemblies in December: no qualifying input existed, and one candidate run had an ambiguous purchase. And the callback acknowledgement and the closing line are not yet published in the knowledge base, so they are proven on fixtures and pipeline tests only. Their switches are on, but there is nothing published to render, and I am not claiming those replies are live for customers.</p>
+
+      <h2>PR 3: spans inside free-text drafts</h2>
+
+      <p>Return templates did not fit. Their markers are spans the pipeline writes inside a writer's free-text draft, so a whole-reply receipt cannot cover them. Until this PR, nothing checked that an expanded span reached the customer unedited.</p>
+
+      <p>So return markers did not move onto the renderer. They got a different receipt shape. Each expansion is recorded with its template id, its knowledge-base source and its exact text. The orchestrator then locates each expansion exactly once in the boundary text and stores a span receipt: an offset and a SHA-256. At the boundary there are two new holds. A missing span blocks the send. A span whose hash no longer matches holds it as edited. The boundary also re-reads each source, so a knowledge-base change during the send delay holds the reply.</p>
+
+      <p>The same PR moved the holding replies for the fourth family onto the shared renderer, which is where the 1,135 figure comes from.</p>
+
+      <h2>PR 4: a one-line label</h2>
+
+      <p>The last PR changed one line. The new Settings label for the fourth family shared a nine-word run with the knowledge base, which tripped the guard that keeps knowledge-base text out of code. The fix was label text only. It is a small thing, but it shows the guard working on my own change the day I wrote it.</p>
+
+      <h2>What I did not find, and what is still open</h2>
+
+      <p>I found no drift. Not one template rendered differently from the old builder on any recorded run. The bugs were in the checks around the templates, not in the template output.</p>
+
+      <p>One pre-existing bug I left alone and noted as tracked separately: a fire-time recheck in auto-send reads a fact from the wrong place, so it has never run. There were zero such holds across 15 sends. It is on a list, not fixed.</p>
+
+      <p>I also have no post-release numbers. The PRs state no effect on auto-send rate, cost or latency, and I have not verified any, so I am not quoting any.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Before these PRs, the last check before a customer reply went out could not fail for template text. Now the text the customer receives can be compared with the approved template, and an edited or dropped template span holds the send instead of going out. The release branches passed typecheck, lint and the full test suite at each step, the last at 972 test files and 22,064 tests.</p>
+
+      <p>The habit that made it safe was older than this work: replay recorded runs at no cost, demand byte equality, ship behind a default-on switch that restores the old behaviour exactly. The new habit is to ask of every check what produces the thing it verifies. If the answer is nothing, it is decoration.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="kb-text-out-of-code-shingle-guard.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Keeping Knowledge-Base Text Out of Code: A Hashed 9-Word Guard and Reads by Role</a><br><span style="color:#8892b0;font-size:13px;">Reads by role is what the send-time recheck uses here, and the last PR was tripped by that same 9-word guard.</span></li>
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The earlier receipts post; this one covers the customer-text side and uses the same prove-offline-first replay habit.</span></li>
+        <li style="margin-bottom:12px;"><a href="ai-autosend-rate-two-rates-dated-definitions.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</a><br><span style="color:#8892b0;font-size:13px;">The new hold codes are counted as code misses in the auto-send metric described there.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

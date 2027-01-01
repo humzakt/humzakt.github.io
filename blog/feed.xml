@@ -9,13 +9,91 @@
     <link>https://humzatareen.com/blog.html</link>
     <atom:link href="https://humzatareen.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:25:45 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 13:30:23 +0000</lastBuildDate>
     <copyright>Copyright 2026 Humza Tareen</copyright>
     <image>
       <url>https://humzatareen.com/suit-blue-bg.jpg</url>
       <title>Humza Tareen — Engineering Blog</title>
       <link>https://humzatareen.com/blog.html</link>
     </image>
+
+    <item>
+      <title>One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce</title>
+      <link>https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.</description>
+      <category>Shadow rollout</category>
+      <category>LLM pipelines</category>
+      <category>Debounce</category>
+      <category>Feature flags</category>
+    </item>
+
+    <item>
+      <title>Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor</title>
+      <link>https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won&#x27;t save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.</description>
+      <category>Prompt editor</category>
+      <category>Preview fidelity</category>
+      <category>Code review</category>
+      <category>Step Agents</category>
+    </item>
+
+    <item>
+      <title>Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch</title>
+      <link>https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.</description>
+      <category>Rule tables</category>
+      <category>Shadow replay</category>
+      <category>LLM pipelines</category>
+      <category>Feature flags</category>
+    </item>
+
+    <item>
+      <title>A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates</title>
+      <link>https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.</description>
+      <category>LLM Pipelines</category>
+      <category>Integrity Receipts</category>
+      <category>Template Rendering</category>
+      <category>Customer Support AI</category>
+    </item>
+
+    <item>
+      <title>Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs</title>
+      <link>https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.</description>
+      <category>LLM Judge</category>
+      <category>Replay Testing</category>
+      <category>Feature Flags</category>
+      <category>Cost Reduction</category>
+    </item>
+
+    <item>
+      <title>A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send</title>
+      <link>https://humzatareen.com/blog/case-state-check-before-auto-send.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/case-state-check-before-auto-send.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>A send-time check held 39 of 86 sends, all for the same reason, because it read the turn&#x27;s own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.</description>
+      <category>LLM pipelines</category>
+      <category>Customer support automation</category>
+      <category>Replay testing</category>
+      <category>Feature flags</category>
+    </item>
 
     <item>
       <title>Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</title>

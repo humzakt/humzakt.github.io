@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step Agents preview fidelity | Prompt editor — Humza Tareen</title>
+  <meta name="description" content="A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won&#x27;t save misleads operators.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Prompt editor, Preview fidelity, Code review, Step Agents">
+  <link rel="canonical" href="https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor">
+  <meta property="og:description" content="A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won&#x27;t save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/step-agents-editor-preview-fidelity.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-30T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Prompt editor">
+  <meta property="article:tag" content="Preview fidelity">
+  <meta property="article:tag" content="Code review">
+  <meta property="article:tag" content="Step Agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor">
+  <meta name="twitter:description" content="A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won&#x27;t save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/step-agents-editor-preview-fidelity.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor",
+    "description": "A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won't save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.",
+    "image": "https://humzatareen.com/blog/og/step-agents-editor-preview-fidelity.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html"},
+    "url": "https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html",
+    "keywords": ["Prompt editor", "Preview fidelity", "Code review", "Step Agents"],
+    "articleSection": "Engineering"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Step Agents preview fidelity"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-30">December 30, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Prompt editor</span>
+        <span class="blog-tag">Preview fidelity</span>
+        <span class="blog-tag">Code review</span>
+        <span class="blog-tag">Step Agents</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>The Step Agents screen is where an operator edits the prompts, check wording and variables of an enterprise workflow platform that generates RL-environment tasks. After a QA review of it, I fixed five places where the screen showed something different from what the pipeline runs or saves. All five PRs are merged. Only one of them is in the shared QA branch, though. The other four are merged into a stack whose parent PR is still open with changes requested.</p>
+
+      <p>None of this has production numbers, because Step Agents config is not in production yet. The outcome is qualitative: the preview renders with the variables you typed, the check-wording editor says what the judge will receive, search finds text you edited, and an empty block tells you why it won't save.</p>
+
+      <blockquote>
+        An editor that shows one thing and runs another is worse than no editor. The operator trusts the screen, so every gap between screen and pipeline becomes a wrong run.
+      </blockquote>
+
+      <p>This is the follow-up to <a href="step-agents-editor-shared-validators.html">the post on sharing validators with the pipeline</a>. That one was about what the editor refuses to save. This one is about what it displays.</p>
+
+      <h2>Preview ignored unsaved variables (AGT-2937, #1944)</h2>
+
+      <p>An operator changes a project variable, clicks preview, and sees the prompt rendered with the old saved value. The fix sends the editor's unsaved variables, new and changed, to the preview route, and the preview says on screen that it used them. The route schema, the route and the preview component all changed.</p>
+
+      <p>The automated review on the PR found the part I had wrong within two minutes. Deleting a variable still previewed the saved value, while the note claimed the draft was applied. Nine minutes after the first commit I pushed the follow-up:</p>
+
+      <ul>
+        <li>The preview applies the full unsaved variable map.</li>
+        <li>Deleting a project override restores the platform value when one exists. The project-over-platform layering is the same one from <a href="step-agents-cutover-sparse-backfill-release.html">the cutover post</a>.</li>
+        <li>If the template renders a deleted variable that has no inherited value, preview returns HTTP 422 instead of a blank.</li>
+        <li>The 422 message says whether the draft, the saved settings or the shipped defaults failed.</li>
+        <li>Preview never saves the draft.</li>
+      </ul>
+
+      <p>The PR then sat for about six days and ten commits, mostly merges of the QA branch while the editor was being split underneath it. The final merge of that branch ran 392 step-agents tests and a Docker typecheck, all passing. It merged on December 30 into the QA branch. It is not on <code>main</code>, which does not have Step Agents config at all.</p>
+
+      <h2>The judge gets the text as written (AGT-2934, #1984)</h2>
+
+      <p>Check wording is the text a judge model receives for a quality check. The editor's preview of it did not match that text, and the editor implied Liquid templating worked there.</p>
+
+      <p>My first version filled the runtime's placeholders in the preview and labelled Liquid "not supported". The reviewer pulled that apart by reading the code. <code>checkText</code> in the judge prompts returns the override as-is, and <code>buildJudgeUserPrompt</code> inserts it without filling placeholders or rendering Liquid. Saved check wording reaches the judge as written. So the preview I had built showed a rewritten text the judge never sees, and the label warned about a limitation that wasn't the real behaviour.</p>
+
+      <p>Nine minutes after that first version, the review commit removed both. The final editor shows the text unchanged, with one line of helper text: "Liquid tags and filters are sent to the judge as written." A new golden test pins it by checking that Liquid text stays intact inside the anti-leak-scan check's user prompt. The reviewer also noted that check prompts have no entries in the placeholder table, so I dropped the checklist line that promised "placeholders described".</p>
+
+      <p>The PR title and description still describe the first version. The code is what shipped, and the reviewer flagged the stale text. If you read that PR, trust the diff.</p>
+
+      <h2>Stop offering wording operators shouldn't edit (AGT-2552, #1978)</h2>
+
+      <p>The editor offered internal prompt wording, such as the focused-edit rule that default first messages quote. An operator who edited that was changing something the pipeline treats as internal. The change states the rule as plain text in the default first messages. The <code>focused_edit_rule</code> template variable still renders, and the repair rounds still read a saved edit of the shared rule. The "Other wording" list and the Quality judge page now show only when a project already has saved edits, so saved judge overrides keep applying.</p>
+
+      <p>The constraint was the same one as in the first Step Agents work: rendered prompts stay byte-identical. The system-prompt golden test is unchanged and passes. The one visible effect is that every stage's default hash changes, so an edited template sees a "default changed" banner once.</p>
+
+      <p>The reviewer approved only after accepting that Step Agents config isn't on <code>main</code>, so production has none to lose. They asked me to check QA for saved edits of that rule. I also dropped a preflight script from the PR for the same reason: there is nothing in production to migrate.</p>
+
+      <p>I left things out on purpose. The "After golden data" editor, the Required output editor and removing the judge page entirely are follow-ups, not part of this PR. This PR belongs to a QA audit of 22 issues, and these five are a subset of that audit, not all of it.</p>
+
+      <h2>Filter finds edited text (AGT-2935, #1983)</h2>
+
+      <p>"Filter prompt blocks" searched block ids and default text. If you had edited a block, the words you wrote weren't searchable. It now searches the edited text too. My validation step was to add a nonsense word to a block, filter by it, and expect the edited block in the list.</p>
+
+      <p>The matching rules are small: trimmed and case-insensitive, the id always matches, and default and edited wording are searched only when the query is longer than two characters. Review found two bugs in my first version:</p>
+
+      <ul>
+        <li>Editing a block so its text stopped matching the filter made the block vanish mid-keystroke. The fix keeps a filtered block visible until the filter changes or another block is picked.</li>
+        <li>A null-blur case, from a window blur or a click on the default text, dropped the kept block. A later commit remembers the kept block per agent, so switching the "Wording for" selector no longer carries a block across, and Reset clears it.</li>
+      </ul>
+
+      <h2>A blank block now says why (AGT-2926, #1981)</h2>
+
+      <p>Clear a prompt block and it could not be saved, with nothing saying why. Now the block is flagged inline with a reason, it is not shown as Edited, and the Save banner names it: "Fix the empty prompt block &lt;block&gt; in &lt;location&gt; before saving." For judge blocks the location reads like "Verifiers · Quality checks".</p>
+
+      <p>The reviewer requested changes once, and the blocking case was a good one. A blank block for an agent with no page in the editor, such as <code>verifier_regen</code>, blocked Save even though the editor never shows that block. Their probe set Max turns to 40 on such an agent and Save stayed blocked for a field nobody could see. The fix skips blank-block validation for agents with no page, and the same probe now gives no alert, enables Save and sends the block back unchanged. The same held for <code>harbor_verdict</code> and <code>legacy_output</code>. The change added a validation module and two test files, 246 and 58 lines.</p>
+
+      <h2>Why four of these are restacks</h2>
+
+      <p>Four of the five PRs replace earlier ones (#1900, #1957, #1959, #1960). The restack commits were unsigned and repository rules block force-push, so each went up again with the same content and signed commits. Review history lives on the old PRs. I mention it because if you try to follow the trail, it splits.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Each fix came from comparing what the screen claimed with what the code does. Two of my first versions were wrong in the same way: the preview note that said the draft was applied, and the judge-wording preview that rewrote text the judge never rewrites. In both cases the reviewer read the code path instead of the UI, and that was the check that mattered.</p>
+
+      <p>The honest state: all five are merged. #1944 is in the shared QA branch. The other four are merged into a stack branch, under a parent PR (#1977) that still has changes requested. The evidence is unit and component tests plus Docker builds. Not verified: a deployed click-through and a real run. That is the next step before I'd call any of it done.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="step-agents-editor-shared-validators.html" style="color:#64ffda;text-decoration:none;font-size:15px;">A Config Editor That Can't Save What the Pipeline Rejects: Hardening Step Agents</a><br><span style="color:#8892b0;font-size:13px;">The earlier half: what the editor refuses to save. This post covers what it displays.</span></li>
+        <li style="margin-bottom:12px;"><a href="configurable-step-agents-golden-hashes.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Prompt Changes Without a Deploy: Configurable Step Agents with Byte-Identical Defaults</a><br><span style="color:#8892b0;font-size:13px;">Introduces Step Agents and the byte-identical rule the wording change here keeps.</span></li>
+        <li style="margin-bottom:12px;"><a href="step-agents-cutover-sparse-backfill-release.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Releasing a Config Cutover Safely: One Release Commit, a Sparse Backfill, and a Migration That Broke Inheritance</a><br><span style="color:#8892b0;font-size:13px;">Explains the project-over-platform inheritance that the unsaved-variables preview layers on.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

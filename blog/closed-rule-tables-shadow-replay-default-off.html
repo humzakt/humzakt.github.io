@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closed rule tables for support routing — Humza Tareen</title>
+  <meta name="description" content="Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Rule tables, Shadow replay, LLM pipelines, Feature flags">
+  <link rel="canonical" href="https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch">
+  <meta property="og:description" content="Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/closed-rule-tables-shadow-replay-default-off.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Rule tables">
+  <meta property="article:tag" content="Shadow replay">
+  <meta property="article:tag" content="LLM pipelines">
+  <meta property="article:tag" content="Feature flags">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch">
+  <meta name="twitter:description" content="Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/closed-rule-tables-shadow-replay-default-off.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch",
+    "description": "Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.",
+    "image": "https://humzatareen.com/blog/og/closed-rule-tables-shadow-replay-default-off.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html"},
+    "url": "https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html",
+    "keywords": ["Rule tables", "Shadow replay", "LLM pipelines", "Feature flags"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Closed rule tables for support routing"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-29">December 29, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Rule tables</span>
+        <span class="blog-tag">Shadow replay</span>
+        <span class="blog-tag">LLM pipelines</span>
+        <span class="blog-tag">Feature flags</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>Three intents in an AI customer-support pipeline for an e-commerce client now decide their route from a closed, ordered rule table instead of hold logic scattered across the pipeline. Before any of it could change a route, a $0 replay over 1-28 December checked the tables against production. The return table matched the decision-time route on 12,946 of 12,949 return runs. Cancellation matched final routes on 2,946 of 2,970, and I could explain all 24 differences. The last PR in the series retired one duplicate hold and is expected to gain or lose 0 sends.</p>
+
+      <blockquote>
+        A rule table earns its place only after it has been shown to agree with what production already does, on real recorded runs, at zero cost.
+      </blockquote>
+
+      <h2>What a rule table is here</h2>
+
+      <p>For each of three intents (cancellation, order status, return request) the table is one pure function: an ordered list of rows, first match wins, that names the run's route from facts known before the writer runs. The rule strings are the ones production already emitted. The table decides the route only. The writer still runs on every route, which was a deliberate rule, not an oversight.</p>
+
+      <p>The return table, for example, runs from blocking risk and restricted output through handoffs, sensitive topics and posture, then the check holds (input, output, judge, knowledge base, scope, self-flag), then the send. It is wrapped by an urgent and English-review step, and one extra row, RT7, for the endorsed-return limit hold. The existing decision function has no return step, so the table reuses its generic steps and adds that one row.</p>
+
+      <p>All four PRs are merged, in this order on 29 December: cancellation (#775), order status (#778), return request (#783), then the retirement PR (#811) about seven and a half hours after the return table. Each merged into an integration branch, and a small release PR then carried it to <code>main</code> within minutes.</p>
+
+      <h2>Three stages per intent</h2>
+
+      <ul>
+        <li><strong>Shadow.</strong> Every run records the table's route next to the production decision, with flags for whether the decision and the rule matched. No route changes.</li>
+        <li><strong>A $0 replay.</strong> A script rebuilds the table's facts from recorded runs and reports parity against production routes. No model, provider or integration calls.</li>
+        <li><strong>A live switch, default OFF.</strong> It can only replace holds and person routes. It never creates a send the old logic did not make, leaves writer-output handoffs alone, and never skips the writer.</li>
+      </ul>
+
+      <p>The live switch reports what it did for each run: applied, send not taken, same send, or a writer-output handoff left alone. Those outcomes are what make the later parity numbers readable.</p>
+
+      <h2>What the replay said</h2>
+
+      <p>The three intents gave three slightly different kinds of answer, and mixing them up would overstate the result.</p>
+
+      <p><strong>Cancellation</strong> was measured against final routes: 2,946 of 2,970 match, 99.2%. Of the 24 differences, 20 were sends of writer prose that the table holds, and 4 were template sends held at fire time because the shipment had changed. Every one had a name.</p>
+
+      <p><strong>Order status</strong> covered 4,755 runs. It matched the decision-time route 99.7% of the time and the final route 97.4%. The 122 differences from final split into 110 send-time holds, 6 manual reruns, 3 silent holds and 3 runs with no recorded decision. A seeded test over more than 6,000 inputs also showed the table and the old decision function agreeing every time.</p>
+
+      <p><strong>Return request</strong> covered 12,949 runs. Against decision-time routes, decision and rule matched on 12,946. Against final routes the decision matched 12,842, or 99.2%. The remaining 107 are 104 fire-time holds and 3 runs with no recorded decision-time event, and 104 plus 3 is exactly the gap.</p>
+
+      <p>The gap between "decision time" and "final" is the whole point of reading these carefully. A table that decides before the writer will never see a hold that fires after it. That is not a table bug, but you only know that if you can name every difference.</p>
+
+      <h2>A one-line bug the build found</h2>
+
+      <p>Building the cancellation table surfaced a check that read a missing receipt as valid: <code>cancellationHumanReviewReceiptValid</code> treated <code>undefined</code> as acceptable. The fix was a one-line change to <code>!= null</code>. It had been harmless, because the scope check also needs the exact template text. It is the kind of thing you only find when you write the rules down as an ordered list and ask what each row assumes.</p>
+
+      <h2>Retiring one duplicate hold</h2>
+
+      <p>Once the tables existed, the same decision was being made twice. PR #811 started with an inventory of every place after the writer that re-decides a cancellation, order status or return route. Each one was replayed at $0 over the 1-28 December runs against the tables, and a new read-only live parity tool named every divergence by the override that caused it.</p>
+
+      <p>The rule I wrote into the code: an override is retired only when it never changed a route the table did not already give. Across 20,667 runs, the endorsed-return limit hold fired 8 times, and all 8 had the table's route. Two more on 29 December matched too. So that one hold was retired, behind a switch that defaults on in code, where off restores the old path.</p>
+
+      <p>Only that one. The manual reruns, the device knowledge-base hold, the two-outcome wrapper (1,502 of 1,502 agreeing) and the cancellation reply checks (173 of 173) stayed, either because the table does not decide them or because they act as a second guard on sends.</p>
+
+      <h3>The bug the live numbers caught</h3>
+
+      <p>After the return table went live, an applied RT7 route carried no <code>priorMatchedRule</code>, so the blocked reply was offered in the person's private note. That happened on 2 runs on 29 December. The fix makes the no-draft shape (no helpdesk draft, no preview, a silent-hold note) follow RT7. The new tests each fail without the change. The effect is about 2 runs a week getting a silent human review, as the knowledge base requires, instead of a visible blocked draft.</p>
+
+      <h2>Where it stands, and what I would not claim</h2>
+
+      <p>All three table switches ship default OFF in code, as an approved exception for a staged structural change. The live parity numbers in #811 show all three tables applied in production from 29 December 12:16 UTC, so they were turned on at runtime. I can't point to the PR or commit for that, and I won't say the defaults were flipped.</p>
+
+      <p>There is also a gap between the plan and the timing. The switch was meant to go on after a 99% replay plus three days of live shadow parity. Shadow shipped to <code>main</code> the same morning the tables went live, so that did not happen as written. I have no record of a waiver, so I won't invent one.</p>
+
+      <p>The live numbers cover only part of one day (29 December, from 12:16 UTC): cancellation 56 of 56 agree with the table, order status 76 of 76, returns 210 of 224. The 14 returns that differ are 10 device knowledge-base holds and 4 fire-time holds. That is a small sample, not long-run parity.</p>
+
+      <p>I also found, and deliberately did not fix in the return PR, that the return stage still expands some retired troubleshooting markers whose bodies a later rule withholds. About 263 runs a week reach a person with no draft after the writer ran. The return routes also spend about $174 a week of writer and judge cost on runs whose route was already decided before the writer. The PR says plainly that this is not saved here, and neither is it a saving now.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Hold logic for three intents now lives in three readable tables, shared through a common module for the route class, the posture step, the shadow record and the live outcome steps. Each was proven against recorded runs before it could touch a route, and the one duplicate hold I retired had fired 8 times with the same answer as the table every time.</p>
+
+      <p>The habit that carried it was making every disagreement nameable. A parity figure of 99.2% says little. A parity figure where 20 differences are writer-prose sends the table holds, and 4 are shipments that changed, says what to do next.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="staged-llm-writer-shadow-to-live-hold-only.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</a><br><span style="color:#8892b0;font-size:13px;">Same shadow-first, default-off rollout pattern on the same pipeline.</span></li>
+        <li style="margin-bottom:12px;"><a href="ai-autosend-rate-two-rates-dated-definitions.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</a><br><span style="color:#8892b0;font-size:13px;">The send and hold metric these tables must not move.</span></li>
+        <li style="margin-bottom:12px;"><a href="cut-llm-cost-zero-quality-risk-levers.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Cutting LLM Cost Without Touching Quality: Batch Reviews, Cache Levers, and Calls Nobody Read</a><br><span style="color:#8892b0;font-size:13px;">Covers the same $0 replay habit and writer/judge spend angle.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

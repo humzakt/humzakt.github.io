@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-send case-state check | LLM pipelines — Humza Tareen</title>
+  <meta name="description" content="A send-time check held 39 of 86 sends, all for the same reason, because it read the turn&#x27;s own message as the customer writing again.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="LLM pipelines, Customer support automation, Replay testing, Feature flags">
+  <link rel="canonical" href="https://humzatareen.com/blog/case-state-check-before-auto-send.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send">
+  <meta property="og:description" content="A send-time check held 39 of 86 sends, all for the same reason, because it read the turn&#x27;s own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/case-state-check-before-auto-send.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/case-state-check-before-auto-send.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="LLM pipelines">
+  <meta property="article:tag" content="Customer support automation">
+  <meta property="article:tag" content="Replay testing">
+  <meta property="article:tag" content="Feature flags">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send">
+  <meta name="twitter:description" content="A send-time check held 39 of 86 sends, all for the same reason, because it read the turn&#x27;s own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/case-state-check-before-auto-send.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send",
+    "description": "A send-time check held 39 of 86 sends, all for the same reason, because it read the turn's own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.",
+    "image": "https://humzatareen.com/blog/og/case-state-check-before-auto-send.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/case-state-check-before-auto-send.html"},
+    "url": "https://humzatareen.com/blog/case-state-check-before-auto-send.html",
+    "keywords": ["LLM pipelines", "Customer support automation", "Replay testing", "Feature flags"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Auto-send case-state check"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-27">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">LLM pipelines</span>
+        <span class="blog-tag">Customer support automation</span>
+        <span class="blog-tag">Replay testing</span>
+        <span class="blog-tag">Feature flags</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>A send-time check I added to an AI customer-support pipeline held 39 of the 86 sends it gave a definite verdict on, in its first days live. Every one of the 39 had the same verdict: the customer wrote again. That looked like a busy inbox. It was partly the check reading the turn's own message as a new customer message. A ledger replay with the corrected rule released 37 of those 39 holds and kept 2, both with a real newer message.</p>
+
+      <p>This post covers four pull requests on the send step of an e-commerce client's pipeline: the case-state check, a cleanup of the send step, an outcome record with a record-only breaker, and the fix for the check's own false positives. All four are merged and released. The new behaviours sit behind switches, and the fix to the check's own rule runs under the check's existing switch.</p>
+
+      <blockquote>
+        A replay that predicts about 20 new holds a week is a forecast. The live number was the one that showed the check was reading its own input wrong.
+      </blockquote>
+
+      <h2>The check: has the case moved while the reply waited?</h2>
+
+      <p>The pipeline decides on a reply, then waits in a send delay before sending. A lot can happen in that window. The customer writes again, a person answers from the helpdesk, or a second ticket opens for the same case.</p>
+
+      <p>The first PR adds one more check after all the existing send-time checks. At decision time the pipeline stores a fingerprint of the case, taken from the conversation ledger. When the delayed sender fires, it reads the case again and compares. It holds the reply (<code>case_changed_at_fire_time</code>) when:</p>
+
+      <ul>
+        <li>the customer wrote,</li>
+        <li>a person replied,</li>
+        <li>the pipeline itself replied on another ticket of the same case,</li>
+        <li>a person has pending work on another ticket (a callback, a return, a refund, a cancellation), or</li>
+        <li>another ticket opened during the delay.</li>
+      </ul>
+
+      <p>Three rules keep it from getting in the way. A ticket closing never holds. An "unknown" read (no snapshot, no case, a stale or failed read) never holds, and never releases a hold from the existing checks. And no existing check was removed. A held reply lands in the helpdesk compose box as a draft, with a private note naming what changed, and every check writes an audit row.</p>
+
+      <p>Before shipping I replayed 14 days of queued sends at $0: 2,114 of them. In 175 cases the case had changed during the delay, and the existing reasons already held 134. The new check added 41 holds on 41 tickets, about 20 a week, and 38 of them were because the customer had written on another ticket. Those new holds needed a person within 48 hours in 66% of cases, against 44% for sends whose case did not move. The replay put the cost at about 12 fewer auto-sends a week, an estimate and not a live measurement.</p>
+
+      <h2>Cleaning up the send step</h2>
+
+      <p>The second PR fixed three smaller things in the same step.</p>
+
+      <p><strong>Newer ticket first.</strong> When one sender has replies queued on two tickets, the newer ticket's reply now goes and the older one is held. A reply already out still holds every later one, and a reserved delivery counts as out. In a chained replay using the guard's own rule, the old order reproduced 68 of 75 real holds. The new order released 32 newer replies and held 43 older ones, with net auto-sends about unchanged. The held older reply gets a visible handoff: a draft plus a private note saying the customer's newer email on another ticket is being answered.</p>
+
+      <p><strong>An honest skip label.</strong> The skip reason <code>reviewer_acted</code> was vague. Across 14 days, all 65 of those skips were replies sent in the helpdesk, each with an external-send event between run start and skip. I split it into <code>person_replied_in_helpdesk</code> and <code>reviewer_acted_in_pipeline</code>. Same stop, same metric family, and the old name stays mapped for history.</p>
+
+      <p><strong>Counts that keep the first decision.</strong> A run decided as an auto-send and then held at send time used to change how it was counted. Report counts now read the first decision from the hold's own audit row, so the routing row stays unchanged and there is no migration. The send path also stopped inserting missing settings rows when it took its lock.</p>
+
+      <h2>An outcome record, and a breaker that only records</h2>
+
+      <p>The third PR asks a different question: after a reply went out automatically, did it turn out well? An hourly worker writes one outcome row per auto-sent run, at 48 hours and again at 7 days. The signals are yes/no: the customer re-contacted on the ticket, a new ticket from the same address, a person's reply, a reopen, an AI quality-check "do not send", customer-support flags.</p>
+
+      <p>One rule matters more than the rest. A reply that asks the customer a question does not count the customer's answer, the reopen or a person's reply as bad. Without that split, a replay tripped <code>return_request</code> and <code>device_assistance</code> on customers simply answering our own clarifying questions. With it, both disappear.</p>
+
+      <p>On top of the records sits a per-intent breaker. It compares the last 3 days of mature 48-hour records with that intent's previous 30 days. It trips only when the rate is at least 10 points higher and an exact one-sided binomial test gives p at or below 0.001, with at least 20 sends in the window and 40 in the baseline.</p>
+
+      <p>It shipped record-only. The record switch is on, and it marks which runs a trip would have drafted, with no route changes. The enforcement switch is off. When someone turns it on, a tripped intent's auto-sends become drafts until a person re-arms it in settings.</p>
+
+      <p>The replay covered 1 Nov to 29 Dec: 6,439 sends across 16 intents. It produced exactly two record-only trips, both <code>order_status</code>, and the result held for significance levels from 0.01 to 0.0001 and lifts from 5 to 15 points. Both fell inside a known order-status incident, and the first came 6 days before customer support raised it. I can't tell you what the breaker has recorded live, because nothing I have verified reports that. The evidence is the replay.</p>
+
+      <h2>The live numbers looked wrong</h2>
+
+      <p>Back to the check from the first PR. Two days after it shipped I looked at what it had done in production: 39 holds out of 86 definite verdicts, all <code>customer_wrote</code>. The replay had predicted about 20 holds a week. The live rate looked far higher, and one reason covering every hold was suspicious on its own.</p>
+
+      <p>Of the 39 holds, 30 had a customer-support outcome recorded, and in 12 of those 30 the customer never got a reply. The auto-send metric filed these as <code>person_acted</code>, so they never showed up as engine misses.</p>
+
+      <h3>The cause</h3>
+
+      <p>For the run's own ticket, the check compared the newest customer message in the ledger against the turn's received time. But the ledger stamps the turn's own message 13 to 47 seconds after that received time. So once the run's own decision event moved the state version, the turn itself read as the customer writing again. Of the 39 held runs, 35 had a decision-time customer timestamp later than the received time. I inspected four ledger rows: in each, the only own-ticket customer message was the turn itself.</p>
+
+      <h3>The fix</h3>
+
+      <p>On the run's own ticket, a customer message now counts only when it is newer than both the turn and the decision's own read. That mirrors the rule already used for sibling tickets. A message arriving between the turn and the decision is caught earlier in the same send path by the live helpdesk check, so nothing is lost.</p>
+
+      <p>The diff was small: 21 lines added and 3 removed across two files. Two new tests: one where the turn's own message is stamped after the received time and must leave the case unchanged, and one where an own-ticket message newer than the decision's read must still hold. Both fail on the old code and pass with the fix.</p>
+
+      <p>Then the replay, ledger only, at $0: of the 39 live verdicts, 37 release and 2 still hold on a real newer message. The fix is released and still firing live. I have no post-fix live count yet, so the 37 is a replay result, not a number of wrongly held sends that later went out.</p>
+
+      <h2>What it adds up to</h2>
+
+      <ul>
+        <li><strong>A replay is a forecast, not a measurement.</strong> The $0 replay predicted about 20 holds a week and did not catch the self-read. Live traffic did.</li>
+        <li><strong>One reason for every hold is a signal.</strong> All 39 holds had the same label. A busy inbox produces a mix.</li>
+        <li><strong>Ship behaviour behind switches.</strong> Four switches default on, and the enforcing breaker defaults off. The new checks and the breaker can be turned off without a deploy.</li>
+      </ul>
+
+      <p>One follow-up is still open. The auto-send metric classes <code>case_changed_at_fire_time</code> as <code>person_acted</code> even when no person acted. That needs its own issue, and until it is fixed the holds will keep hiding inside that bucket in the reports.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="ai-autosend-rate-two-rates-dated-definitions.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions</a><br><span style="color:#8892b0;font-size:13px;">Defines the engine and policy-limited rates and the person_acted bucket that these holds were filed under.</span></li>
+        <li style="margin-bottom:12px;"><a href="staged-llm-writer-shadow-to-live-hold-only.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</a><br><span style="color:#8892b0;font-size:13px;">The same record-only, default-off staging used for the outcome breaker.</span></li>
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">The same replay-before-live habit applied to another send-side action.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

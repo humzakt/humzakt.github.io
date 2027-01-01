@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer conversation ledger | Shadow rollout — Humza Tareen</title>
+  <meta name="description" content="A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Shadow rollout, LLM pipelines, Debounce, Feature flags">
+  <link rel="canonical" href="https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce">
+  <meta property="og:description" content="A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/customer-conversation-ledger-shadow-debounce-claim-release.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-30T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Shadow rollout">
+  <meta property="article:tag" content="LLM pipelines">
+  <meta property="article:tag" content="Debounce">
+  <meta property="article:tag" content="Feature flags">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce">
+  <meta name="twitter:description" content="A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/customer-conversation-ledger-shadow-debounce-claim-release.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce",
+    "description": "A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.",
+    "image": "https://humzatareen.com/blog/og/customer-conversation-ledger-shadow-debounce-claim-release.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html"},
+    "url": "https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html",
+    "keywords": ["Shadow rollout", "LLM pipelines", "Debounce", "Feature flags"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Customer conversation ledger"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-30">December 30, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Shadow rollout</span>
+        <span class="blog-tag">LLM pipelines</span>
+        <span class="blog-tag">Debounce</span>
+        <span class="blog-tag">Feature flags</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>An AI customer-support pipeline for an e-commerce client answered tickets one at a time. It had no idea what "one customer, one case" meant. A second ticket from the same person, or a human replying on a sibling ticket, was invisible to the run, and a burst of messages started several runs. I fixed that in four merged steps. The first two could not change a route at all, and the last two ship with their switches on by default.</p>
+
+      <p>The headline numbers come from read-only replays over 14-28 December history, not from live measurement. In the replay, a 2-minute debounce read 267 two-run bursts with a single run, removed 54 double drafts, and saved 1,174 model calls, about $72 over 15 days. Customer-visible double replies within five minutes: 0 before and 0 after.</p>
+
+      <blockquote>
+        Ship the observer first, give it a switch that starts off, and let a replay tell you what it would have changed before it is allowed to change anything.
+      </blockquote>
+
+      <h2>Step 1: a ledger that only watches</h2>
+
+      <p>The first change added a conversation ledger in shadow. The migration creates three tables (<code>conversations</code>, <code>conversation_tickets</code>, <code>conversation_events</code>), their indexes and the foreign keys between them. That is all. No ALTER of an existing table, no backfill, no index on the busy integration-events table. It runs on deploy with <code>prisma migrate deploy</code>.</p>
+
+      <p>A projector builds one open case per customer from rows the system already writes. It runs on the one-minute worker sweep over one-hour windows, stays 30 minutes behind now, uses one transaction per window and a compare-and-set cursor, so a redo writes nothing twice. The join rule is simple: a new ticket joins a case within 72 hours of its last event, or while a sibling ticket is open and active in the last 14 days. A case closes when all tickets are closed and idle for 72 hours, or after 14 days idle.</p>
+
+      <p>The PR says it plainly: nothing reads the ledger to route, hold or send. The shadow switch is on by default, and failures are caught, logged and counted, never allowed to fail a run.</p>
+
+      <p>A replay over 14-27 December showed 30.1% of 6,489 kept tickets would join an open case. It also found 1,084 customer runs where a person had replied only on a sibling ticket, and 149 of those had auto-sent. Those 149 became the test set for step 2.</p>
+
+      <h2>Step 2: a case owner, behind a switch that ships off</h2>
+
+      <p>The second change added <code>caseState(ticket)</code>, which returns the owner, how long they have owned it, any pending person work, and whether a person acted on a sibling ticket. Every run now records that state next to what today's code decides. The switch that lets <code>decide()</code> use it, <code>case_owner_from_ledger_enabled</code>, shipped off. So decide() does not use the ledger owner in production. The shadow read costs about 8 extra SELECTs per run.</p>
+
+      <p>The first replay over-counted owners. The fix came from a product decision: a handoff to a person is not a person owning the case. I split the signal into <code>person_acted</code> (a person replied or wrote a note) and <code>routed_to_person</code> (the pipeline routed it, or a lock tag was read). Runs where only the ledger saw an owner fell from 2,645 to 739.</p>
+
+      <p>Even with the switch on, the rules are narrow. An owner alone never changes a route. An auto-send becomes a draft only when there is pending person work on a <em>sibling</em> ticket. A missing case, a stale view or a failed read leaves today's route untouched. Of the 149 auto-sends with a person replying on a sibling, the replay split them like this:</p>
+
+      <ul>
+        <li>21 would be held, because of pending work on the sibling</li>
+        <li>24 would still send: a person acted on the sibling but nothing is pending</li>
+        <li>79 would still send: the ticket was only routed to a person</li>
+        <li>25 had no live signal at run time</li>
+      </ul>
+
+      <p>Across the whole window, turning the switch on would change 27 runs on 27 tickets, about 14 a week, all from auto-send to draft. In history, 25 of those 27 were actually sent. Of the sends it would hold, 63% had a person reply on the case within 48 hours (42% for other auto-sends), and 70% had the customer write again within seven days (55% for others). I still left it off. The post-deploy checklist in the PR (stale rate near zero, no read failures, a hold rate of about two a day) is unchecked, so I have no live shadow results to report.</p>
+
+      <h2>Step 3: one run per burst, and no model call on a dispute thread</h2>
+
+      <p>This step changes behaviour, and its switches ship on by default. It is the first step that changes when a run starts. A customer message or new ticket is queued with a BullMQ delay, and the run starts 2 minutes after receipt. A second message in that window is read by the same run, and its own job is skipped by the existing processed-turn check. Manual reruns, dependency-hold retries and old reconciled rows start at once. 120 seconds came from the distribution of gaps between a customer's messages.</p>
+
+      <p>The trade-off is latency. Every customer run now starts up to two minutes later. Auto-send already waited about five minutes, which is why I was willing to pay it.</p>
+
+      <p>One detail from the measurement is worth keeping. An earlier figure of "33 of 96 missed" came from the replay's own model of when a message becomes visible, not from the processed-turn check. The system was fine and the measuring tool was wrong. The replay now counts a message as readable only once its webhook has landed. The conservative figure is 233 bursts at the 87% processed-turn hit rate. Note that 54 is double drafts removed, not runs removed.</p>
+
+      <p>The same change added an owner-first skip for dispute threads, on by default. It fires only when all three hold: a fresh customer reply on a thread where an earlier run raised a chargeback, fraud or payment-dispute flag; a person acted on the ticket in the last 14 days; and the ticket already carries the human-review and human-only tags. On a skip the run records decide()'s own route with no classifier, writer or judge call, still raises the support escalation alert, and writes an audit row.</p>
+
+      <p>The tags needed care. Every handoff that adds a tag reads model output, so a skip cannot derive new ones. The guard is that a skip only happens when the tags are already there. In the replay: 79 runs on 45 tickets skipped, 0 route changes, 0 auto-sends, 0 lost tags, 0 lost escalation alerts (1 extra), and 89 classifier calls, $1.71, saved over 15 days.</p>
+
+      <h2>Step 4: give the claim back</h2>
+
+      <p>The last step fixed a bug in the intake path. A <code>pipeline.run</code> job claims its outbox event before it reads the ticket, and every later attempt is refused by that claim. If anything threw before the pipeline started, such as a helpdesk timeout reading the ticket or a database read error, BullMQ retried, the claim refused each retry, and only the 30-minute alarm noticed. On 15-29 December, about 80 claimed customer turns ended with no run, no audit and no person's reply or close.</p>
+
+      <p>The fix: an attempt that throws before the pipeline starts hands back its own claim, matched on its claim timestamp, audits <code>outbox.claim_released</code> with the error class only, and rethrows. The next attempt claims the turn and runs it. A throw after the pipeline started keeps the claim as before, and so does the last attempt, so the alarm still fires for a turn that always fails. Between the claim and the pipeline, the handler only reads or returns after an audit, so a retry cannot repeat anything the customer sees. It is on by default, and switching it off restores the old behaviour.</p>
+
+      <p>It does not cover a worker that dies mid-attempt, because no catch runs. That needs a sweeper that can prove the run never started, and it is the next step if the alarm keeps firing. I also can't say that this fix recovered those 80 turns. That figure is the size of the problem it targets.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>All four changes were merged and released to main within about 21 hours, each through an integration branch and a release PR with a full gate of type check, lint and the test suite. Each new test was checked to fail when the production file was restored from main.</p>
+
+      <p>What ships on by default: the ledger observing, the debounce, the dispute skip and the claim release. I have no deploy or live confirmation beyond the merges. What is off: the switch that lets the case owner hold a send. What is not yet known: how the ledger behaves live, since every impact number above is a replay. The post-deploy checks in the PRs are still unchecked.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="action-engine-closed-policy-shadow-replay.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Shipping Side Effects Safely: Closed Policy, Shadow Replay, and Execute-Once Receipts</a><br><span style="color:#8892b0;font-size:13px;">Same staged pattern, zero-write first, for a single-ticket action rather than a per-customer case.</span></li>
+        <li style="margin-bottom:12px;"><a href="staged-llm-writer-shadow-to-live-hold-only.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks</a><br><span style="color:#8892b0;font-size:13px;">Another shadow-first rollout with a default-off switch: measure before it routes.</span></li>
+        <li style="margin-bottom:12px;"><a href="webhook-outage-self-healing-ticket-intake.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Night Our Webhook Went Quiet: Making Ticket Intake Self-Healing After a 5h45m Outage</a><br><span style="color:#8892b0;font-size:13px;">The intake and alarm side; the claim-release fix closes a related gap.</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

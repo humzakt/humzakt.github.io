@@ -1,5 +1,119 @@
 [
   {
+    "id": "customer-conversation-ledger-shadow-debounce-claim-release",
+    "title": "One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce",
+    "summary": "A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.",
+    "date": "2026-12-30",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "Shadow rollout",
+      "LLM pipelines",
+      "Debounce",
+      "Feature flags"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html"
+    },
+    "topic": "ux"
+  },
+  {
+    "id": "step-agents-editor-preview-fidelity",
+    "title": "Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor",
+    "summary": "A prompt editor that previews with saved variables, rewrites judge wording the judge never sees, and hides why a block won't save misleads operators. Five merged PRs close those gaps; four are still in review as a stack.",
+    "date": "2026-12-30",
+    "themes": [
+      "engineering"
+    ],
+    "components": [
+      "Prompt editor",
+      "Preview fidelity",
+      "Code review",
+      "Step Agents"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html"
+    },
+    "topic": "ux"
+  },
+  {
+    "id": "closed-rule-tables-shadow-replay-default-off",
+    "title": "Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch",
+    "summary": "Replacing scattered hold logic for cancellation, order status and return requests with ordered rule tables, proven against recorded runs at $0 before any route changed, plus the one duplicate hold retired afterwards.",
+    "date": "2026-12-29",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "Rule tables",
+      "Shadow replay",
+      "LLM pipelines",
+      "Feature flags"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html"
+    },
+    "topic": "rag"
+  },
+  {
+    "id": "one-kb-renderer-integrity-receipts-send-boundary",
+    "title": "A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates",
+    "summary": "The integrity check at the send boundary of an AI customer-support pipeline had nothing to check, so it always passed. Four PRs moved assembled templates onto one fail-closed renderer with receipts, and every offline replay came back byte-identical.",
+    "date": "2026-12-29",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "LLM Pipelines",
+      "Integrity Receipts",
+      "Template Rendering",
+      "Customer Support AI"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html"
+    },
+    "topic": "rag"
+  },
+  {
+    "id": "single-judge-code-repairs-small-savings-replays",
+    "title": "Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs",
+    "summary": "Three changes to an LLM safety judge in an AI customer-support pipeline: a per-item read, an integrity check that skips the judge for whole templates, and a single-call judge with code repairs shipped off. The $0 replays showed the savings are small.",
+    "date": "2026-12-29",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "LLM Judge",
+      "Replay Testing",
+      "Feature Flags",
+      "Cost Reduction"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html"
+    },
+    "topic": "video"
+  },
+  {
+    "id": "case-state-check-before-auto-send",
+    "title": "A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send",
+    "summary": "A send-time check held 39 of 86 sends, all for the same reason, because it read the turn's own message as the customer writing again. How I found it, fixed it, and what shipped around it: a cleaner send step and a record-only breaker.",
+    "date": "2026-12-27",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "LLM pipelines",
+      "Customer support automation",
+      "Replay testing",
+      "Feature flags"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/case-state-check-before-auto-send.html"
+    },
+    "topic": "rag"
+  },
+  {
     "id": "ai-autosend-rate-two-rates-dated-definitions",
     "title": "Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions",
     "summary": "How I built a live auto-send rate for an AI customer-support pipeline: an engine rate and a policy-limited rate, a band for runs nobody can attribute yet, and seven dated definition changes that moved the number without adding a single send.",
@@ -297,7 +411,7 @@
   {
     "id": "log-levels-that-lie-week-overview-access",
     "title": "Log Levels That Lie: One Sweep, Two Repos, the Same Bug",
-    "summary": "A Railway log sweep finds the same false-alarm pattern in two unrelated tools — routine lines filed as errors because log level gets assigned by output stream, not content — plus opening a manager-only weekly dashboard to every editor without leaking other editors' numbers.",
+    "summary": "A Railway log sweep finds the same false-alarm pattern in two unrelated tools \u2014 routine lines filed as errors because log level gets assigned by output stream, not content \u2014 plus opening a manager-only weekly dashboard to every editor without leaking other editors' numbers.",
     "date": "2026-10-19",
     "themes": [
       "infrastructure",
@@ -397,7 +511,7 @@
   {
     "id": "narrated-beat-repair-identity-critics",
     "title": "The Narrated-Beat Repair That Kept Causing Its Own Bug",
-    "summary": "A repair step built to fix narrated-beat framing in an AI ad pipeline kept producing the exact defect it was meant to prevent — plus critics that could detect identity drift but never repair it, grade a cutaway on criteria it was never shown, and a verdict describing frames that had already been replaced.",
+    "summary": "A repair step built to fix narrated-beat framing in an AI ad pipeline kept producing the exact defect it was meant to prevent \u2014 plus critics that could detect identity drift but never repair it, grade a cutaway on criteria it was never shown, and a verdict describing frames that had already been replaced.",
     "date": "2026-10-12",
     "themes": [
       "ml-ai"
@@ -474,7 +588,7 @@
   {
     "id": "forty-hand-rolled-variants-retired",
     "title": "Forty Hand-Rolled Variants Retired: A Design System Consolidation for an Internal Ops Platform",
-    "summary": "Retiring roughly forty hand-rolled UI component variants into a shared design system across an internal ops platform — tokens, a lint rule that proves it can fail, and the two production outages the migration itself caused.",
+    "summary": "Retiring roughly forty hand-rolled UI component variants into a shared design system across an internal ops platform \u2014 tokens, a lint rule that proves it can fail, and the two production outages the migration itself caused.",
     "date": "2026-10-12",
     "themes": [
       "infrastructure"
@@ -493,7 +607,7 @@
   {
     "id": "stop-paying-twice-generations",
     "title": "Stop Paying Twice: Hardening a Reframing Tool's Generation-Collection Sweep",
-    "summary": "A background sweep meant to collect vendor generations a reframing tool had already paid for turned out to have the same class of bugs as the pipeline it was auditing — including being structurally unable to see the one case it was built for.",
+    "summary": "A background sweep meant to collect vendor generations a reframing tool had already paid for turned out to have the same class of bugs as the pipeline it was auditing \u2014 including being structurally unable to see the one case it was built for.",
     "date": "2026-10-12",
     "themes": [
       "infrastructure",
@@ -513,7 +627,7 @@
   {
     "id": "ci-gate-seven-flips-runaway-costs",
     "title": "Seven Flips: A CI Gate That Could Never Go Green, and What a Dark Month Cost",
-    "summary": "A CI gate on an AI video pipeline flipped between blocked and working seven times in a month, for reasons that had nothing to do with the code under test — alongside the runaway-cost bugs a stalled stream, a hung ffmpeg, and an uncapped filter graph were quietly writing off as normal.",
+    "summary": "A CI gate on an AI video pipeline flipped between blocked and working seven times in a month, for reasons that had nothing to do with the code under test \u2014 alongside the runaway-cost bugs a stalled stream, a hung ffmpeg, and an uncapped filter graph were quietly writing off as normal.",
     "date": "2026-10-12",
     "themes": [
       "infrastructure"
@@ -590,7 +704,7 @@
   {
     "id": "storyboard-reference-fidelity-verification",
     "title": "The Storyboard Layer: Verifying an AI Ad Against Its Reference, Beat by Beat",
-    "summary": "Building a verification layer that checks a generated ad against its reference shot by shot — and the string of measurement bugs found once the checks themselves started getting checked.",
+    "summary": "Building a verification layer that checks a generated ad against its reference shot by shot \u2014 and the string of measurement bugs found once the checks themselves started getting checked.",
     "date": "2026-09-21",
     "themes": [
       "ml-ai"
@@ -609,7 +723,7 @@
   {
     "id": "pixar-animated-lane-identity-guards",
     "title": "Letting Operators Request Animated People Without Letting a Reference Do It By Accident",
-    "summary": "Turning 'animated' from a reference-derived accident into a deliberate operator choice in an AI ad pipeline — and the identity-anchor, face-check, and negative-prompt bugs that only existed once animated people became a real code path.",
+    "summary": "Turning 'animated' from a reference-derived accident into a deliberate operator choice in an AI ad pipeline \u2014 and the identity-anchor, face-check, and negative-prompt bugs that only existed once animated people became a real code path.",
     "date": "2026-09-21",
     "themes": [
       "ml-ai"
@@ -628,7 +742,7 @@
   {
     "id": "referenceless-mode-script-only-generation",
     "title": "Building a Reference-Less Mode: When There's No Video to Mirror",
-    "summary": "Every plan-quality check in an AI ad pipeline had quietly assumed a reference video existed to measure against. Building a script-only mode meant finding every one of those assumptions the hard way — by running it and paying for the answer.",
+    "summary": "Every plan-quality check in an AI ad pipeline had quietly assumed a reference video existed to measure against. Building a script-only mode meant finding every one of those assumptions the hard way \u2014 by running it and paying for the answer.",
     "date": "2026-09-21",
     "themes": [
       "ml-ai"
@@ -727,7 +841,7 @@
   {
     "id": "endcard-converter-new-tool-standards",
     "title": "Shipping a New Tool With the Sibling Repos' Engineering Standards From Day One",
-    "summary": "A brand-new endcard conversion tool adopts hard-won engineering standards from its very first PR instead of re-learning them later — plus a short round of follow-up fixes on a sibling render-batch builder tool.",
+    "summary": "A brand-new endcard conversion tool adopts hard-won engineering standards from its very first PR instead of re-learning them later \u2014 plus a short round of follow-up fixes on a sibling render-batch builder tool.",
     "date": "2026-09-21",
     "themes": [
       "ml-ai",
@@ -767,7 +881,7 @@
   {
     "id": "modularization-400-line-file-cap",
     "title": "Every God File Split: Enforcing a 400-Line Cap Across a Video Pipeline",
-    "summary": "Splitting a 15,177-line wizard runner and a 7,341-line page component into modules, then closing the gaps the split itself created — dead error handling, a stale-cache bug hit twice, and a hard 400-line cap enforced at lint time on main and dev alike.",
+    "summary": "Splitting a 15,177-line wizard runner and a 7,341-line page component into modules, then closing the gaps the split itself created \u2014 dead error handling, a stale-cache bug hit twice, and a hard 400-line cap enforced at lint time on main and dev alike.",
     "date": "2026-08-26",
     "themes": [
       "infrastructure"
@@ -786,7 +900,7 @@
   {
     "id": "ai-critic-panel-verifying-generated-ads",
     "title": "The Critic Panel: Teaching an AI Pipeline to Check Its Own Work",
-    "summary": "Building a panel of AI critics that check a generated ad against itself — same product, same person, does the cutaway match its line, is the person alive — and the ways a critic itself can be quietly wrong: starved of slots, unable to fail, or grading a picture that will never render.",
+    "summary": "Building a panel of AI critics that check a generated ad against itself \u2014 same product, same person, does the cutaway match its line, is the person alive \u2014 and the ways a critic itself can be quietly wrong: starved of slots, unable to fail, or grading a picture that will never render.",
     "date": "2026-08-26",
     "themes": [
       "ml-ai"
@@ -904,7 +1018,7 @@
   {
     "id": "reference-fidelity-swipe-fixes",
     "title": "Making the Swipe Follow Its Reference: Placement, Timing, Color, and Multi-Shot Bundling",
-    "summary": "A month of editor complaints that a swiped AI ad no longer matched its reference — traced through a three-layer role-casting bug, a word budget measured in the wrong voice, a color pipeline reading RGB as GBR, and a multi-shot bundle the planner had been computing and discarding for two weeks.",
+    "summary": "A month of editor complaints that a swiped AI ad no longer matched its reference \u2014 traced through a three-layer role-casting bug, a word budget measured in the wrong voice, a color pipeline reading RGB as GBR, and a multi-shot bundle the planner had been computing and discarding for two weeks.",
     "date": "2026-08-26",
     "themes": [
       "ml-ai",
@@ -944,7 +1058,7 @@
   {
     "id": "render-web-clip-repeat-pinning",
     "title": "Repeat a Clip, Pin It Everywhere: Fixing Instance Semantics in a Render Batch Tool",
-    "summary": "A render-batch builder tool couldn't do what every NLE and design tool takes for granted: put the same clip in a slot twice. Two PRs on modeling instances correctly — explicit repeats, cross-variant pinning, and a follow-up that found the first fix's own claim was wrong.",
+    "summary": "A render-batch builder tool couldn't do what every NLE and design tool takes for granted: put the same clip in a slot twice. Two PRs on modeling instances correctly \u2014 explicit repeats, cross-variant pinning, and a follow-up that found the first fix's own claim was wrong.",
     "date": "2026-08-26",
     "themes": [
       "infrastructure",
@@ -1002,7 +1116,7 @@
   {
     "id": "reference-matching-engine-inert-rollout",
     "title": "Ship It Inert First: A Reference-Matching Engine That Was Dead Code for Two Days",
-    "summary": "Rolling out a feature that lets an AI ad mirror a competitor's reference video — an inert resolver and catalog, an auth-excluded vendor asset route, and the PR that found five prior PRs had zero production callers.",
+    "summary": "Rolling out a feature that lets an AI ad mirror a competitor's reference video \u2014 an inert resolver and catalog, an auth-excluded vendor asset route, and the PR that found five prior PRs had zero production callers.",
     "date": "2026-08-09",
     "themes": [
       "ml-ai",
@@ -1022,7 +1136,7 @@
   {
     "id": "aspect-ratio-single-source-of-truth",
     "title": "One Source of Truth for Aspect Ratio: Retrofitting 16:9 Into a Portrait-Only Pipeline",
-    "summary": "Nine PRs moving a video pipeline from 9:16 hardcoded in thirty places to an inert aspect-ratio table, then to a real 16:9 output — and the frame-side and model-routing bugs found along the way.",
+    "summary": "Nine PRs moving a video pipeline from 9:16 hardcoded in thirty places to an inert aspect-ratio table, then to a real 16:9 output \u2014 and the frame-side and model-routing bugs found along the way.",
     "date": "2026-08-09",
     "themes": [
       "ml-ai"
@@ -1079,7 +1193,7 @@
   {
     "id": "whole-ad-product-swap-deterministic-planning",
     "title": "Whole-Ad Product Swap: Deterministic Planning First, Model Only Where Forced",
-    "summary": "Swapping the featured product across an entire finished ad while keeping music, voice, and picture untouched — deterministic planning, an audio-only byte-identical render, and captions regenerated from the finished audio.",
+    "summary": "Swapping the featured product across an entire finished ad while keeping music, voice, and picture untouched \u2014 deterministic planning, an audio-only byte-identical render, and captions regenerated from the finished audio.",
     "date": "2026-08-09",
     "themes": [
       "ml-ai"
@@ -1218,7 +1332,7 @@
   {
     "id": "long-horizon-rl-task-pipelines",
     "title": "Long-Horizon RL Task Pipelines: From Scenario Design to Golden Data",
-    "summary": "How a multi-gate auto-seed pipeline turns occupational scenarios into long-horizon RL tasks — claim roles, RL-World taxonomy, golden data, and QC orchestration that only matter at hour-scale effort.",
+    "summary": "How a multi-gate auto-seed pipeline turns occupational scenarios into long-horizon RL tasks \u2014 claim roles, RL-World taxonomy, golden data, and QC orchestration that only matter at hour-scale effort.",
     "date": "2026-08-03",
     "themes": [
       "production"
@@ -1238,7 +1352,7 @@
   {
     "id": "variant-multiplier-ad-section-swap",
     "title": "Variant Multiplier: Swapping Sections of Winning Ads into Fresh Variants",
-    "summary": "23 PRs building a new AI video tool from scratch — 6-workstream studio, waveform timeline, word-level transcript selection, grade-match colour transfer, batch queue.",
+    "summary": "23 PRs building a new AI video tool from scratch \u2014 6-workstream studio, waveform timeline, word-level transcript selection, grade-match colour transfer, batch queue.",
     "date": "2026-07-27",
     "themes": [
       "ml-ai"
@@ -1258,7 +1372,7 @@
   {
     "id": "hook-machine-3s-ad-openers",
     "title": "Hook Machine: Scoring and Ranking 3-Second AI Ad Openers",
-    "summary": "21 PRs building a hook generation tool — scorer algorithm, content-aware video engine routing, karaoke captions, seed frame dispatch, winner loop pattern.",
+    "summary": "21 PRs building a hook generation tool \u2014 scorer algorithm, content-aware video engine routing, karaoke captions, seed frame dispatch, winner loop pattern.",
     "date": "2026-07-27",
     "themes": [
       "ml-ai"
@@ -1298,7 +1412,7 @@
   {
     "id": "trainer-gate-qc-claim-lifecycle",
     "title": "Trainer Gate QC: Integrating Quality Checks into a Multi-Stage Review Pipeline",
-    "summary": "Automated QC orchestration in a human review pipeline — claim lifecycle edge cases, spinner scoping, manifest state transitions, force-pass guards.",
+    "summary": "Automated QC orchestration in a human review pipeline \u2014 claim lifecycle edge cases, spinner scoping, manifest state transitions, force-pass guards.",
     "date": "2026-07-27",
     "themes": [
       "production"
@@ -1318,7 +1432,7 @@
   {
     "id": "pre-spend-guards-content-aware-routing",
     "title": "Pre-Spend Guards and Content-Aware Routing for AI Video APIs",
-    "summary": "Validate before spending on $2/generation AI video APIs — content-aware engine routing, content-policy self-healing, live cost preview, transient error retries.",
+    "summary": "Validate before spending on $2/generation AI video APIs \u2014 content-aware engine routing, content-policy self-healing, live cost preview, transient error retries.",
     "date": "2026-07-27",
     "themes": [
       "production"
@@ -1338,7 +1452,7 @@
   {
     "id": "ai-writing-markers-huggingface-dataset",
     "title": "AI Writing Markers: Building an Open Dataset and Checker on Hugging Face",
-    "summary": "87+ source-backed markers of AI-generated writing, structured as a Hugging Face dataset with a zero-dependency Python checker — a transparency tool, not a detector.",
+    "summary": "87+ source-backed markers of AI-generated writing, structured as a Hugging Face dataset with a zero-dependency Python checker \u2014 a transparency tool, not a detector.",
     "date": "2026-07-21",
     "themes": [
       "ml-ai"
@@ -1380,7 +1494,7 @@
   {
     "id": "ugc-pipeline-script-first-video-generation",
     "title": "UGC Pipeline: Script-First AI Video Generation",
-    "summary": "Paradigm shift from reference-first to script-first video generation — wizard UX, scene-level review gates, candidate frame selection, and batch approve-and-render.",
+    "summary": "Paradigm shift from reference-first to script-first video generation \u2014 wizard UX, scene-level review gates, candidate frame selection, and batch approve-and-render.",
     "date": "2026-07-21",
     "themes": [
       "ml-ai"
@@ -1421,7 +1535,7 @@
   {
     "id": "drive-backed-asset-catalogs-runtime",
     "title": "Drive-Backed Asset Catalogs: Avatars and Products Without Code Deploys",
-    "summary": "Using Google Drive as a runtime-configurable asset catalog — JSON index alongside media, auto-save on upload, multi-product support without code deploys.",
+    "summary": "Using Google Drive as a runtime-configurable asset catalog \u2014 JSON index alongside media, auto-save on upload, multi-product support without code deploys.",
     "date": "2026-07-21",
     "themes": [
       "infrastructure"
@@ -1441,7 +1555,7 @@
   {
     "id": "auto-seed-admin-controls-ai-training",
     "title": "Auto-Seed Admin Controls: Building Governance for an AI Training Pipeline",
-    "summary": "Kill-switches per gate, reviewer attribution, admin impersonation audit trails, configurable claim timeouts — the governance layer that turns a prototype into an enterprise product.",
+    "summary": "Kill-switches per gate, reviewer attribution, admin impersonation audit trails, configurable claim timeouts \u2014 the governance layer that turns a prototype into an enterprise product.",
     "date": "2026-07-21",
     "themes": [
       "production"
@@ -1461,7 +1575,7 @@
   {
     "id": "vision-in-the-loop-prompt-authoring",
     "title": "Vision-in-the-Loop: When the AI Rewrites Its Own Prompts from the Generated Frame",
-    "summary": "The AI generates a frame, inspects its own output with vision, and rewrites the prompt to fix camera, color, or composition issues — a closed-loop feedback system for video generation.",
+    "summary": "The AI generates a frame, inspects its own output with vision, and rewrites the prompt to fix camera, color, or composition issues \u2014 a closed-loop feedback system for video generation.",
     "date": "2026-07-06",
     "themes": [
       "ml-ai"
@@ -1481,7 +1595,7 @@
   {
     "id": "universal-vendor-polling-heartbeat-template",
     "title": "Universal Vendor Polling: One Heartbeat Template for Every AI Model Provider",
-    "summary": "A single polling abstraction with heartbeats, timeouts, and exponential backoff that wraps every AI vendor's status endpoint — replacing duplicated polling logic across five providers.",
+    "summary": "A single polling abstraction with heartbeats, timeouts, and exponential backoff that wraps every AI vendor's status endpoint \u2014 replacing duplicated polling logic across five providers.",
     "date": "2026-07-06",
     "themes": [
       "infrastructure"
@@ -1501,7 +1615,7 @@
   {
     "id": "post-launch-audit-20-prs-48-hours",
     "title": "Post-Launch Audit: 20 PRs and 12 Fixes in 48 Hours",
-    "summary": "Systematic post-launch triage across reliability regressions, UX confusion, and data honesty — batched into themed fix rounds with a living roadmap doc.",
+    "summary": "Systematic post-launch triage across reliability regressions, UX confusion, and data honesty \u2014 batched into themed fix rounds with a living roadmap doc.",
     "date": "2026-07-06",
     "themes": [
       "production"
@@ -1541,7 +1655,7 @@
   {
     "id": "validate-before-building-technical-discovery",
     "title": "Validate Before Building: A Technical Discovery Framework for Startup Clients",
-    "summary": "How a discovery call with a startup founder pivoted from an 8-phase fixed-price MVP build to problem validation first — and why refusing to design immediately built more trust.",
+    "summary": "How a discovery call with a startup founder pivoted from an 8-phase fixed-price MVP build to problem validation first \u2014 and why refusing to design immediately built more trust.",
     "date": "2026-07-06",
     "themes": [
       "api-design"
@@ -1584,7 +1698,7 @@
   {
     "id": "viral-feel-parity-ai-video-ads",
     "title": "Viral Feel Parity: Making AI-Generated Ads Feel Like the Original",
-    "summary": "Avatar consistency, sidechain-ducked audio beds, emotion-driven VO, caption rendering, color grading, and L/J-cut transitions — 2,800 lines of feel engineering.",
+    "summary": "Avatar consistency, sidechain-ducked audio beds, emotion-driven VO, caption rendering, color grading, and L/J-cut transitions \u2014 2,800 lines of feel engineering.",
     "date": "2026-06-28",
     "themes": [
       "ml-ai",
@@ -1606,7 +1720,7 @@
   {
     "id": "narrative-continuity-story-spine-video-gen",
     "title": "Narrative Continuity: Story Spine and L/J-Cut Editing in AI Video",
-    "summary": "Story spine enforcement, cross-scene narrative QA, continuous VO over cuts, pacing auto-fit — making AI video feel like one story, not disjoint scenes.",
+    "summary": "Story spine enforcement, cross-scene narrative QA, continuous VO over cuts, pacing auto-fit \u2014 making AI video feel like one story, not disjoint scenes.",
     "date": "2026-06-28",
     "themes": [
       "ml-ai",
@@ -1694,7 +1808,7 @@
   {
     "id": "extensible-taxonomy-system-yaml-seeding",
     "title": "From Fixed Levels to L(n): Building an Extensible Taxonomy System",
-    "summary": "Replaced a rigid 2-level hierarchy with a config-driven L(n) taxonomy — YAML seeding, GCS CAS writes, admin CRUD UI, cascading dropdowns, and a bidirectional backward compatibility layer.",
+    "summary": "Replaced a rigid 2-level hierarchy with a config-driven L(n) taxonomy \u2014 YAML seeding, GCS CAS writes, admin CRUD UI, cascading dropdowns, and a bidirectional backward compatibility layer.",
     "date": "2026-06-12",
     "themes": [
       "infrastructure",
@@ -1717,7 +1831,7 @@
   {
     "id": "llm-adjudication-dedup-false-positives",
     "title": "When RAG Says Duplicate but the LLM Disagrees: Building an Adjudication Layer",
-    "summary": "Two-threshold band architecture where an LLM second-opinion overrides RAG false positives — feature-flagged, fail-closed, with structured verdicts and 109 tests.",
+    "summary": "Two-threshold band architecture where an LLM second-opinion overrides RAG false positives \u2014 feature-flagged, fail-closed, with structured verdicts and 109 tests.",
     "date": "2026-06-12",
     "themes": [
       "ml-ai",
@@ -1804,7 +1918,7 @@
   {
     "id": "two-cache-layers-stale-data",
     "title": "When Two Cache Layers Serve Stale Data",
-    "summary": "Server-side unstable_cache never invalidated by workers plus client-side gcTime replaying old state — a two-part cache debugging story.",
+    "summary": "Server-side unstable_cache never invalidated by workers plus client-side gcTime replaying old state \u2014 a two-part cache debugging story.",
     "date": "2026-06-02",
     "themes": [
       "performance",
@@ -1825,7 +1939,7 @@
   {
     "id": "ux-polish-sprint-filter-registry-consolidated-controls",
     "title": "A UX Polish Sprint: 8 PRs in 48 Hours",
-    "summary": "Filter registry, consolidated controls, search validation, back button, label cleanup — eight small PRs that compound into a polished admin dashboard.",
+    "summary": "Filter registry, consolidated controls, search validation, back button, label cleanup \u2014 eight small PRs that compound into a polished admin dashboard.",
     "date": "2026-06-02",
     "themes": [
       "frontend",
@@ -1846,7 +1960,7 @@
   {
     "id": "gcs-race-conditions-generation-fenced-leases",
     "title": "GCS Race Conditions: Generation-Fenced Lease Deletion",
-    "summary": "Two race conditions in distributed step leasing where stale workers deleted fresh locks — fixed with GCS generation-based optimistic concurrency.",
+    "summary": "Two race conditions in distributed step leasing where stale workers deleted fresh locks \u2014 fixed with GCS generation-based optimistic concurrency.",
     "date": "2026-05-26",
     "themes": [
       "infrastructure",
@@ -1930,7 +2044,7 @@
   {
     "id": "57k-line-merge-rollback-reconsolidation",
     "title": "When 57K Lines Get Rolled Back: Lessons from a Mega-Merge",
-    "summary": "11 stacked PRs merged as one 57K-line commit, rolled back the next day, then reconsolidated with strict provider-service-route layering — deleting 9,685 lines in the process.",
+    "summary": "11 stacked PRs merged as one 57K-line commit, rolled back the next day, then reconsolidated with strict provider-service-route layering \u2014 deleting 9,685 lines in the process.",
     "date": "2026-05-15",
     "themes": [
       "devops",
@@ -1951,7 +2065,7 @@
   {
     "id": "invisible-bugs-file-type-bypass-missing-worker-runs",
     "title": "Invisible Bugs: File Type Bypass and Missing Worker Runs in Production",
-    "summary": "Two production bugs invisible during development — a file type validation bypass in expert review and a missing worker run that broke admin bulk-approve visibility.",
+    "summary": "Two production bugs invisible during development \u2014 a file type validation bypass in expert review and a missing worker run that broke admin bulk-approve visibility.",
     "date": "2026-05-15",
     "themes": [
       "devops",
@@ -2014,7 +2128,7 @@
   {
     "id": "unified-status-sort-display-labels",
     "title": "When Display Labels Break Sorting: Three Bugs in One Column",
-    "summary": "The unified status column looked correct but sorted wrong — three bugs in rank computation, date tiebreakers, and deterministic windowing, fixed with 78 new tests.",
+    "summary": "The unified status column looked correct but sorted wrong \u2014 three bugs in rank computation, date tiebreakers, and deterministic windowing, fixed with 78 new tests.",
     "date": "2026-05-02",
     "themes": [
       "performance",
@@ -2035,7 +2149,7 @@
   {
     "id": "enterprise-state-machine-bulk-admin-ops",
     "title": "Taming a State Machine: Iterating Bulk Admin Ops Through 13 Commits",
-    "summary": "How 13 commits over 4 days turned a clean bulk-status API into a production-safe admin tool — transition matrices, workflow decoupling, unified status resolution, and JSON upload.",
+    "summary": "How 13 commits over 4 days turned a clean bulk-status API into a production-safe admin tool \u2014 transition matrices, workflow decoupling, unified status resolution, and JSON upload.",
     "date": "2026-04-19",
     "themes": [
       "api-design",
@@ -2077,7 +2191,7 @@
   {
     "id": "bootstrapping-engineering-standards-legacy-codebase",
     "title": "Bootstrapping Engineering Standards on a Legacy Codebase",
-    "summary": "AI tool rules, PR templates, testing mandates, date formatting fixes, feature lockdowns, and CI upgrades — layering standards incrementally on an active codebase without disrupting the team.",
+    "summary": "AI tool rules, PR templates, testing mandates, date formatting fixes, feature lockdowns, and CI upgrades \u2014 layering standards incrementally on an active codebase without disrupting the team.",
     "date": "2026-04-19",
     "themes": [
       "devops",
@@ -2203,7 +2317,7 @@
   {
     "id": "responses-api-support-agent-framework",
     "title": "Adding Responses API Support to an Agent Framework",
-    "summary": "When codex models required a different API, I added auto-detection, input conversion, tool schema flattening, and response normalization — with zero regression to existing models.",
+    "summary": "When codex models required a different API, I added auto-detection, input conversion, tool schema flattening, and response normalization \u2014 with zero regression to existing models.",
     "date": "2026-03-13",
     "themes": [
       "ml-ai",
@@ -2573,7 +2687,7 @@
   {
     "id": "production-bug-hunting-33-issues",
     "title": "How I Find Bugs in Production Code: Filing 33 Issues in One Week",
-    "summary": "A 5-layer audit methodology for production codebases — from API surface validation to security vulnerabilities. Path traversal, datetime bugs, and CORS misconfigurations.",
+    "summary": "A 5-layer audit methodology for production codebases \u2014 from API surface validation to security vulnerabilities. Path traversal, datetime bugs, and CORS misconfigurations.",
     "date": "2026-02-12",
     "themes": [
       "devops",
