@@ -9,13 +9,26 @@
     <link>https://humzatareen.com/blog.html</link>
     <atom:link href="https://humzatareen.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:30:23 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:11:35 +0000</lastBuildDate>
     <copyright>Copyright 2026 Humza Tareen</copyright>
     <image>
       <url>https://humzatareen.com/suit-blue-bg.jpg</url>
       <title>Humza Tareen — Engineering Blog</title>
       <link>https://humzatareen.com/blog.html</link>
     </image>
+
+    <item>
+      <title>30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content</title>
+      <link>https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html</link>
+      <guid isPermaLink="true">https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Humza Tareen</dc:creator>
+      <description>How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.</description>
+      <category>Content Pipeline</category>
+      <category>LLM Evaluation</category>
+      <category>Fact-Checking</category>
+      <category>Python</category>
+    </item>
 
     <item>
       <title>One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce</title>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Pipeline on Flat Subscriptions — Humza Tareen</title>
+  <meta name="description" content="How three content sites reached 30 published pages in their first week on flat AI subscriptions only.">
+  <meta name="author" content="Humza Tareen">
+  <meta name="keywords" content="Content Pipeline, LLM Evaluation, Fact-Checking, Python">
+  <link rel="canonical" href="https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html">
+  <link rel="author" href="https://humzatareen.com/">
+  <meta property="og:title" content="30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content">
+  <meta property="og:description" content="How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html">
+  <meta property="og:image" content="https://humzatareen.com/blog/og/flat-subscription-ai-content-pipeline-claim-checks.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content">
+  <meta property="og:site_name" content="Humza Tareen">
+  <meta property="article:published_time" content="2026-12-27T00:00:00Z">
+  <meta property="article:author" content="Humza Tareen">
+  <meta property="article:tag" content="Content Pipeline">
+  <meta property="article:tag" content="LLM Evaluation">
+  <meta property="article:tag" content="Fact-Checking">
+  <meta property="article:tag" content="Python">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content">
+  <meta name="twitter:description" content="How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.">
+  <meta name="twitter:image" content="https://humzatareen.com/blog/og/flat-subscription-ai-content-pipeline-claim-checks.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content",
+    "description": "How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.",
+    "image": "https://humzatareen.com/blog/og/flat-subscription-ai-content-pipeline-claim-checks.jpg",
+    "author": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "publisher": {"@type": "Person", "@id": "https://humzatareen.com/#person", "name": "Humza Tareen", "url": "https://humzatareen.com/"},
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html"},
+    "url": "https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html",
+    "keywords": ["Content Pipeline", "LLM Evaluation", "Fact-Checking", "Python"],
+    "articleSection": "AI/ML"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://humzatareen.com/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://humzatareen.com/blog.html"},
+      {"@type":"ListItem","position":3,"name":"Content Pipeline on Flat Subscriptions"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Humza Tareen Blog" href="https://humzatareen.com/blog/feed.xml">
+  <style>
+    .blog-post { max-width: 800px; margin: 0 auto; padding: calc(var(--nav-height) + 40px) 24px 80px; }
+    .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font-mono); font-size: 14px; margin-bottom: 32px; }
+    .blog-back:hover { gap: 12px; }
+    .blog-header { margin-bottom: 40px; }
+    .blog-title { font-size: clamp(28px, 5vw, 42px); color: var(--heading); line-height: 1.2; margin-bottom: 16px; font-weight: 700; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--text); font-size: 14px; font-family: var(--font-mono); margin-bottom: 24px; }
+    .blog-meta time { color: var(--accent); }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(100,255,218,0.08); color: var(--accent); font-family: var(--font-mono); }
+    .blog-content { color: var(--text-light); line-height: 1.8; font-size: 17px; }
+    .blog-content h2 { color: var(--heading); font-size: 24px; margin: 48px 0 16px; font-weight: 600; }
+    .blog-content h3 { color: var(--heading); font-size: 20px; margin: 32px 0 12px; font-weight: 600; }
+    .blog-content p { margin-bottom: 20px; }
+    .blog-content ul, .blog-content ol { margin-bottom: 20px; padding-left: 24px; }
+    .blog-content li { margin-bottom: 8px; }
+    .blog-content strong { color: var(--heading); font-weight: 600; }
+    .blog-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-light); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+    .blog-content pre { background: var(--bg-light); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; overflow-x: auto; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .blog-content pre code { background: none; padding: 0; color: var(--text-light); }
+    .blog-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-content a:hover { color: var(--heading); }
+    .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 15px; }
+    .blog-content th, .blog-content td { padding: 12px 16px; border: 1px solid var(--card-border); text-align: left; }
+    .blog-content th { background: var(--bg-light); color: var(--heading); font-weight: 600; }
+    .blog-content blockquote { border-left: 3px solid var(--accent); margin: 0 0 24px; padding: 12px 20px; color: var(--text); font-style: italic; background: rgba(100,255,218,0.03); border-radius: 0 8px 8px 0; }
+    @media (max-width: 600px) { .blog-post { padding: calc(var(--nav-height) + 20px) 16px 60px; } .blog-title { font-size: 24px; } .blog-content { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Humza Tareen - Home">HT</a>
+    <div class="nav-links" role="list">
+      <div class="page-switcher">
+        <a href="../engineering.html">Engineering</a>
+        <a href="../research.html">Research</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <article class="blog-post">
+    <a href="../blog.html" class="blog-back"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Blog</a>
+    <header class="blog-header">
+      <h1 class="blog-title">30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content</h1>
+      <div class="blog-meta">
+        <span>By <span>Humza Tareen</span></span>
+        <time datetime="2026-12-27">December 27, 2026</time>
+        <span>· 6 min read</span>
+      </div>
+      <div class="blog-tags">
+        <span class="blog-tag">Content Pipeline</span>
+        <span class="blog-tag">LLM Evaluation</span>
+        <span class="blog-tag">Fact-Checking</span>
+        <span class="blog-tag">Python</span>
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <p>A week after the first commit, three sites are live: pramscope.com (baby gear safety rules and stroller specs), spotternotes.com (home gym gear) and outagespecs.com (portable power stations). Their sitemaps list 30 published articles between them, 15 on the baby site, 13 on the gym site and 2 on the power site, plus six calculators. The first article landed on 23 December. Each page went through the same chain: draft, claim extraction, verification against fetched sources by a model from a different family, an editor-style judge, automatic fix rounds, and an approval step in a Google Sheet.</p>
+
+      <p>None of it runs on a pay-per-token API. I set that rule on day two, and most of the engineering this week came from living inside it.</p>
+
+      <blockquote>
+        On a flat subscription the bill never moves, so what you run out of is the usage window. Every design choice ends up being about calls per verdict, not dollars.
+      </blockquote>
+
+      <h2>Two subscriptions, two model families</h2>
+
+      <p>Decision D-018 says it plainly: no API billing. The pipeline reaches models through two command-line tools signed in to flat plans. The Antigravity CLI, <code>agy</code>, runs on a Google AI Pro plan and has web search, so it does grounded search and, at first, drafting. Claude Code in headless mode, <code>claude -p</code>, runs on the Claude plan and did claim checking and judging. A Gemini API key stays on the free tier. Every call goes into an append-only ledger at $0, because the real limit is the plan's window.</p>
+
+      <p>One rule shapes the rest: a model doesn't check its own family's draft. If Claude drafted the article, a Gemini model verifies and judges it, and the other way round. The roles flipped during the week. Today Opus drafts, and Gemini models do the verifying and judging.</p>
+
+      <p>The guards started simple. <code>agy</code> refuses to run when <code>agy usage</code> shows less than a set share of the window left (25% by default). <code>claude -p</code> has a daily call cap counted from the ledger: 60 at first, then 240 once the pipeline moved to a run every eight hours (one run used 73). The cap has gone up again since, because small claim-extraction calls now make up most of the Claude volume: 1,811 of 2,753 Claude calls on 25 December. At this point the cap is a brake for a runaway loop.</p>
+
+      <h2>Claims, in batches</h2>
+
+      <p>A check splits the article into sentences, extracts atomic claims, finds the closest source passages with BM25, and asks the other-family verifier for a verdict per claim. If a verdict quotes text that isn't word for word in the source, the claim is downgraded to unsupported, so the verifier can't invent a quote.</p>
+
+      <p>The first version sent one claim per call. On 25 December that produced 962 single-claim Gemini calls at about 14,700 tokens each, most of it the CLI's own context carried on every call. The five-hour window was gone in about an hour. Verification now sends 15 claims per Gemini call and 20 per Claude call, with three passages per claim and each passage sent once per batch. Verdicts are cached per claim and verifier, so a re-check after a fix only re-verifies what changed. One rack comparison's last check reused 197 verdicts and asked for 5.</p>
+
+      <p>Extraction got cheaper too. A code prefilter drops sentences with no digit, unit, proper noun or comparison, and the rest go through one call per chunk on Haiku at low effort. One exception was deliberate. The one-call extractor finds 9 to 20% fewer claims than the older three-step chain, so YMYL pages, meaning every page on the baby site, keep the three-step chain.</p>
+
+      <p>The ledger shows what that costs. A nursing-pillow safety page took 134 calls to check and fix: 90 Haiku calls for the claim chain, 31 verification batches, 8 judge calls, 3 Opus fixes and 2 style passes. A barbell-specs page on the gym site took 54, with 17 extraction calls instead of 90. Drafting comes on top of both.</p>
+
+      <h2>A judge that acts like an editor</h2>
+
+      <p>The first judge returned one number and counted accuracy twice. I rebuilt it as an editor review (D-022). The cross-family model scores only what code can't measure: four criteria (helpful, original, clear, safe for YMYL), each on anchored 1 to 5 levels with a reason and a quote. It also returns up to five must-fix items, each marked blocking or minor. Code measures accuracy from the claim check, at minus 15 points per contradicted claim, plus depth and AI-marker density. Hard fails: any contradicted claim, a safety score of 2 or less on a YMYL page, or a missing affiliate disclosure.</p>
+
+      <p>On the 30 live pages, the median judge score at the last automated check is 79.6, ranging from 65.7 to 94.8. The judge said "approve" on 14 of them. It advises the reviewer. It is not the gate.</p>
+
+      <h2>Fix rounds: patch first</h2>
+
+      <p>The first subscription run had 87 to 95% of claims supported and judge scores of 62 to 71, so I added a fix round before the human step: flagged claims and judge notes go back to the drafter, then the page is re-checked. The first version rewrote the whole article, and that made things worse. A full rewrite took the Safe Sleep page from 94% supported to 86%, because a rewrite adds sentences nobody has checked. Patch mode only rewrites or deletes the flagged sentences, using the closest source text, and took the same page to 95 to 98%.</p>
+
+      <p>Patches can't fix structure, though. In one run, three gym drafts reached review with three or four blocking structural issues each. Now there are up to three rounds: a sentence patch, a full revision from the must-fix list, then another patch for anything the revision broke. The pipeline keeps the best version it has seen, ranked by no contradictions first, then fewer blocking issues, then score.</p>
+
+      <h2>Running out anyway</h2>
+
+      <p>The Gemini weekly allowance ran out on 24 December, and with it the only cross-family verifier. I allowed a dated exception: Opus drafts, Sonnet verifies and judges, and every report from that window carries a <code>same_family_check</code> flag for the reviewer. Three of the 30 live pages were checked in that window. The window closes itself at a timestamp. It closed four days early, when <code>agy usage</code> showed the allowance back at 100%.</p>
+
+      <p>That week left behind these guards:</p>
+
+      <ul>
+        <li>A check finds a verifier with quota <em>before</em> extracting claims. Before, it could spend its extraction calls and then fail at verification.</li>
+        <li>Judge panels drop any judge whose window is spent instead of failing the check.</li>
+        <li>Grounded searches are cached for seven days, keyed on the normalised query and the provider. Only answers with URLs are cached, so an empty answer gets asked again.</li>
+      </ul>
+
+      <h2>The local model that mostly says no</h2>
+
+      <p>The cost plan (D-053) added an in-process MLX model, Qwen3-4B-Instruct at 4-bit, for mechanical jobs only, like the first pass of claim extraction. It never verifies or judges, and it never writes article text. It loads only when <code>ops/check_resources.sh</code> agrees, and that script keeps at least 8 GB of the laptop's 24 GB free for me.</p>
+
+      <p>It almost never agrees. The logs show refusal after refusal: 15.2 to 16.3 GB already in use and 3.1 GB needed. Each time the job falls through to Haiku. Up to 27 December the ledger had zero local rows. The first two, both nightly radar jobs and not article work, landed that night. A first pass that runs only when the machine is idle is fine. A pipeline that slows down the laptop I work on is not.</p>
+
+      <h2>The human gate</h2>
+
+      <p>Every page needs an Approve in the review Sheet. Each row carries the judge's summary and must-fix list, and a Flagged claims tab shows the article sentence, the reason and the closest source text, so a human reviewer checks flags instead of rereading articles. Across the 30 live pages the last automated check marked 3,533 of 4,583 claims supported, 953 unsupported and 11 contradicted. Those flags are what the review step is for.</p>
+
+      <p>Auto-approval exists for low-risk gym pages: judge score of 80 or more, no must-fix items, zero unsupported or contradicted claims, and a Claude check of the images. None of the 30 qualified, and baby-site pages never can. The human reviewer starts on 28 December. Until then I delegated the approval step to a separate Claude review session working from the same checklist.</p>
+
+      <h2>What it adds up to</h2>
+
+      <p>Thirty pages in five days on two flat subscriptions. On 27 of them, a different model family from the one that wrote the page checked its claims. The other 3 were checked in the dated Claude-only window and are flagged for that. The hard parts were never prompts. They were batch sizes and verdict caches, fix modes that don't add new errors, and checks that confirm quota before spending any. The next number I care about is the reviewer's: how many flagged claims they mark OK, Fix or Cut. That will tell me whether the verifier is too strict or too lenient.</p>
+    </div>
+
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(100,255,218,0.1);">
+      <h2 style="font-size:20px;color:#ccd6f6;margin-bottom:16px;">Related Articles</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin-bottom:12px;"><a href="ai-critic-panel-verifying-generated-ads.html" style="color:#64ffda;text-decoration:none;font-size:15px;">The Critic Panel: Teaching an AI Pipeline to Check Its Own Work</a><br><span style="color:#8892b0;font-size:13px;">An earlier panel of AI critics checking generated output, and how a critic can be quietly wrong</span></li>
+        <li style="margin-bottom:12px;"><a href="thinking-models-safety-judge-schemas.html" style="color:#64ffda;text-decoration:none;font-size:15px;">When Thinking Models Meet Your Safety Judge: Token Ceilings, Flat Grammars, and Grounded Evidence</a><br><span style="color:#8892b0;font-size:13px;">Another LLM judge that has to ground its verdicts in evidence</span></li>
+        <li style="margin-bottom:12px;"><a href="pre-spend-guards-content-aware-routing.html" style="color:#64ffda;text-decoration:none;font-size:15px;">Pre-Spend Guards and Content-Aware Routing for AI Video APIs</a><br><span style="color:#8892b0;font-size:13px;">The same idea as the quota pre-flights: check before you spend</span></li>
+      </ul>
+    </section>
+  </article>
+  </main>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #495670; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+    Built by Humza Tareen
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var readTime = Math.ceil(document.querySelector('.blog-content').textContent.trim().split(/\s+/).length / 200);
+      var metaEl = document.querySelector('.blog-meta');
+      if (metaEl) { var spans = metaEl.querySelectorAll('span'); if (spans.length >= 3) spans[2].textContent = '· ' + readTime + ' min read'; }
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97e089d8c467476ab6bfc89ef0682f13"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

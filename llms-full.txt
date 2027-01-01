@@ -410,6 +410,79 @@ The habit that paid off was writing the counterfactual first. It is why the temp
 
 ---
 
+## 30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content
+
+URL: https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html
+Published: 2026-12-27
+Tags: Content Pipeline, LLM Evaluation, Fact-Checking, Python
+Summary: How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.
+
+A week after the first commit, three sites are live: pramscope.com (baby gear safety rules and stroller specs), spotternotes.com (home gym gear) and outagespecs.com (portable power stations). Their sitemaps list 30 published articles between them, 15 on the baby site, 13 on the gym site and 2 on the power site, plus six calculators. The first article landed on 23 December. Each page went through the same chain: draft, claim extraction, verification against fetched sources by a model from a different family, an editor-style judge, automatic fix rounds, and an approval step in a Google Sheet.
+
+None of it runs on a pay-per-token API. I set that rule on day two, and most of the engineering this week came from living inside it.
+
+On a flat subscription the bill never moves, so what you run out of is the usage window. Every design choice ends up being about calls per verdict, not dollars.
+
+### Two subscriptions, two model families
+
+Decision D-018 says it plainly: no API billing. The pipeline reaches models through two command-line tools signed in to flat plans. The Antigravity CLI, agy, runs on a Google AI Pro plan and has web search, so it does grounded search and, at first, drafting. Claude Code in headless mode, claude -p, runs on the Claude plan and did claim checking and judging. A Gemini API key stays on the free tier. Every call goes into an append-only ledger at $0, because the real limit is the plan's window.
+
+One rule shapes the rest: a model doesn't check its own family's draft. If Claude drafted the article, a Gemini model verifies and judges it, and the other way round. The roles flipped during the week. Today Opus drafts, and Gemini models do the verifying and judging.
+
+The guards started simple. agy refuses to run when agy usage shows less than a set share of the window left (25% by default). claude -p has a daily call cap counted from the ledger: 60 at first, then 240 once the pipeline moved to a run every eight hours (one run used 73). The cap has gone up again since, because small claim-extraction calls now make up most of the Claude volume: 1,811 of 2,753 Claude calls on 25 December. At this point the cap is a brake for a runaway loop.
+
+### Claims, in batches
+
+A check splits the article into sentences, extracts atomic claims, finds the closest source passages with BM25, and asks the other-family verifier for a verdict per claim. If a verdict quotes text that isn't word for word in the source, the claim is downgraded to unsupported, so the verifier can't invent a quote.
+
+The first version sent one claim per call. On 25 December that produced 962 single-claim Gemini calls at about 14,700 tokens each, most of it the CLI's own context carried on every call. The five-hour window was gone in about an hour. Verification now sends 15 claims per Gemini call and 20 per Claude call, with three passages per claim and each passage sent once per batch. Verdicts are cached per claim and verifier, so a re-check after a fix only re-verifies what changed. One rack comparison's last check reused 197 verdicts and asked for 5.
+
+Extraction got cheaper too. A code prefilter drops sentences with no digit, unit, proper noun or comparison, and the rest go through one call per chunk on Haiku at low effort. One exception was deliberate. The one-call extractor finds 9 to 20% fewer claims than the older three-step chain, so YMYL pages, meaning every page on the baby site, keep the three-step chain.
+
+The ledger shows what that costs. A nursing-pillow safety page took 134 calls to check and fix: 90 Haiku calls for the claim chain, 31 verification batches, 8 judge calls, 3 Opus fixes and 2 style passes. A barbell-specs page on the gym site took 54, with 17 extraction calls instead of 90. Drafting comes on top of both.
+
+### A judge that acts like an editor
+
+The first judge returned one number and counted accuracy twice. I rebuilt it as an editor review (D-022). The cross-family model scores only what code can't measure: four criteria (helpful, original, clear, safe for YMYL), each on anchored 1 to 5 levels with a reason and a quote. It also returns up to five must-fix items, each marked blocking or minor. Code measures accuracy from the claim check, at minus 15 points per contradicted claim, plus depth and AI-marker density. Hard fails: any contradicted claim, a safety score of 2 or less on a YMYL page, or a missing affiliate disclosure.
+
+On the 30 live pages, the median judge score at the last automated check is 79.6, ranging from 65.7 to 94.8. The judge said "approve" on 14 of them. It advises the reviewer. It is not the gate.
+
+### Fix rounds: patch first
+
+The first subscription run had 87 to 95% of claims supported and judge scores of 62 to 71, so I added a fix round before the human step: flagged claims and judge notes go back to the drafter, then the page is re-checked. The first version rewrote the whole article, and that made things worse. A full rewrite took the Safe Sleep page from 94% supported to 86%, because a rewrite adds sentences nobody has checked. Patch mode only rewrites or deletes the flagged sentences, using the closest source text, and took the same page to 95 to 98%.
+
+Patches can't fix structure, though. In one run, three gym drafts reached review with three or four blocking structural issues each. Now there are up to three rounds: a sentence patch, a full revision from the must-fix list, then another patch for anything the revision broke. The pipeline keeps the best version it has seen, ranked by no contradictions first, then fewer blocking issues, then score.
+
+### Running out anyway
+
+The Gemini weekly allowance ran out on 24 December, and with it the only cross-family verifier. I allowed a dated exception: Opus drafts, Sonnet verifies and judges, and every report from that window carries a same_family_check flag for the reviewer. Three of the 30 live pages were checked in that window. The window closes itself at a timestamp. It closed four days early, when agy usage showed the allowance back at 100%.
+
+That week left behind these guards:
+
+- A check finds a verifier with quota before extracting claims. Before, it could spend its extraction calls and then fail at verification.
+
+- Judge panels drop any judge whose window is spent instead of failing the check.
+
+- Grounded searches are cached for seven days, keyed on the normalised query and the provider. Only answers with URLs are cached, so an empty answer gets asked again.
+
+### The local model that mostly says no
+
+The cost plan (D-053) added an in-process MLX model, Qwen3-4B-Instruct at 4-bit, for mechanical jobs only, like the first pass of claim extraction. It never verifies or judges, and it never writes article text. It loads only when ops/check_resources.sh agrees, and that script keeps at least 8 GB of the laptop's 24 GB free for me.
+
+It almost never agrees. The logs show refusal after refusal: 15.2 to 16.3 GB already in use and 3.1 GB needed. Each time the job falls through to Haiku. Up to 27 December the ledger had zero local rows. The first two, both nightly radar jobs and not article work, landed that night. A first pass that runs only when the machine is idle is fine. A pipeline that slows down the laptop I work on is not.
+
+### The human gate
+
+Every page needs an Approve in the review Sheet. Each row carries the judge's summary and must-fix list, and a Flagged claims tab shows the article sentence, the reason and the closest source text, so a human reviewer checks flags instead of rereading articles. Across the 30 live pages the last automated check marked 3,533 of 4,583 claims supported, 953 unsupported and 11 contradicted. Those flags are what the review step is for.
+
+Auto-approval exists for low-risk gym pages: judge score of 80 or more, no must-fix items, zero unsupported or contradicted claims, and a Claude check of the images. None of the 30 qualified, and baby-site pages never can. The human reviewer starts on 28 December. Until then I delegated the approval step to a separate Claude review session working from the same checklist.
+
+### What it adds up to
+
+Thirty pages in five days on two flat subscriptions. On 27 of them, a different model family from the one that wrote the page checked its claims. The other 3 were checked in the dated Claude-only window and are flagged for that. The hard parts were never prompts. They were batch sizes and verdict caches, fix modes that don't add new errors, and checks that confirm quota before spending any. The next number I care about is the reviewer's: how many flagged claims they mark OK, Fix or Cut. That will tell me whether the verifier is too strict or too lenient.
+
+---
+
 ## A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send
 
 URL: https://humzatareen.com/blog/case-state-check-before-auto-send.html

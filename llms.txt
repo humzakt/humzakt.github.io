@@ -91,13 +91,14 @@ Personal site of Humza Tareen: engineering and research profiles, and a technica
 
 ## Optional
 
-- [Full text of every post](https://humzatareen.com/llms-full.txt): plain-text copy of all 136 posts
+- [Full text of every post](https://humzatareen.com/llms-full.txt): plain-text copy of all 137 posts
 - [RSS feed](https://humzatareen.com/blog/feed.xml): new posts
 - [One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce](https://humzatareen.com/blog/customer-conversation-ledger-shadow-debounce-claim-release.html) (2026-12-30)
 - [Make the Editor Show What Runs: Five Display-Fidelity Fixes in the Step Agents Prompt Editor](https://humzatareen.com/blog/step-agents-editor-preview-fidelity.html) (2026-12-30)
 - [Closed Rule Tables for Support Routing: Shadow, a $0 Replay, and a Default-Off Switch](https://humzatareen.com/blog/closed-rule-tables-shadow-replay-default-off.html) (2026-12-29)
 - [A Send-Boundary Check With No Producer: One KB Renderer and Integrity Receipts for Customer Templates](https://humzatareen.com/blog/one-kb-renderer-integrity-receipts-send-boundary.html) (2026-12-29)
 - [Simplifying an LLM Safety Judge: What $0 Replays Said About Per-Item Reads, Template Skips, and Code Repairs](https://humzatareen.com/blog/single-judge-code-repairs-small-savings-replays.html) (2026-12-29)
+- [30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content](https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html) (2026-12-27)
 - [A Send-Time Check That Read Its Own Message as the Customer: Hardening a Deferred Auto-Send](https://humzatareen.com/blog/case-state-check-before-auto-send.html) (2026-12-27)
 - [Measuring AI Auto-Send Honestly: Two Rates, an Unattributed Band, and Dated Definitions](https://humzatareen.com/blog/ai-autosend-rate-two-rates-dated-definitions.html) (2026-12-27)
 - [Bringing In a New LLM Writer Without Risking Customers: Shadow, 0% Live Share, and Hold-Only Checks](https://humzatareen.com/blog/staged-llm-writer-shadow-to-live-hold-only.html) (2026-12-27)

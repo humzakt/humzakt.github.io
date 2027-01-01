@@ -1,5 +1,24 @@
 [
   {
+    "id": "flat-subscription-ai-content-pipeline-claim-checks",
+    "title": "30 Pages on Two Flat Subscriptions: A Cross-Family Claim-Checking Pipeline for AI Content",
+    "summary": "How three content sites reached 30 published pages in their first week on flat AI subscriptions only: claims verified in batches by a different model family (with one flagged exception window), an editor-style judge, patch-first fix rounds, quota pre-flights, and a human approval step on every page.",
+    "date": "2026-12-27",
+    "themes": [
+      "ml-ai"
+    ],
+    "components": [
+      "Content Pipeline",
+      "LLM Evaluation",
+      "Fact-Checking",
+      "Python"
+    ],
+    "platforms": {
+      "medium": "https://humzatareen.com/blog/flat-subscription-ai-content-pipeline-claim-checks.html"
+    },
+    "topic": "llm"
+  },
+  {
     "id": "customer-conversation-ledger-shadow-debounce-claim-release",
     "title": "One Customer, One Case: Building a Conversation Ledger in Shadow, Then a 2-Minute Debounce",
     "summary": "A support pipeline that answered ticket by ticket, fixed in four staged steps: a shadow ledger, a default-off case owner, a 2-minute debounce that a replay says saves 1,174 model calls, and a lost-claim fix.",
